@@ -849,6 +849,9 @@ body:has(#giftDialog[open]){overflow:hidden}
 .gt-amount .ghost{flex:none}
 .gt-split{margin:18px 0 10px}
 .gt-find{margin-bottom:10px;gap:7px}
+#giftDialog .gt-find input{flex:1 1 0;width:0}
+#giftDialog #gtSelected{flex:0 0 auto;word-break:normal;white-space:nowrap;overflow-wrap:normal}
+#giftDialog .gt-bottom button,.gd-area .gt-mail button{white-space:nowrap;overflow-wrap:normal}
 #giftDialog #gtSelected[aria-pressed=true]{background:#514130;border-color:#b9975f;color:#ffdeac}
 .gt-rows,.gt-list{display:grid;gap:7px}
 .gt-rows{max-height:min(34dvh,335px);overflow:auto;scrollbar-width:thin;overscroll-behavior:auto}
@@ -3421,7 +3424,7 @@ const guild=(()=>{
    const execute=async()=>{
      if(c!==s||owner()!==c.id)return false;
      const packet={token:c.token,op,...data};
-     if(!c.match||active())packet.mail=active()?2:1;
+     if(!c.match||active())packet.mail=active()||op==='join'?2:1;
      if(!packet.id&&c.match&&op==='refresh')packet.id=c.match.id;
      const latest=JSON.stringify(card(P()));
      packet.busy=busy();
@@ -3442,7 +3445,11 @@ const guild=(()=>{
        c.fingerprint=latest;c.prevBusy=packet.busy;
        c.delta=d.now-Date.now();c.stamp=d.now;c.error='';c.code=d.code;
        if(d.friends)c.friends=d.friends.filter(v=>validCode(v.code));
-       if(d.mail)c.mail={...c.mail,...d.mail};
+       if(d.mail){
+         c.mail={...c.mail,...d.mail};
+         if(!d.mail.waiting)c.mail.pending=[];
+         c.fetchInbox=packet.mail!==2&&!!d.mail.waiting;
+       }
        if(op==='request'){c.draft='';const box=$('friendCode');if(box)box.value='';c.notice=c.friends.some(v=>v.kind==='sent'&&v.code===data.target)?'Request sent. Check your invitations below.':'Already in your contacts.'}
        if(op==='accept')c.notice='Friend added.';
        if(op==='remove')c.notice='Contact removed.';
@@ -3472,7 +3479,7 @@ const guild=(()=>{
    c.queue=c.queue.then(execute,execute).finally(()=>{
      c.count--;if(c===s&&c.count===0){
        const dirty=!c.error&&(c.prevBusy!==busy()||P()&&JSON.stringify(card(P()))!==c.fingerprint);
-       schedule(c.error?c.match?2200:9000:dirty?350:undefined);
+       schedule(c.error?c.match?2200:9000:c.fetchInbox&&active()&&!c.match?10:dirty?350:undefined);
      }
    });
    return c.queue;
