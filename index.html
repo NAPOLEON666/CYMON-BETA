@@ -947,7 +947,7 @@ body:has(#giftDialog[open]){overflow:hidden}
 <script src="art/bundle-25.js" onerror="document.getElementById(&quot;cyLoading&quot;).dataset.failed=1"></script>
 <script src="art/bundle-26.js" onerror="document.getElementById(&quot;cyLoading&quot;).dataset.failed=1"></script>
 <script src="art/bundle-27.js" onerror="document.getElementById(&quot;cyLoading&quot;).dataset.failed=1"></script>
-<script src="connection.js"></script>
+<script src="connection.js?v=cloud-1"></script>
 <script id="cymon-core">if(document.getElementById("cyLoading").dataset.failed){document.getElementById("cyLoading").textContent="Some assets failed to load. Reconnect and refresh to try again.";throw Error("Missing assets")}
 
 function embeddedArt(uri){
@@ -2707,15 +2707,17 @@ function startWhiteTrial(){const p=P();if(!whiteAccess(p)||fight||entry||setting
 function whiteScout(f){const q=whiteContracts[f.whiteTrial.index];return heading('The White Death · Contract '+(f.whiteTrial.index+1)+'/5',q[0],'Sniper exclusive · Solo precision trial')+'<section class="card pad white-panel"><img class="white-kv" src="'+(q[4]===3?whiteArt.final:whiteArt.snow)+'" alt="Snowman trial"><p>'+q[1]+'</p><p class="notice">'+q[4]+' target'+(q[4]===1?'':'s')+' · '+q[2]+' HP each · '+q[3]+' ATK · '+(12+f.whiteTrial.index*3)+' DEF · 3 skill charges. Each killing blow must be Headshot. A failed Headshot spends a charge.</p>'+betaEncounterArt(f)+'<div class="row"><button class="primary" onclick="fight.scouting=false;render()">Engage trial</button><button class="ghost" onclick="retreat()">Back to mentor</button></div></section>'+sheet(P())}
 function finishWhiteTrial(f){const p=P(),d=whiteProgress(p);const living=f.beasts.filter(b=>b.currentHP>0).length;const invalid=f.beasts.some(b=>b.currentHP===0&&!b.whiteHeadshot);if(!invalid&&f.h[0]>0&&living>0&&f.charges[0]>=living)return;stop();f.end=true;f.win=!invalid&&living===0&&f.h[0]>0;if(!f.win){d.fails++;last='Contract failed. '+(invalid?'A Snowman fell without Headshot.':f.h[0]<=0?'You fell in the snow.':'Not enough Headshot charges remain.')+' Retry the entire encounter.';}else if(d.step===f.whiteTrial.index){const old=level(p),xp=60*(d.step+1),gold=200*(d.step+1);p.xp+=xp;p.gold+=gold;p.points+=level(p)-old;d.step++;last='Contract complete! +'+xp+' XP · +'+gold+' gold. ';if(d.step===5){receiveGear(p,WHITE_BOW);last+='Simo Hayha Bow awarded. Equip it from Inventory.';}else last+='Return to The White Death for your next lesson.';}save()}
 
-// The publisher sets the Apps Script URL in connection.js.
-const cymonServer = {world:'24c7562b-3ba6-4916-a2f0-607964c83566',url:globalThis.CYMON_SERVICE||''}; /* PUBLIC_CONFIG */
+// Keep the original realm and encrypted caches when enabling cross-device login.
+const cymonVault='https://cymon-arena.woolly-slug-7015.chatgpt.site/api/save';
+const cymonServer = {world:'24c7562b-3ba6-4916-a2f0-607964c83566',url:globalThis.CYMON_SERVICE||(globalThis.location?.origin==='https://napoleon666.github.io'?cymonVault:'')}; /* PUBLIC_CONFIG */
 const cloud = (()=>{
  'use strict';
  const config=cymonServer, protocol='cymon1', MAX=240000, idRx=/^[a-z][a-z0-9_]{3,19}$/;
  const dlg=$('cloudDialog'), utf=new TextEncoder();
  const errors={
-  denied:'Check your Player ID and Save Key. No progress has been replaced.',
+  denied:'Check your Player ID and Save Key. If this is a Device ID, sign in on the original browser and choose Enable online saving.',
   taken:'This ID is in use. Choose Login with its original Save Key, or enter a different ID.',
+  collision:'This Player ID was registered with a different key. Your characters are safe here. Export JSON, sign out and import the backup before creating another ID.',
   closed:'New registrations are closed. Existing IDs can still sign in.',
   busy:'The save server is busy. Try again in a minute.',
   setup:'The owner needs to finish server setup.',
@@ -2723,7 +2725,7 @@ const cloud = (()=>{
   network:'The save server is unreachable. Check the connection and retry.',
   corrupt:'This save could not be verified. No progress has been replaced.',
   large:'This roster is too large to upload. Export a backup before leaving.',
-  service:'Google Sheets is temporarily unavailable. Try again later.',
+  service:'Cloud save is temporarily unavailable. Try again later.',
   storage:'Encrypted device storage is unavailable. Keep the game open until sync finishes.',
   inuse:'This ID is open in another tab. Close that tab before continuing.',
   cache:'Your private copy could not be opened. Check your Save Key and connection.',
@@ -2733,8 +2735,8 @@ const cloud = (()=>{
  const trouble=e=>errors[e?.message]||errors.service;
  const fail=m=>{throw Error(m)};
  const active=()=>!!session;
- const enabled=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{15,256}\/exec$/.test(config.url);
- const displayNotice='Online saves list your ID, character names, race, class, job, gender, level, XP, stats, gold and equipped gear on a link-accessible player sheet. Use aliases only.';
+ const enabled=config.url===cymonVault||/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{15,256}\/exec$/.test(config.url);
+ const displayNotice='Your save is encrypted on this device. The game server also stores your Player ID, character details, stats, gold and equipped gear for the owner’s private Google Sheet. Use a nickname.';
  function report(text){
    const d=JSON.parse(text);
    return d.people.map(p=>{
@@ -3001,7 +3003,7 @@ const cloud = (()=>{
    const data=roster({people,active:chosen.includes(db.active)?db.active:(people[0]?.id||'')});
    s.seq=0;s.staged=0;s.text=JSON.stringify(data);
    const payload=await seal(s,s.text,1);
-   if(localStorage.getItem(s.cache))fail('taken');
+   try{if(localStorage.getItem(s.cache))fail('taken')}catch(e){if(e.message==='taken')throw e;if(!enabled)fail('storage')}
    if(!enabled){
       s.device=true;s.copy={device:true,dirty:false,rev:1,updated:new Date().toISOString(),payload};s.dirty=false;writeCache(s);
       if(!s.storage)fail('storage');
@@ -3018,8 +3020,20 @@ const cloud = (()=>{
    try{
     await s.chain;
     const payload=await seal(s,s.text,1);
-    const row=await api(s,'register',{base:0,payload,report:report(s.text)});
-    s.device=false;clean(s,{...row,payload});paint();
+    try{
+      const row=await api(s,'register',{base:0,payload,report:report(s.text)});
+      s.device=false;clean(s,{...row,payload});paint();
+    }catch(e){
+      if(e.message!=='taken')throw e;
+      // Registration may have committed even if this browser lost the response.
+      // Only a matching original key can reconnect. Never discard divergent progress.
+      let remote;
+      try{remote=await read(s)}catch(err){if(err.message==='denied')fail('collision');throw err}
+      s.device=false;
+      if(remote.text===s.text)clean(s,remote.row);
+      else{s.other=remote;s.dirty=true}
+      paint();
+    }
    }catch(e){$('cyError').textContent=trouble(e)}
    finally{busy=false;if(btn)btn.disabled=false}
  }
@@ -3085,7 +3099,7 @@ const cloud = (()=>{
  function entryButtons(){
    if(session)return launcher();
    return '<div class="cy-start"><button class="primary start" onclick="cloud.open()">'+glyph+' Login</button><button type="button" class="ghost" onclick="cloud.open(1)">Create ID</button></div>'+
-    (!enabled?'<p class="cy-dev-note">Device IDs only · Cloud connection pending</p>':'<p class="cy-dev-note">Cloud save · Sign in on another device</p>');
+    (!enabled?'<p class="cy-dev-note">Device IDs only · Cloud connection pending</p>':'<p class="cy-dev-note">Cloud save · Use your ID and Save Key on any device</p>');
  }
  function launcher(){
    return '<button class="cloud-launch" type="button" onclick="cloud.open()">'+glyph+'<span>'+
@@ -3111,7 +3125,7 @@ const cloud = (()=>{
  function account(s){
    let html='<div class="cy-record"><div><b>'+status(s)+'</b><small>'+stamp(s.copy)+'</small></div><span>'+db.people.length+' heroes</span></div>';
    if(s.device){
-     html+='<p>'+(enabled?displayNotice:'Device ID only. Play in this browser until the owner connects Google Sheets. Keep a JSON backup. The Save Key alone cannot transfer a device-only roster.')+'</p>'+
+     html+='<p>'+(enabled?'<b>Move this Device ID online</b><br>Keep this ID, your original Save Key and all characters. Wait for Synced before switching devices.</p><p>'+displayNotice:'Device ID only. Play in this browser until the owner connects Google Sheets. Keep a JSON backup. The Save Key alone cannot transfer a device-only roster.')+'</p>'+
        (enabled&&!fight?'<button class="primary wide" id="cyConnect" onclick="cloud.connect()">Enable online saving</button>':'');
    }else if(s.other){
     html+='<p>A different save exists online. Export your current roster before choosing which version to keep.</p>'+
@@ -3120,7 +3134,7 @@ const cloud = (()=>{
    }else{
     html+='<p>'+(!s.storage?errors.storage:s.error?trouble(Error(s.error)):s.dirty?
     'Keep this page open until you see Synced. If offline, sign in here again to finish.':
-    'Your character progress is encrypted before it leaves this device. Battle turns stay on this screen.')+'</p>'+
+    'Your latest save is online. Choose Login on your other device and use the same Player ID and Save Key. Finish battles before switching.')+'</p>'+
     '<button class="primary wide" '+(s.flight||s.closing?'disabled':'')+' onclick="cloud.sync()">'+(s.flight?'Syncing…':'Sync now')+'</button>';
    }
    html+='<div class="cy-actions"><button class="ghost" onclick="backup()">Export JSON</button><button class="ghost" '+(s.closing?'disabled':'')+' onclick="cloud.logout()">Sign out</button></div>'+
@@ -3151,8 +3165,8 @@ const cloud = (()=>{
     '<div class="cy-switch">'+nav+'</div><form autocomplete="off" id="cyForm" onsubmit="event.preventDefault();cloud.submit()">'+
     '<label class="cy-label" for="cyID">Player ID</label><input id="cyID" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="e.g. aruna_17" maxlength="20" minlength="4" pattern="[A-Za-z][A-Za-z0-9_]{3,19}" title="Start with a letter. Use 4–20 letters, numbers or underscores." required>'+
     (fresh?'<p>4–20 letters, numbers or underscores. Start with a letter. Use a nickname.</p>':'')+
-    (!enabled?'<p class="cy-off">This ID works in this browser only until the owner connects the online server.</p>':'')+
-    fields+(fresh&&enabled?'<label class="cy-confirm"><input type="checkbox" required><span>'+displayNotice+' I agree to list these game details.</span></label>':'')+'<button class="primary wide" id="cySubmit">'+(fresh?'Create ID':'Login')+' →</button></form>'+
+    (!enabled?'<p class="cy-off">This ID works only in this browser.</p>':fresh?'':'<p>Use the same ID and Save Key or load your saved key file. For a Device ID, choose <b>Enable online saving</b> in the original browser first.</p>')+
+    fields+(fresh&&enabled?'<label class="cy-confirm"><input type="checkbox" required><span>'+displayNotice+' I agree to online storage.</span></label>':'')+'<button class="primary wide" id="cySubmit">'+(fresh?'Create ID':'Login')+' →</button></form>'+
     '<p class="cy-fine">'+lockIcon+'<span>Your private Save Key stays on your device. Never share your key file.</span></p>');
  }
  function reveal(btn){
@@ -3169,7 +3183,7 @@ const cloud = (()=>{
  }
  function saveKey(){
    if(!$('cyID').reportValidity())return;
-   const id=$('cyID').value.toLowerCase();
+   const id=$('cyID').value.trim().toLowerCase();
    download('Cymon-'+id+'-private.txt','CYMON / PRIVATE SAVE KEY\nPlayer ID: '+id+'\nSave Key: '+generated+'\n\nKeep this file private. Use Login in the same game.\n');
  }
  async function openKey(field){
