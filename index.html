@@ -805,9 +805,110 @@ button.beast-target {
 @media(prefers-reduced-motion:no-preference){.ac-land{animation:acIn .38s ease-out both}@keyframes acIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
 
+/* Friends · transfers */
+.gd-area .gd-gift-button{width:100%;margin:9px 0 2px;gap:9px;color:#fbdca1;background:linear-gradient(110deg,#49341f,#34291f);border:1px solid #8d683b}
+.gd-gift-button svg,.gt-inbox h2 svg{color:#e8b971}
+.gt-roster,#guildMail{min-width:0}
+#guildMail:empty{display:none}
+.gt-inbox,.gt-paused,.gd-area .gt-history{margin-bottom:16px;border:1px solid #735b3c;border-radius:14px;background:linear-gradient(130deg,#302621,#201c20);padding:15px 18px}
+.gt-inbox h2{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.gt-mail{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.gt-mail+.gt-mail,.gt-history .gt-mail{border-top:1px solid #64503975;margin-top:11px;padding-top:11px}
+.gt-mail>div{min-width:0}
+.gt-mail b{color:#ffdfb0;font-size:1rem;display:inline-block;margin-right:10px}
+.gt-mail span{display:block;color:#e9ded6;font-size:.96rem;margin-top:4px;line-height:1.45}
+.gt-mail button,.gt-mail>small{flex:none}
+.gd-area .gt-history{padding:4px 17px;background:#211e20;border-color:#54473a}
+.gd-area .gt-history[open]{padding-bottom:16px}
+.gd-area .gt-history summary{line-height:44px;font-size:1rem}
+.gd-area small.gt-ok{color:var(--gd-mint)}
+#giftDialog{margin:auto;padding:0;color:var(--gd-ink);width:min(550px,calc(100vw - 22px));height:fit-content;max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);border:1px solid #957247;border-radius:18px;background:linear-gradient(145deg,#342826,#201e23 44%,#19191e);box-shadow:0 28px 94px #030206bb;overflow:hidden;font:400 1rem/1.45 system-ui,sans-serif;color-scheme:dark}
+#giftDialog[open]{display:flex;flex-direction:column}
+#giftDialog::backdrop{background:#0c0910c9;backdrop-filter:blur(5px)}
+body:has(#giftDialog[open]){overflow:hidden}
+#giftDialog .gt-head,#giftDialog .gt-bottom,.gt-recipient,.gt-amount>div,.gt-split,.gt-find,.gt-stepper,.gt-list>div,.gt-balance{display:flex;align-items:center;gap:10px}
+#giftDialog .gt-head,#giftDialog .gt-bottom,.gt-split,.gt-balance{justify-content:space-between}
+#giftDialog .gt-head,#giftDialog .gt-bottom{padding:12px 20px;flex:none}
+#giftDialog .gt-head{border-bottom:1px solid #6b584552;background:linear-gradient(115deg,#47302333,#17171e70)}
+#giftDialog .gt-head h2{font:500 clamp(1.35rem,5vw,1.75rem)/1.25 Georgia,serif;color:#ffe7bf}
+#giftDialog .gt-close{border:0;background:none;color:#e4cbad;font-size:1.7rem;padding:0;width:44px;margin-right:-10px}
+#giftDialog .gt-body{padding:15px 20px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#675544 #1a191c}
+.gt-recipient{gap:12px;margin-bottom:16px}
+.gt-recipient img{width:50px;height:50px;object-fit:cover;object-position:50% 20%;border-radius:50%;border:1px solid #a98756}
+.gt-recipient>svg{width:32px;height:32px;color:#f4c785}
+.gt-recipient strong,.gt-recipient small,.gt-stack small,.gt-list small{display:block}
+.gt-recipient strong{color:#fff3db;font-size:1.08rem}
+.gt-recipient>small{margin-left:auto;font:500 .9rem ui-monospace,monospace;color:#9de4cd}
+#giftDialog input{font:500 1rem/1.3 system-ui;border:1px solid #655848;color:#f8ecdd;background:#141418;border-radius:9px;padding:10px 12px;min-height:44px;width:100%;min-width:0;box-sizing:border-box}
+#giftDialog input::placeholder{color:#ada49b}
+#giftDialog :is(input,button):focus-visible{outline:2px solid #f7c887;outline-offset:2px}
+.gt-amount{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:13px 14px 15px;border-radius:12px;border:1px solid #705634;background:linear-gradient(120deg,#44301d8a,#211e1c)}
+.gt-amount label{display:flex;align-items:center;gap:7px;font-size:1rem;color:#fed08b;font-weight:650}
+.gt-amount>div{grid-column:1/-1;gap:7px}
+.gt-amount small b{color:#ffe3aa;font-size:1rem}
+.gt-amount .ghost{flex:none}
+.gt-split{margin:18px 0 10px}
+.gt-find{margin-bottom:10px;gap:7px}
+#giftDialog #gtSelected[aria-pressed=true]{background:#514130;border-color:#b9975f;color:#ffdeac}
+.gt-rows,.gt-list{display:grid;gap:7px}
+.gt-rows{max-height:min(34dvh,335px);overflow:auto;scrollbar-width:thin;overscroll-behavior:auto}
+.gt-stack{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:11px;min-width:0;border-radius:12px;padding:9px 10px;background:#19181d;border:1px solid #494044}
+.gt-stack[data-picked=true]{border-color:#97764b;background:#31271f}
+.gt-stack b,.gt-list span{font-size:.98rem;font-weight:600;line-height:1.3}
+.gt-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#272329;border:1px solid #5f5145;color:#d1b793;overflow:hidden;flex:none}
+.gt-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.gt-coin{color:#ffc56c;background:#382917}
+.gt-stepper{gap:0;border:1px solid #67594b;border-radius:10px;background:#241f22}
+#giftDialog .gt-stepper button{font-size:1.23rem;width:40px;min-height:42px;padding:0;background:none;border:none;color:#f5d7a3}
+#giftDialog .gt-stepper button:disabled{opacity:.32}
+#giftDialog .gt-stepper input{width:55px;text-align:center;min-height:42px;padding:6px 2px;border:0;border-radius:3px}
+#giftDialog .gt-note,#giftDialog .gt-empty{font-size:.9rem;color:#c8bdb2;line-height:1.48;margin:13px 0 0}
+#giftDialog .gt-empty{padding:16px;background:#19181d;border-radius:10px;margin:0}
+.gt-list>div,.gt-balance{padding:10px 0;border-top:1px solid #51453b}
+.gt-list b{margin-left:auto;color:#ffe0a2;font-variant-numeric:tabular-nums}
+.gt-balance{margin-top:6px;color:#dfd7cc}
+.gt-balance b,.gt-working{color:var(--gd-mint)}
+#giftDialog #gtError{background:#382523;color:#ffbda6;font-size:.9rem;padding:9px 18px}
+#gtError:empty{display:none}
+#giftDialog .gt-bottom{border-top:1px solid #594532;background:#18171bf5;padding-bottom:max(15px,env(safe-area-inset-bottom))}
+#giftDialog #gtTotals{color:#f4e1c0;font-size:.95rem;font-weight:600}
+#giftDialog .gt-bottom button{min-width:116px;padding-inline:16px}
+#giftDialog .gt-bottom button:only-child{flex:1}
+@media(max-width:540px){
+ #giftDialog{width:calc(100vw - 14px);max-height:calc(100dvh - 12px);border-radius:15px}
+ #giftDialog .gt-head{padding:5px 15px}
+ #giftDialog .gt-body{padding:11px 13px}
+ #giftDialog .gt-bottom{padding:11px 14px max(11px,env(safe-area-inset-bottom))}
+ .gt-recipient{margin-bottom:10px;gap:9px}
+ .gt-recipient>small{font-size:.8rem}
+ .gt-recipient img{width:41px;height:41px}
+ .gt-amount{padding:9px 10px 11px}
+ #giftDialog .gt-amount button,#giftDialog #gtSelected{padding-inline:11px}
+ .gt-stack{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:9px 7px}
+ .gt-icon{width:36px;height:36px}
+ #giftDialog .gt-stepper input{width:38px}
+ #giftDialog .gt-stepper button{width:36px}
+ .gt-stack b{font-size:.94rem}
+ .gt-stack small{font-size:.81rem;line-height:1.35}
+ .gt-mail{flex-wrap:wrap;gap:8px}
+ .gt-inbox,.gt-paused{padding:12px}
+}
+@media(max-width:355px){
+ .gt-stack{grid-template-columns:36px minmax(0,1fr)}
+ .gt-stepper{grid-column:2;justify-self:start}
+ #giftDialog .gt-stepper input{width:55px}
+ .gt-amount{grid-template-columns:1fr}
+ .gt-recipient>small{max-width:86px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #giftDialog[open]{animation:gt-open .18s ease-out both}
+ @keyframes gt-open{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
+
 </style>
 <body class="opening">
 <header><div class="wrap top"><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 43 13 40 33 24 46 8 33 5 13Z" fill="none" stroke="#d9bd77" stroke-width="2"/><path d="m10 14 12 9-2-14 5 7 5-7-2 14 11-9-7 14-8 11-9-12z" fill="#d9bd77"/><path d="m16 24 7 3-4 2zm17 0-7 3 4 2z" fill="#193c33"/></svg><div><div class="brand">CYMON</div><div class="sub">Beyond Ascension</div></div><aside id="saveState">◆ &nbsp; LOCAL SAVE</aside></div></header><nav aria-label="Game pages"><div class="wrap" id="nav"></div></nav><div id="guildAlert" role="status"></div><div id="msg" role="status"></div><main class="wrap" id="screen" tabindex="-1"><section class="titlepage"><div class="titlebox"><div class="titlemark">CYMON</div><h1>War of Tartaros</h1><p id="cyLoading">Loading game assets…</p><noscript>Enable JavaScript to continue.</noscript></div></section></main><footer><div class="wrap">CYMONS · War of Tartaros &nbsp; / &nbsp; World concept by South House Production</div></footer>
+<dialog class="gd-area" id="giftDialog" aria-labelledby="gtHeading"></dialog>
 <dialog id="cloudDialog" aria-labelledby="cloudTitle"></dialog>
 <script>const cyAssets=[]</script>
 <script src="art/bundle-01.js" onerror="document.getElementById(&quot;cyLoading&quot;).dataset.failed=1"></script>
@@ -861,11 +962,14 @@ const jobs={Warrior:'Attack +2',Ranger:'Scissors +4 damage',Defender:'Defense +2
 const moves=['Rock','Paper','Scissors'],icons=['<span class="rune rock"></span>','<span class="rune paper"></span>','<span class="rune scissors"></span>'], talents=['Attack','Defense','Vitality'],relics=['Beast Claw','Root Shield','Dawn Charm'],rdesc=['+3 attack','+2 defense','+12 HP'];
 const key='cymon-tartaros-local-v1';let db={people:[],active:''},page=0,fight=null,auto=null,pick=null,last='',warning='';
 let entry='title';
+let guestDeliveryStamp='';
 function readProfiles(){
+ guestDeliveryStamp='';
  try{
   const raw=localStorage.getItem(key);
   if(!raw)return;
   const data=JSON.parse(raw);
+  guestDeliveryStamp=typeof data.deliveryStamp==="string"?data.deliveryStamp:"";db.deliveryStamp=guestDeliveryStamp;
   if(!Array.isArray(data.people))throw Error();
   db.people=data.people.filter(valid).map(upgradeSave);
   db.active=db.people.some(p=>p.id===data.active)?data.active:(db.people[0]?.id||'');
@@ -873,7 +977,11 @@ function readProfiles(){
  }catch{warning='Local saves could not be read.'}
 }
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),P=()=>db.people.find(v=>v.id===db.active),level=p=>Math.min(280,1+Math.floor(p.xp/30));
-function save(){if(cloud.active())return cloud.capture();try{if(fight?.party)persistHuntLeader(fight.party[0].profile);else localStorage.setItem(key,JSON.stringify(db));$('saveState').textContent='◆  SAVED LOCALLY';return true}catch{warning='Browser storage is blocked. Export your progress from Profile.';return false}}
+function save(){if(cloud.active())return cloud.capture();try{
+ const old=localStorage.getItem(key);
+ const previous=old&&JSON.parse(old).deliveryStamp||'';
+ if(previous!==guestDeliveryStamp){warning='A transfer was saved in another tab. Reload the game to use the latest inventory.';return false}
+ if(fight?.party)persistHuntLeader(fight.party[0].profile);else localStorage.setItem(key,JSON.stringify(db));guestDeliveryStamp=db.deliveryStamp||'';$('saveState').textContent='◆  SAVED LOCALLY';return true}catch{warning='Browser storage is blocked. Export your progress from Profile.';return false}}
 function baseStats(p){if(p.secret==='ascended')return {hp:99999,atk:99999,def:99999,lv:level(p),job:p.job,name:p.name};const crown=p.secret==='crown'?25000:0;return {lv:level(p),hp:crown+32+6*(level(p)-1)+p.t[2]*8+(p.eq===2?12:0),atk:crown+8+p.t[0]*2+(p.job==='Warrior'?2:0)+(p.eq===0?3:0),def:crown+1+(p.armor>=0?1:0)+p.t[1]+(p.job==='Defender'?2:0)+(p.eq===1?2:0),job:p.job,name:p.name}}
 function stats(p){
  const b=baseStats(p),bonus=boosts[career(p)]||[0,0,0];
@@ -943,7 +1051,7 @@ function equip(i){let p=P();if(p.secret==='ascended')return;if(p.bag.includes(i)
 function backup(){let u=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Cymon-profiles.json';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<1e8;
 function valid(p){return p&&/^[a-z0-9]{1,32}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=24&&((['Human','Draco'].includes(p.race)&&Object.hasOwn(jobs,p.job))||(p.secret==='ascended'&&p.race==='Hadesian'&&p.job==='Hadesian'))&&[p.xp,p.hunts,p.points,p.wins,p.ch].every(nat)&&p.ch<=4&&Array.isArray(p.t)&&p.t.length===3&&p.t.every(nat)&&Array.isArray(p.bag)&&p.bag.every(i=>[0,1,2].includes(i))&&(p.eq===-1||p.bag.includes(p.eq))&&Array.isArray(p.choices)&&p.choices.length===p.ch&&p.choices.every(s=>typeof s==='string'&&s.length<100)}
-async function restore(input){if(cloud.active()||!input.files?.length)return;try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.people)||!x.people.length||!x.people.every(p=>valid(p)&&typeof p.job==='string'&&typeof p.id==='string')||new Set(x.people.map(p=>p.id)).size!==x.people.length||!x.people.some(p=>p.id===x.active))throw 0;if(db.people.length&&!confirm('Replace all local profiles with this backup?'))return;x.people=x.people.map(upgradeSave);db=x;save();if(entry)openEntry('saves');else render()}catch{alert('Invalid backup. Select a JSON file exported by Cymon.')}finally{input.value=''}}
+async function restore(input){if(cloud.active()||!input.files?.length)return;try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.people)||!x.people.length||!x.people.every(p=>valid(p)&&typeof p.job==='string'&&typeof p.id==='string')||new Set(x.people.map(p=>p.id)).size!==x.people.length||!x.people.some(p=>p.id===x.active))throw 0;if(db.people.length&&!confirm('Replace all local profiles with this backup?'))return;x.people=x.people.map(upgradeSave);x.deliveryStamp=guestDeliveryStamp;db=x;save();if(entry)openEntry('saves');else render()}catch{alert('Invalid backup. Select a JSON file exported by Cymon.')}finally{input.value=''}}
 function arena(p){return guild.view(p)}
 function oldArena(p){let qs=db.people.filter(q=>q!==p);return '<div class="grid"><div class="card pad"><img class="arena-art" alt="" src="'+ascArena+'">'+(p&&p.secret!=='ascended'?'<div class="ey">Solo arena</div><h2>Random challenger</h2><p>Scout an AI rival with a random class, level and attributes. Advanced jobs appear from level 91.</p><button class="primary" onclick="startRival(true)">Find rival</button><div class="line"></div>':'')+'<div class="ey">Pass and play</div><h2>Challenge an adventurer</h2><p class="story">Use your saved class, attributes and relics. Lock in your move and pass the device. Both moves are revealed after the second player chooses.</p>'+(p&&qs.length?'<label>Opponent<select class="wide" id="rival">'+qs.map(q=>'<option value="'+q.id+'">'+esc(q.name)+' · Lv. '+level(q)+'</option>').join('')+'</select></label><button class="primary new" onclick="startP()">Begin duel →</button>':'<p class="notice">The arena needs two local profiles.</p><button class="primary" onclick="go(1)">Manage profiles →</button>')+'</div>'+sheet(p)+'</div>'}
 // The roster lives only on the encounter. The active fighter uses the same combat
@@ -1794,7 +1902,7 @@ function loadout(f){
  let side=f.mode==='pvp'&&f.phase===2?1:0,p=side?db.people.find(q=>q.id===f.rival):P();
  if(!p)return '';
  let plan=f.plans[side],charges=f.charges[side];
- return '<div class="loadout"><div class="ey">Round preparation</div>'+skillCards(f,side,p)+'<div class="load-item"><label>Item<select '+(auto?'disabled':'')+' onchange="fight.plans['+side+'].item=Number(this.value);updatePotionPreview(Number(this.value))"><option value="-1">No item</option>'+goods.map(([n],i)=>'<option value="'+i+'" '+(!p.pack[i]?'disabled':'')+' '+(plan.item===i?'selected':'')+'>'+n+' ×'+p.pack[i]+'</option>').join('')+ascOpts(p,f,plan)+'</select></label><img id="beta-potion-preview" class="beta-item-icon" '+(potionArt(plan.item)?'src="'+potionArt(plan.item)+'"':'hidden')+' alt="Selected item"></div><small id="ascItemDetail">'+esc(ascScrolls[plan.item-100]?.effect||'')+'</small></div>';
+ return '<div class="loadout"><div class="ey">Round preparation</div>'+skillCards(f,side,p)+'<div class="load-item"><label>Item<select '+(auto?'disabled':'')+' onchange="fight.plans['+side+'].item=Number(this.value);updatePotionPreview(Number(this.value))"><option value="-1">No item</option>'+goods.map(([n],i)=>p.pack[i]<=0?'':'<option value="'+i+'" '+(plan.item===i?'selected':'')+'>'+n+' ×'+p.pack[i]+'</option>').join('')+ascOpts(p,f,plan)+'</select></label><img id="beta-potion-preview" class="beta-item-icon" '+(potionArt(plan.item)?'src="'+potionArt(plan.item)+'"':'hidden')+' alt="Selected item"></div><small id="ascItemDetail">'+esc(ascItemNote(plan.item))+'</small></div>';
 }
 function prepareClassArt(f,side,art,rank,notes){
  const caster=side?f.b:f.a, target=side?f.a:f.b;
@@ -1856,7 +1964,7 @@ function applyPlans(f){
    if(item===0||item===3||item===4)f.h[i]=Math.min(fighter.hp,f.h[i]+({0:12,3:50,4:150}[item]));
    if(item===1)fighter.power+=4;
    if(item===2)fighter.guard+=5;
-   notes.push(p.name+' used '+goods[item][0]);
+   notes.push(p.name+' used '+goods[item][0]+' · '+p.pack[item]+' left');
   }
  });
  if(usedItem)save();
@@ -1951,7 +2059,7 @@ function rows(p){
  function add(kind,i,name,qty,price,held=false){lines.push({kind,i,name,qty,price,held,id:kind+i})}
  bounty.forEach(([n,v],i)=>add('Loot',i,n,p.loot[i],v));
  goods.forEach(([n,v],i)=>add('Supply',i,n,p.pack[i],Math.floor(v/2)));
- relics.forEach((n,i)=>add('Relic',i,n,Number(p.bag.includes(i)),15+i*3,p.eq===i));
+ relics.forEach((n,i)=>add('Relic',i,n,Math.max(0,p.bag.filter(id=>id===i).length-Number(p.eq===i)),15+i*3));
  
  if(p.secret==='crown')add('Heirloom',0,'Crown of Hadesian',1,0,true);
  if(p.secret==='ascended')add('Mount',0,'Hadesian Dragon',1,0,true);
@@ -1959,12 +2067,12 @@ function rows(p){
 }
 function pinItem(id){let p=P();p.pins=p.pins.includes(id)?p.pins.filter(x=>x!==id):[id,...p.pins];save();render()}
 function sellItem(id){let p=P(),r=rows(p).find(x=>x.id===id);if(!r||!r.qty||r.held||p.secret==='ascended')return;
- if(r.kind==='Loot')p.loot[r.i]--;if(r.kind==='Supply')p.pack[r.i]--;if(r.kind==='Armor')p.armors=p.armors.filter(x=>x!==r.i);if(r.kind==='Relic')p.bag=p.bag.filter(x=>x!==r.i);
+ if(r.kind==='Loot')p.loot[r.i]--;if(r.kind==='Supply')p.pack[r.i]--;if(r.kind==='Armor')p.armors=p.armors.filter(x=>x!==r.i);if(r.kind==='Relic')p.bag.splice(p.bag.indexOf(r.i),1);
  p.gold+=r.price;feedback='Sold '+r.name+' for '+r.price+' gold.';save();render()}
 function inventory(p){
  const all=rows(p).filter(r=>r.qty&&!r.held);const order=(a,b)=>p.sort==='Value'?b.price-a.price:p.sort==='Quantity'?b.qty-a.qty:p.sort==='Pinned'?Number(p.pins.includes(b.id))-Number(p.pins.includes(a.id)):0;
  all.sort((a,b)=>order(a,b)||a.name.localeCompare(b.name));
- return heading('Field stores','Inventory',p.gold+' gold')+ascBookPanel(p)+ascLoadout(p)+'<div class="grid"><section class="card pad"><label>Arrange items <select onchange="P().sort=this.value;save();render()">'+['Name','Value','Quantity','Pinned'].map(n=>'<option '+(p.sort===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+storedGear(p)+'<div class="ey new">Supplies, loot & relics</div>'+all.map(r=>'<div class="armor-row"><div class="beta-inventory-label">'+(r.kind==='Supply'?betaItemImage(potionArt(r.i),r.name):'')+'<div><small>'+r.kind+' · ×'+r.qty+'</small><b>'+r.name+'</b></div></div><div class="row">'+(r.kind==='Relic'&&p.secret!=='ascended'?'<button class="ghost" onclick="equip('+r.i+')">Equip</button>':'')+'<button class="ghost" onclick="pinItem(\''+r.id+'\')">'+(p.pins.includes(r.id)?'Unpin':'Pin')+'</button><button class="ghost" '+(r.held||p.secret==='ascended'?'disabled':'')+' onclick="sellItem(\''+r.id+'\')">'+(r.held?'Equipped':'Sell 1 · '+r.price+'g')+'</button></div></div>').join('')+(all.length?'':'<p class="story">No loose supplies, loot or relics.</p>')+'</section><aside class="card pad" style="align-self:start"><div class="ey">Permanent discoveries</div><h2>Collection · '+p.found.length+'/'+bounty.length+'</h2>'+bounty.map(([n,v],i)=>'<div class="chap"><div><b>'+(p.found.includes(i)?'✓ ':'◇ ')+n+'</b><small>'+(i<3?'Random hunt drop':'Chapter '+(i-2)+' mission reward')+' · '+v+'g</small></div></div>').join('')+'<div class="line"></div><h3>Armory discoveries · '+p.discovered.length+'/'+arsenal.length+'</h3><div class="chap">'+(p.discovered.map(i=>arsenal[i].name).join(' · ')||'No gear discovered yet.')+'</div></aside></div>';
+ return heading('Field stores','Inventory',p.gold+' gold')+ascBookPanel(p)+'<div class="grid"><section class="card pad"><label>Arrange items <select onchange="P().sort=this.value;save();render()">'+['Name','Value','Quantity','Pinned'].map(n=>'<option '+(p.sort===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+storedGear(p)+'<div class="ey new">Supplies, loot & relics</div>'+all.map(r=>'<div class="armor-row"><div class="beta-inventory-label">'+(r.kind==='Supply'?betaItemImage(potionArt(r.i),r.name):'')+'<div><small>'+r.kind+' · ×'+r.qty+'</small><b>'+r.name+'</b></div></div><div class="row">'+(r.kind==='Relic'&&p.secret!=='ascended'?'<button class="ghost" onclick="equip('+r.i+')">Equip</button>':'')+'<button class="ghost" onclick="pinItem(\''+r.id+'\')">'+(p.pins.includes(r.id)?'Unpin':'Pin')+'</button><button class="ghost" '+(r.held||p.secret==='ascended'?'disabled':'')+' onclick="sellItem(\''+r.id+'\')">'+(r.held?'Equipped':'Sell 1 · '+r.price+'g')+'</button></div></div>').join('')+(all.length?'':'<p class="story">No loose supplies, loot or relics.</p>')+'</section><aside class="card pad" style="align-self:start"><div class="ey">Permanent discoveries</div><h2>Collection · '+p.found.length+'/'+bounty.length+'</h2>'+bounty.map(([n,v],i)=>'<div class="chap"><div><b>'+(p.found.includes(i)?'✓ ':'◇ ')+n+'</b><small>'+(i<3?'Random hunt drop':'Chapter '+(i-2)+' mission reward')+' · '+v+'g</small></div></div>').join('')+'<div class="line"></div><h3>Armory discoveries · '+p.discovered.length+'/'+arsenal.length+'</h3><div class="chap">'+(p.discovered.map(i=>arsenal[i].name).join(' · ')||'No gear discovered yet.')+'</div></aside></div>';
 }
 function preview(f){
  if(f.beasts)return beastScout(f);
@@ -2296,7 +2404,7 @@ function receiveGear(p,id){p.stock[id]++;if(!p.discovered.includes(id))p.discove
 function buyGear(id){const p=P(),g=arsenal[id];if(!atMarket(p)||!g||(g.rare&&!g.neon)||!eligible(p,g)||p.secret==='ascended'||level(p)<g.lv||p.gold<g.cost)return;p.gold-=g.cost;receiveGear(p,id);commitGear(g.name+' added to inventory.')}
 function takeOff(slot){const p=P();if(p.secret==='ascended')return;
  if(slot==='Relic'&&p.eq>=0){p.eq=-1}else{if(!['Weapon','Armor','Offhand','Relic'].includes(slot)||p.slots[slot]<0)return;stashSlot(p,slot);p.slots[slot]=-1;releaseHand(p)}commitGear(slot+' returned to inventory.')}
-function sellGear(id){const p=P(),g=arsenal[id];if(!g||!p.stock[id]||p.secret==='ascended')return;const a=frontierData(p).stash[id]||[];if(p.stock[id]<=a.length){if(!confirm('Sell an enhanced or damaged copy of '+g.name+'?'))return;a.sort((x,y)=>x.plus-y.plus||y.fails-x.fails);a.shift()}p.stock[id]--;p.gold+=Math.floor(g.cost/2);commitGear('Sold '+g.name+'.')}
+function sellGear(id){const p=P(),g=arsenal[id];if(!g||!p.stock[id]||p.secret==='ascended')return;const a=frontierData(p).stash[id]||[];if(p.stock[id]<=a.length){if(!confirm('Sell an enhanced or damaged copy of '+g.name+'?'))return;a.sort((x,y)=>x.plus-y.plus||y.fails-x.fails);a.shift()}p.stock[id]--;p.gold+=Math.floor(g.cost/2);commitGear('Sold '+g.name+' · +'+ascMoney(Math.floor(g.cost/2))+' gold.')}
 function groundInfo(p,region){
  const e=regionElements[region],w=arsenal[p.slots.Weapon],a=arsenal[p.slots.Armor];
  if(ascRealm(region)){
@@ -3093,11 +3201,113 @@ const cloud = (()=>{
     busy=false;btn.textContent=text;inputs.forEach(e=>e.disabled=false);
    }
  }
- return {arenaAccess:()=>session&&({id:session.id,token:session.arenaToken}),active,enabled,entryButtons,connect,launcher,panel,open,close,screen,submit,capture,sync,reconcile,logout:logoutCloud,paint,
+ async function parcelSaved(){
+   const current=session;
+   if(!current||current.closing||current.other)return false;
+   await current.chain;
+   if(session!==current||!current.storage||current.seq!==current.staged)return false;
+   if(!current.device){await sync(false);if(current.dirty||current.other||current.error)return false}
+   return session===current&&current.storage&&current.seq===current.staged;
+ }
+ return {parcelSaved,arenaAccess:()=>session&&({id:session.id,token:session.arenaToken}),active,enabled,entryButtons,connect,launcher,panel,open,close,screen,submit,capture,sync,reconcile,logout:logoutCloud,paint,
          copyKey,saveKey,openKey,reveal,modal,ping,download};
 })();
 
 // Social Arena. An account's Arena access is separate from its save encryption and sync keys.
+// A transfer stack represents loose inventory only. Enhanced equipment retains
+// its level and accumulated enhancement failures across the trip.
+function giftSpec(tag){
+ if(tag==='gold')return {name:'Gold',kind:'Currency',cap:99999999};
+ if(typeof tag!=='string')return;
+ const equip=/^g(0|[1-9]\d{0,2})\.([0-8])\.([0-2])$/.exec(tag);
+ if(equip){
+   const [,id,rank,damage]=equip,g=arsenal[+id];
+   if(!g)return;
+   const plus=+rank,fails=+damage;
+   const suffix=(plus?' +'+plus:'')+(fails?' · '+fails+'/3 fails':'');
+   return {kind:g.slot+' · Lv '+g.lv,name:g.name+suffix,image:g.image,id:+id,plus,fails,cap:plus||fails?10000:99999999};
+ }
+ const item=/^([slrmjtc])(0|[1-9]\d?)$/.exec(tag);
+ if(!item)return;
+ const k=item[1],i=Number(item[2]);
+ const def=({
+  s:()=>[goods[i]?.[0],'Supply',potionArt(i)],
+  l:()=>[bounty[i]?.[0],'Loot',''],
+  r:()=>[relics[i],'Relic',art[8+i],1000],
+  c:()=>[ascScrolls[i]?.name,'Magic Scroll',potionArt(i+100),999999],
+  m:()=>[species[i]?.[1],'Material',materialArt(i)],
+  j:()=>[gemNames[i],'Gem',mineralIcon('gem',i)],
+  t:()=>[pixels[i]?.[0],'Mining tool',mineralIcon('tool',i)]
+ })[k]();
+ if(def[0])return {name:def[0],kind:def[1],image:def[2],cap:def[3]||99999999,id:i};
+}
+function giftInventory(p){
+ const d=frontierData(p),amounts=new Map();
+ const add=(tag,n)=>{if(Number.isSafeInteger(n)&&n>0)amounts.set(tag,n+(amounts.get(tag)||0))};
+ add('gold',p.gold);
+ for(const x of rows(p))if(!x.held&&x.qty>0){
+   const letter={Supply:'s',Loot:'l',Relic:'r'}[x.kind];
+   if(letter)add(letter+x.i,x.qty);
+ }
+ for(const [k,arr] of [['m',d.mats],['j',d.gems],['t',d.tools],['c',p.beyond.stock]])arr.forEach((n,i)=>add(k+i,n));
+ p.stock.forEach((qty,id)=>{
+   if(!qty||!arsenal[id])return;
+   const enhanced=(d.stash[id]||[]).slice(0,qty);
+   add('g'+id+'.0.0',qty-enhanced.length);
+   for(const copy of enhanced)add('g'+id+'.'+copy.plus+'.'+copy.fails,1);
+ });
+ return amounts;
+}
+function giftCheck(p,lines,sign){
+ if(!Array.isArray(lines)||!lines.length||lines.length>9)return false;
+ const current=giftInventory(p),seen=new Set(),incoming=new Map();
+ for(const pair of lines){
+   if(!Array.isArray(pair)||pair.length!==2)return false;
+   const [tag,qty]=pair,desc=giftSpec(tag),count=current.get(tag)||0;
+   if(!desc||!Number.isSafeInteger(qty)||qty<=0||qty>desc.cap||seen.has(tag))return false;
+   if(sign<0?count<qty:count+qty>desc.cap)return false;
+   if(sign>0&&tag[0]==='g'&&tag!=='gold'){
+     const total=(incoming.get(desc.id)||p.stock[desc.id])+qty;
+     if(!nat(total))return false;
+     incoming.set(desc.id,total);
+   }
+   seen.add(tag);
+ }
+ return seen.size<=8||seen.has('gold');
+}
+function giftApply(p,lines,sign){
+ if(!giftCheck(p,lines,sign))throw Error(sign<0?'stock':'capacity');
+ const d=frontierData(p);
+ for(const [tag,qty] of lines){
+   const {id,plus,fails}=giftSpec(tag),n=sign*qty,k=tag[0];
+   if(tag==='gold'){p.gold+=n;continue}
+   if(k==='g'){
+     p.stock[id]+=n;
+     if(sign>0&&!p.discovered.includes(id))p.discovered.push(id);
+     if(plus||fails){
+       const pile=d.stash[id]||(d.stash[id]=[]);
+       if(sign>0)for(let j=0;j<qty;j++)pile.push({id,plus,fails});
+       else{
+         let left=qty;
+         d.stash[id]=pile.filter(e=>{
+           if(left>0&&e.plus===plus&&e.fails===fails){left--;return false}
+           return true;
+         });
+       }
+     }
+   }else if(k==='r'){
+     for(let j=0;j<qty;j++){
+       if(sign>0)p.bag.push(id);else p.bag.splice(p.bag.indexOf(id),1);
+     }
+   }else{
+     ({s:p.pack,l:p.loot,m:d.mats,t:d.tools,j:d.gems,c:p.beyond.stock})[k][id]+=n;
+     if(sign>0&&k==='c')p.beyond.found[id]=true;
+     if(sign>0&&k==='l'&&!p.found.includes(id))p.found.push(id);
+   }
+ }
+}
+
+
 const guild=(()=>{
  'use strict';
  const endpoint='https://cymon-arena.woolly-slug-7015.chatgpt.site/api/arena';
@@ -3158,6 +3368,7 @@ const guild=(()=>{
    fetch(endpoint,{method:'POST',credentials:'omit',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
  }
  function clear(){
+   closeGift(true);
    const old=s;
    if(old){
      clearTimeout(old.timer);old.abort?.abort();
@@ -3190,6 +3401,7 @@ const guild=(()=>{
  }
  function observe(){
    const key=owner();
+   if(parcelView&&(!s||!giftCurrent(s,parcelView)||!active()))closeGift(true);
    const changed=page!==lastPage;
    lastPage=page;
    if(s&&key!==s.id)clear();
@@ -3209,6 +3421,7 @@ const guild=(()=>{
    const execute=async()=>{
      if(c!==s||owner()!==c.id)return false;
      const packet={token:c.token,op,...data};
+     if(!c.match||active())packet.mail=active()?2:1;
      if(!packet.id&&c.match&&op==='refresh')packet.id=c.match.id;
      const latest=JSON.stringify(card(P()));
      packet.busy=busy();
@@ -3229,6 +3442,7 @@ const guild=(()=>{
        c.fingerprint=latest;c.prevBusy=packet.busy;
        c.delta=d.now-Date.now();c.stamp=d.now;c.error='';c.code=d.code;
        if(d.friends)c.friends=d.friends.filter(v=>validCode(v.code));
+       if(d.mail)c.mail={...c.mail,...d.mail};
        if(op==='request'){c.draft='';const box=$('friendCode');if(box)box.value='';c.notice=c.friends.some(v=>v.kind==='sent'&&v.code===data.target)?'Request sent. Check your invitations below.':'Already in your contacts.'}
        if(op==='accept')c.notice='Friend added.';
        if(op==='remove')c.notice='Contact removed.';
@@ -3265,9 +3479,9 @@ const guild=(()=>{
  }
  function alertBar(){
    const msg=$('guildAlert');if(!msg)return;
-   const n=s?.friends.filter(v=>v.kind==='incoming').length||0,m=s?.match;
-   if(!s||entry||fight||active()||settingsOpen||!m&&!n){msg.innerHTML='';return}
-   const caption=m?m.phase==='live'?'Resume Live PvP':m.side?'Live duel invitation':'Challenge pending':n+' friend request'+(n===1?'':'s');
+   const n=s?.friends.filter(v=>v.kind==='incoming').length||0,m=s?.match,waiting=s?.mail?.waiting,resume=s?.code&&flight(s);
+   if(!s||entry||fight||active()||settingsOpen||!m&&!n&&!waiting&&!resume){msg.innerHTML='';return}
+   const caption=m?m.phase==='live'?'Resume Live PvP':m.side?'Live duel invitation':'Challenge pending':resume?'Resume transfer':waiting?'New transfer':n+' friend request'+(n===1?'':'s');
    const html='<button type="button" onclick="guild.open()">'+marks.friends+caption+' · Open Arena</button>';
    if(msg.innerHTML!==html)msg.innerHTML=html;
  }
@@ -3346,6 +3560,7 @@ const guild=(()=>{
  }
  function navigate(n){
    if(n===2||!s||!active())return false;
+   if(s.trading)return true;
    if(s.sending){s.notice='Sending challenge…';paint();return true}
    const m=s.match;
    if(m&&m.phase==='offer'&&m.side===0){
@@ -3396,6 +3611,303 @@ const guild=(()=>{
    }).join('')+'</div>';
  }
  const statsRow=p=>'<div class="gd-values">'+[['HP',p.hp],['ATK',p.atk],['DEF',p.def]].map(([k,v])=>'<span><small>'+k+'</small><b>'+v.toLocaleString('en-US')+'</b></span>').join('')+'</div>';
+ // Private transfers use the existing Arena identity. A reservation and its
+ // request ID are saved together before a parcel can be published or collected.
+ const giftErrors={
+   stock:'Check your gold and inventory. Only whole amounts in stock can be sent.',
+   capacity:'There is not enough room. Free up space in Inventory and try again.',
+   stale:'A newer save has already transferred items. Reopen your latest save to continue.',
+   changed:'This friend changed characters. Refresh Friends and review the recipient.',
+   mailfull:'The inbox is full or too many transfers were requested. Try again later.',
+   unavailable:'The game could not save the transfer. Allow browser storage and retry.',
+   taken:'This transfer was already claimed or is no longer available.',
+   expired:'The transfer expired. Your gold and items have been returned.',
+   cancelled:'Transfer cancelled. Your gold and items have been returned.',
+   friends:'Transfers are available only between accepted friends.',
+   different:'Open the original character to finish this transfer.',
+   network:'The Arena did not respond. Please check your connection.',
+   session:'Reopen the Arena with the same character and try again.'
+ };
+ const randomReceipt=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
+ const isReceipt=id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id);
+ const giftNumber=n=>n.toLocaleString('en-US');
+ let parcelView=null;
+ function logbook(p,c){
+   const book=p?.parcels;
+   return book&&book.code===c?.code&&nat(book.seq)?book:{code:c?.code,seq:0};
+ }
+ function flight(c){
+   const item=logbook(P(),c).pending;
+   return item&&isReceipt(item.tid)&&['claim','ship'].includes(item.op)&&
+     (item.op==='ship'||isReceipt(item.nonce))&&Array.isArray(item.lines)&&item.lines.every(v=>Array.isArray(v)&&giftSpec(v[0])&&Number.isSafeInteger(v[1])&&v[1]>0)?item:null;
+ }
+ async function postParcel(c,op,fields){
+   const a=new AbortController(),t=setTimeout(()=>a.abort(),11000);
+   let r,data;
+   try{
+     r=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:a.signal,
+        headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:c.token,op,...fields})});
+     data=await r.json();
+   }catch{throw Error('network')}finally{clearTimeout(t)}
+   if(!r.ok||!data?.ok)throw Error(data?.error||'network');
+   return data;
+ }
+ function giftCurrent(c,v){
+   return s===c&&c?.id===owner()&&P()?.id===v.profile&&c.code===v.code;
+ }
+ async function parcelSave(c,v,change){
+   if(!giftCurrent(c,v)||fight)throw Error('session');
+   const index=db.people.indexOf(P()),old=P(),next=JSON.parse(JSON.stringify(old));
+   const book=next.parcels=logbook(next,c);
+   change(next,book);
+   db.people[index]=next;
+   const prior=db.deliveryStamp;
+   if(!cloud.active())db.deliveryStamp=randomReceipt();
+   try{
+     if(!save())throw Error('unavailable');
+     if(cloud.active()&&!await cloud.parcelSaved())throw Error('unavailable');
+   }catch(e){
+     if(db.people[index]===next){
+       db.people[index]=old;db.deliveryStamp=prior;
+       if(cloud.active())cloud.capture();
+     }
+     throw e;
+   }
+ }
+ async function finishParcel(c,v,pending){
+   let result,error='';
+   try{
+     result=await postParcel(c,pending.op,{tid:pending.tid,profile:v.profile,nonce:pending.nonce});
+   }catch(e){
+     // Only a final response can release a reservation. A network failure
+     // keeps it pending so retrying cannot debit the same bundle twice.
+     if(pending.op==='ship'?['expired','cancelled'].includes(e.message):e.message==='taken')error=e.message;
+     else throw e;
+   }
+   if(!giftCurrent(c,v)||flight(c)?.tid!==pending.tid)throw Error('session');
+   if(!error&&(!result.parcel||result.parcel.id!==pending.tid||JSON.stringify(result.parcel.lines)!==JSON.stringify(pending.lines)))throw Error('network');
+   await parcelSave(c,v,(p,b)=>{
+     if(pending.op==='ship'){
+       if(error)giftApply(p,pending.lines,1);
+       else b.seq++;
+     }else if(!error)giftApply(p,result.parcel.lines,1);
+     delete b.pending;
+   });
+   if(error)throw Error(error);
+   v.mode='success';v.incoming=pending.op==='claim';v.lines=result.parcel.lines;v.name=result.parcel.name;
+   c.notice=v.incoming?'Transfer claimed.':'Transfer sent.';
+   if(c.mail){
+     c.mail.pending=(c.mail.pending||[]).filter(x=>x.id!==pending.tid);
+     c.mail.waiting=!!c.mail.pending.length;
+     c.mail.recent=[result.parcel,...(c.mail.recent||[]).filter(x=>x.id!==pending.tid)].slice(0,8);
+   }
+ }
+ async function commitGift(v){
+   const c=s;
+   if(!c||!active()||c.trading||v!==parcelView||!giftCurrent(c,v)||!['review','claim','retry'].includes(v.mode))return;
+   const mode=v.mode;
+   c.trading=true;v.mode='busy';v.problem='';drawGift(v);
+   try{
+     let pending=flight(c);
+     if(mode==='retry'){
+       if(!pending||pending.tid!==v.tid)throw Error('taken');
+     }else{
+       if(pending)throw Error('session');
+       if(mode==='review'){
+         const friend=c.friends.find(x=>x.kind==='friend'&&x.code===v.target);
+         if(!friend||friend.card.name!==v.name)throw Error('changed');
+         if(!giftCheck(P(),v.lines,-1))throw Error('stock');
+         const counts=giftInventory(P());
+         const prepared=await postParcel(c,'pack',{target:v.target,profile:v.profile,seq:logbook(P(),c).seq+1,to:v.name,card:card(P()),
+           lines:v.lines.map(([tag,n])=>[tag,n,counts.get(tag)])});
+         if(!isReceipt(prepared.tid)||JSON.stringify(prepared.lines)!==JSON.stringify(v.lines))throw Error('network');
+         pending={op:'ship',tid:prepared.tid,name:v.name,lines:v.lines};
+       }else{
+         if(!giftCheck(P(),v.lines,1))throw Error('capacity');
+         pending={op:'claim',tid:v.tid,nonce:randomReceipt(),name:v.name,lines:v.lines};
+       }
+       await parcelSave(c,v,(p,b)=>{
+         if(pending.op==='ship')giftApply(p,pending.lines,-1);
+         b.pending=pending;
+       });
+     }
+     await finishParcel(c,v,pending);
+   }catch(err){
+     v.mode='error';
+     const saved=giftCurrent(c,v)&&flight(c);
+     v.problem=giftErrors[err.message]||errors[err.message]||giftErrors.network;
+     if(saved)v.problem+=' Use Resume transfer in Friends to finish. Your request is saved.';
+     else if(err.message==='network')v.problem+=' No gold or items were moved.';
+   }finally{
+     c.trading=false;
+     if(s===c){
+       if(parcelView===v&&giftCurrent(c,v))drawGift(v);
+       paint();alertBar();
+       if(c.count)await c.queue;
+       if(c===s&&active())await send();
+     }
+   }
+ }
+
+
+ const giftMark=svg('<path d="M4 10h16v11H4zM3 6h18v4H3zM12 6v15M12 6C10 1 5 1 6 4q.6 2 6 2ZM12 6c2-5 7-5 6-2q-.6 2-6 2Z"/>');
+ const coinMark=svg('<ellipse cx="12" cy="7" rx="8.5" ry="4"/><path d="M3.5 7v10c0 5.2 17 5.2 17 0V7m-17 5c0 5.2 17 5.2 17 0M12 5.5v3"/>');
+ const tradeBtn=(code,disabled)=>`<button type="button" class="gd-gift-button" ${disabled?'disabled':''} onclick="guild.gift('show','${code}')">${giftMark} Transfer</button>`;
+ function giftLabel(tag,n){
+   const item=giftSpec(tag);
+   return tag==='gold'?giftNumber(n)+' gold':(item?.name||'Item')+' ×'+giftNumber(n);
+ }
+ function giftIcon(tag,meta){
+   return `<span class="gt-icon ${tag==='gold'?'gt-coin':''}">${meta?.image?'<img src="'+esc(meta.image)+'" loading="lazy" alt="">':tag==='gold'?coinMark:giftMark}</span>`;
+ }
+ function giftSummary(lines){
+   return '<div class="gt-list">'+lines.map(([tag,n])=>{
+     const x=giftSpec(tag);
+     return `<div>${giftIcon(tag,x)}<span>${esc(x?.name||'Item')}<small>${esc(x?.kind||'')}</small></span><b>${tag==='gold'?'':'×'}${giftNumber(n)}</b></div>`;
+   }).join('')+'</div>';
+ }
+ function mailbox(c){
+   const pending=flight(c),incoming=c.mail?.pending||[],recent=c.mail?.recent||[];
+   const bundle=r=>esc(r.lines.map(([tag,n])=>giftLabel(tag,n)).join(' · '));
+   const when=r=>`<small>${stamp(r.sent)}</small>`;
+   const status=r=>r.claimed===-1?'Closed':r.claimed?'Claimed':'Awaiting claim';
+   return (pending?`<div class="gt-mail gt-paused"><div><b>Transfer in progress</b><span>${pending.op==='claim'?'From':'To'} ${esc(pending.name)} · ${bundle(pending)}</span></div><button class="ghost" onclick="guild.gift('resume')">Resume transfer</button></div>`:'')+
+     (incoming.length?`<section class="gt-inbox"><h2>${giftMark} Incoming transfers</h2>${incoming.map(r=>`<div class="gt-mail"><div><b>From ${esc(r.name)}</b>${when(r)}<span>${bundle(r)}</span></div><button class="primary" ${pending||c.trading?'disabled':''} onclick="guild.gift('openClaim','${r.id}')">Claim</button></div>`).join('')}</section>`:'')+
+     (recent.length?`<details class="gt-history" ontoggle="guild.history(this)" ${c.showPast?'open':''}><summary>Transfer history</summary>${recent.map(r=>`<div class="gt-mail"><div><b>${r.from?'From':'To'} ${esc(r.name)}</b>${when(r)}<span>${bundle(r)}</span></div><small class="${r.claimed>0?'gt-ok':''}">${status(r)}</small></div>`).join('')}</details>`:'');
+ }
+ function paintMail(c){
+   const node=$('guildMail');if(!node)return;
+   const html=mailbox(c);
+   if(html!==node.dataset.last){node.dataset.last=html;node.innerHTML=html}
+ }
+ function closeGift(force=false){
+   if(s?.trading&&!force)return;
+   parcelView=null;
+   const el=$('giftDialog');if(el?.open)el.close();
+ }
+ function openGift(action,value){
+   const c=s,p=P();if(!c?.code||!p||!active()||c.trading||c.match?.phase==='live')return;
+   const pending=flight(c);
+   const v={code:c.code,profile:p.id,mode:'edit',target:value,amounts:new Map(),query:'',filter:'all',problem:''};
+   if(action==='show'){
+     if(pending||c.error||c.match||c.sending)return;
+     const friend=c.friends.find(x=>x.kind==='friend'&&x.code===value);if(!friend)return;
+     v.name=friend.card.name;v.face=face(friend.card);
+     v.stock=giftInventory(p);
+     v.rows=[...v.stock.entries()].filter(([key])=>key!=='gold').map(([tag,qty])=>({tag,qty,...giftSpec(tag)})).sort((a,b)=>a.name.localeCompare(b.name));
+   }else if(action==='openClaim'){
+     const r=c.mail?.pending?.find(x=>x.id===value);
+     if(!r||pending)return;
+     Object.assign(v,{mode:'claim',name:r.name,tid:r.id,lines:r.lines,incoming:true});
+   }else if(action==='resume'&&pending){
+     Object.assign(v,{mode:'retry',name:pending.name,tid:pending.tid,lines:pending.lines,incoming:pending.op==='claim'});
+   }else return;
+   parcelView=v;drawGift(v);
+ }
+ function giftRows(v){
+   const rows=v.rows.filter(r=>(v.filter==='all'||v.amounts.get(r.tag))&&
+    (r.name+' '+r.kind).toLowerCase().includes(v.query.toLowerCase().trim()));
+   if(!rows.length)return '<p class="gt-empty">'+(!v.rows.length?'No spare items. Unequip gear or collect loot to send it here.':v.filter==='selected'?'No matching items selected.':'No items match this search.')+'</p>';
+   return rows.map(x=>{
+     const t=x.tag,n=v.amounts.get(t)||0,title=esc(x.name);
+     return `<div class="gt-stack" id="gtRow${t}" data-picked="${!!n}">
+      ${giftIcon(t,x)}<span><b>${title}</b><small>${esc(x.kind)} · ${giftNumber(x.qty)} in stock</small></span>
+      <div class="gt-stepper"><button type="button" aria-label="Remove one ${title}" id="gtMinus${t}" ${!n?'disabled':''} onclick="guild.gift('step','${t}',-1)">−</button>
+       <input type="text" inputmode="numeric" autocomplete="off" aria-label="Quantity of ${title}" id="gtQty${t}" maxlength="8" value="${n||''}" placeholder="0" oninput="guild.gift('amount','${t}',this.value)">
+       <button type="button" aria-label="Add one ${title}" id="gtPlus${t}" ${n>=x.qty?'disabled':''} onclick="guild.gift('step','${t}',1)">+</button></div></div>`;
+   }).join('');
+ }
+ function editGift(v){
+   const balance=v.stock.get('gold')||0;
+   return `<div class="gt-amount"><label for="gtQtygold">${coinMark} Gold</label><small>Balance <b>${giftNumber(balance)}</b></small>
+    <div><input id="gtQtygold" type="text" inputmode="numeric" autocomplete="off" maxlength="8" value="${v.amounts.get('gold')||''}" placeholder="0" ${!balance?'disabled':''} oninput="guild.gift('amount','gold',this.value)">
+    <button class="ghost" type="button" ${balance<2?'disabled':''} onclick="guild.gift('amount','gold',${Math.floor(balance/2)})">Half</button>
+    <button class="ghost" type="button" ${!balance?'disabled':''} onclick="guild.gift('amount','gold',${balance})">Max</button></div></div>
+    <div class="gt-split"><h3>Inventory</h3><small id="gtSlots"></small></div>
+    ${v.rows.length?`<div class="gt-find"><input id="gtSearch" type="search" placeholder="Search items" aria-label="Search inventory" value="${esc(v.query)}" oninput="guild.gift('find',this.value)"><button type="button" id="gtSelected" class="ghost" aria-pressed="${v.filter==='selected'}" onclick="guild.gift('filter')">Selected</button></div>`:''}
+    <div id="gtRows" class="gt-rows">${giftRows(v)}</div><p class="gt-note">Only items in your bag are shown. Equipped gear stays with you.</p>`;
+ }
+ function giftLines(v){
+   return [...v.amounts].filter(([k,n])=>n>0).sort(([a],[b])=>Number(b==='gold')-Number(a==='gold'));
+ }
+ function totals(v,problem=''){
+   const lines=giftLines(v),money=v.amounts.get('gold')||0,slots=lines.length-Number(!!money);
+   const count=lines.reduce((acc,[id,n])=>acc+(id==='gold'?0:n),0);
+   $('gtSlots').textContent=slots+' / 8 slots';
+   $('gtTotals').textContent=giftNumber(money)+' gold · '+giftNumber(count)+' item'+(count===1?'':'s');
+   $('gtReview').disabled=!lines.length||!!problem;
+   $('gtError').textContent=problem;
+ }
+ function alterGift(v,tag,raw){
+   const cap=v.stock.get(tag)||0;
+   const input=$('gtQty'+tag);
+   let n=Number(raw),msg='';
+   if(!/^\d{0,8}$/.test(String(raw))||n>cap||n<0){msg='Choose a whole number from 0 to '+giftNumber(cap)+'.';n=v.amounts.get(tag)||0}
+   if(n>0&&tag!=='gold'&&!v.amounts.get(tag)&&giftLines(v).filter(([k])=>k!=='gold').length>=8){
+     n=0;msg='All eight slots are full. Remove an item to select another.';
+   }
+   if(n)v.amounts.set(tag,n);else v.amounts.delete(tag);
+   input.value=n?String(n):'';
+   if(tag!=='gold'){
+     $('gtMinus'+tag).disabled=n===0;$('gtPlus'+tag).disabled=n>=cap;
+     $('gtRow'+tag).dataset.picked=String(n>0);
+     if(!n&&v.filter==='selected')$('gtRows').innerHTML=giftRows(v);
+   }
+   totals(v);$('gtError').textContent=msg;
+ }
+
+ function drawGift(v){
+   if(parcelView!==v)return;
+   const dlg=$('giftDialog'),done=v.mode==='success',working=v.mode==='busy',edit=v.mode==='edit',retry=v.mode==='retry';
+   const header=edit?'Transfer':v.mode==='review'?'Review transfer':v.mode==='claim'?'Claim transfer':working?'Saving transfer…':done?v.incoming?'Transfer claimed':'Transfer sent':retry?'Resume transfer':'Transfer update';
+   const contact=`<div class="gt-recipient">${v.face?`<img src="${esc(v.face)}" alt="">`:giftMark}<div><small>${v.incoming?'From':'To'}</small><strong>${esc(v.name)}</strong></div>${v.target&&validCode(v.target)?'<small>'+nice(v.target)+'</small>':''}</div>`;
+   let middle='',bottom='';
+   if(edit){
+     middle=editGift(v);
+     bottom=`<small id="gtTotals"></small><button id="gtReview" type="button" class="primary" onclick="guild.gift('review')">Review</button>`;
+   }else if(working){
+     middle='<div class="gt-working" role="status">Saving your request. Keep the game open.</div>';
+   }else if(v.mode==='error'){
+     middle=`<p class="gt-note" role="alert">${esc(v.problem)}</p>`;
+     bottom=`<button class="ghost" onclick="guild.gift('close')">Close</button>`;
+   }else{
+     const take=v.incoming;
+     let note=take?'Add this delivery to '+esc(P().name)+'’s inventory.':'Your friend can claim this delivery even if they are offline now. Sent transfers are final.';
+     if(retry)note=take?'Recover the original claim. You will only receive this delivery once.':'Check the original delivery and finish it. Your gold and items are already reserved.';
+     if(done)note=take?'Added to '+esc(P().name)+'’s inventory.':'Your friend can claim this in Friends. You can check its status in Transfer history.';
+     middle=giftSummary(v.lines)+(!take&&!retry?`<div class="gt-balance"><span>Gold remaining</span><b>${giftNumber(P().gold-(done?0:v.amounts.get('gold')||0))}</b></div>`:'')+`<p class="gt-note">${note}</p>`;
+     bottom=done?`<button class="primary" onclick="guild.gift('close')">Done</button>`:`<button class="ghost" onclick="guild.gift('${take||retry?'close':'edit'}')">${take||retry?'Cancel':'Edit'}</button><button type="button" class="primary" onclick="guild.gift('confirm')">${retry?'Resume transfer':take?'Claim now':'Send transfer'}</button>`;
+   }
+   dlg.innerHTML=`<div class="gt-head"><h2 id="gtHeading">${done?'✓ ':''}${header}</h2>${!working?'<button type="button" class="gt-close" aria-label="Close transfer" onclick="guild.gift(\'close\')">×</button>':''}</div>
+    <div class="gt-body">${contact}${middle}</div><div id="gtError" role="alert"></div>${bottom?'<div class="gt-bottom">'+bottom+'</div>':''}`;
+   dlg.oncancel=e=>{e.preventDefault();closeGift()};
+   if(!dlg.open)dlg.showModal();
+   if(edit)totals(v);
+ }
+ function gift(action,tag,value){
+   if(action==='close')return closeGift();
+   if(['show','openClaim','resume'].includes(action))return openGift(action,tag);
+   const v=parcelView;
+   if(!v||!s||!active()||s.trading||!giftCurrent(s,v))return;
+   if(action==='confirm')return commitGift(v);
+   if(action==='edit'&&v.mode==='review'){v.mode='edit';drawGift(v);return}
+   if(v.mode!=='edit')return;
+   if(action==='review'){
+     v.lines=giftLines(v);
+     if(!giftCheck(P(),v.lines,-1)){totals(v,giftErrors.stock);return}
+     v.mode='review';drawGift(v);
+   }
+   if(action==='find'||action==='filter'){
+     if(action==='find')v.query=tag;
+     else{v.filter=v.filter==='all'?'selected':'all';$('gtSelected').setAttribute('aria-pressed',String(v.filter==='selected'))}
+     $('gtRows').innerHTML=giftRows(v);
+   }
+   if((action==='step'||action==='amount')&&(tag==='gold'||v.stock.has(tag))){
+     alterGift(v,tag,action==='step'?(v.amounts.get(tag)||0)+value:value);
+   }
+ }
+
+
  function member(v,c){
    const {card:p,code}=v;
    const state=c.error?'unknown':v.state;
@@ -3404,7 +3916,7 @@ const guild=(()=>{
    const disabled=c.match?'disabled':'';
    const button=(type,caption,show)=>'<button type="button" class="'+(type==='live'?'primary':'ghost')+'" '+(show?disabled:'disabled')+' onclick="guild.act(\''+type+'\',\''+code+'\')">'+marks[type]+caption+'</button>';
    return '<section class="gd-member"><div class="gd-id"><img src="'+face(p)+'" alt=""><div><h3>'+esc(p.name)+'</h3><span>Lv '+p.lv+' · '+esc(p.race)+' · '+esc(p.path)+'</span></div><span class="gd-dot '+state+'">'+status+'</span></div>'+
-   statsRow(p)+'<div class="gd-actions">'+button('live','Live PvP',online)+button('shadow','Shadow PvP',true)+'</div>'+
+   statsRow(p)+'<div class="gd-actions">'+button('live','Live PvP',online)+button('shadow','Shadow PvP',true)+'</div>'+tradeBtn(code,c.match||c.error||c.trading||flight(c))+
    '<details '+(c.open.has(code)?'open ':'')+'ontoggle="guild.detail(\''+code+'\',this.open,this)"><summary>Equipment &amp; skills</summary>'+kitLine(p)+
    '<p class="gd-note">'+classArts[p.path].map((a,i)=>esc(a.name)+(a.ranked?' · Rank '+p.skills[i]:'')).join('<br>')+'</p><div class="gd-between"><small>'+nice(code)+'</small><button class="gd-link" onclick="guild.act(\'remove\',\''+code+'\')">Remove friend</button></div></details>'+
    '<small class="gd-seen">'+(state==='online'||state==='busy'?'Stats updated '+stamp(v.changed):'Last seen '+stamp(v.seen)+' · Stats '+stamp(v.changed))+'</small></section>';
@@ -3436,9 +3948,10 @@ const guild=(()=>{
       const stamp=c.match?.id+'-'+c.match?.phase+'-'+String(!!c.exitId);
       if(challenge.dataset.match!==stamp){challenge.dataset.match=stamp;challenge.innerHTML=c.match&&c.exitId===c.match.id?'<p class="gd-note">Closing your last duel when the connection returns.</p>':invitation(c.match)}
    }
+   paintMail(c);
    const list=$('guildRoster');
    if(list&&c.code){
-     const k=JSON.stringify([c.friends.map(({seen,...v})=>v.state==='offline'?{...v,seen}:v),c.match?.id,c.match?.phase,c.error]);
+     const k=JSON.stringify([c.friends.map(({seen,...v})=>v.state==='offline'?{...v,seen}:v),c.match?.id,c.match?.phase,c.error,c.trading,flight(c)?.tid]);
      if(k!==list.dataset.key){list.dataset.key=k;list.innerHTML=roster(c)}
    }
    clock();
@@ -3448,14 +3961,14 @@ const guild=(()=>{
    const link=cloud.active()?'Your Player ID shares the active character.':'This local character has its own friend code on this browser.';
    const line='<p id="gdMessage" role="status">'+esc(c?.error||c?.notice||joinFail||(c&&!c.code?'Connecting to Arena…':''))+'</p><button class="ghost" id="gdRetry" '+(c?.error?'':'hidden')+' onclick="guild.retry()">Retry</button>';
    const banner='<div class="gd-cover" style="background-image:linear-gradient(92deg,#151616fa 4%,#13151ad4 38%,#17181b30),url('+ascArena+')"><div class="ey">Tartaros · Friends</div><h2>'+(c?.code?'Your friend code':'Challenge a friend')+'</h2>'+
-    (c?.code?'<div class="gd-code"><strong>'+nice(c.code)+'</strong><button class="ghost" onclick="guild.copy(this)" aria-label="Copy friend code">'+marks.copy+'Copy</button></div><p>'+esc(p.name)+' · Lv '+level(p)+' · '+esc(career(p))+'</p>':'<p>Face a friend live or spar with a bot using their latest character.</p>')+'</div>';
-   if(!c?.code)return banner+'<section class="gd-intro card pad"><h2>Enable Friends</h2><p>'+link+' Share only the friend code. Never share your Save Key.</p><p>Requests show your character name. Accepted friends see your presence, last seen time, class, level, stats, skills and equipment. The Arena saves that snapshot until you delete it.</p>'+
+    (c?.code?'<div class="gd-code"><strong>'+nice(c.code)+'</strong><button class="ghost" onclick="guild.copy(this)" aria-label="Copy friend code">'+marks.copy+'Copy</button></div><p>'+esc(p.name)+' · Lv '+level(p)+' · '+esc(career(p))+'</p>':'<p>Send gold and items, duel live or spar with a friend’s shadow.</p>')+'</div>';
+   if(!c?.code)return banner+'<section class="gd-intro card pad"><h2>Enable Friends</h2><p>'+link+' Share only the friend code. Never share your Save Key.</p><p>Requests show your character name. Accepted friends see your presence, last seen time, class, level, stats, skills and equipment. The Arena saves that snapshot until you delete it. Transfers use the selected quantities to check your stock. Only the contents of a sent transfer are shown to the recipient.</p>'+
      line+(!c?'<button class="primary" onclick="guild.join()">'+marks.friends+'Enable Friends</button>':'<button class="gd-link" onclick="guild.cancel()">Cancel</button>')+'</section>';
    return banner+'<div id="guildChallenge">'+invitation(c.match)+'</div><div class="gd-board"><aside class="gd-tools card pad"><div class="gd-between"><h2>Add friend</h2><button type="button" class="gd-link" onclick="guild.retry()">'+marks.sync+'Refresh</button></div>'+
     '<form class="gd-add" onsubmit="event.preventDefault();guild.add()"><label for="friendCode">Friend code</label><input id="friendCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" value="'+esc(c.draft)+'" oninput="guild.draft(this.value)"><button class="primary">Send request</button></form>'+line+
     '<details class="gd-how" '+(globalThis.matchMedia?.('(max-width:820px)').matches?'':'open')+'><summary>Duel rules</summary><div class="gd-rules"><h3>'+marks.live+'Live PvP</h3><p>Both players lock a move within 45 seconds. Three technique charges, no items. At round 40, the higher HP percentage wins.</p><h3>'+marks.shadow+'Shadow PvP</h3><p>Fight a copy of your friend’s last synced build, even while they are offline. Their save stays untouched.</p></div></details>'+
-    '<details class="gd-privacy"><summary>Sharing settings</summary><p>'+link+' Only accepted friends can see your build. You can delete your Arena data without deleting your game.</p><button class="gd-link" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Delete Arena data</button><div class="gd-delete" hidden><p>Remove your shared character, friends and duels? This cannot be undone.</p><div class="gd-actions"><button class="ghost" onclick="this.parentElement.parentElement.hidden=true;this.parentElement.parentElement.previousElementSibling.hidden=false">Keep</button><button class="primary" onclick="guild.erase()">Delete now</button></div></div></details><small id="gdUpdated">Synced '+new Date(c.stamp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</small></aside>'+
-    '<div id="guildRoster">'+roster(c)+'</div></div>';
+    '<details class="gd-privacy"><summary>Sharing settings</summary><p>'+link+' Only accepted friends can see your build. You can delete your Arena data without deleting your game.</p><button class="gd-link" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Delete Arena data</button><div class="gd-delete" hidden><p>Remove your shared character, friends and duels? Claim incoming transfers first. Sent transfers stay with their recipients. This cannot be undone.</p><div class="gd-actions"><button class="ghost" onclick="this.parentElement.parentElement.hidden=true;this.parentElement.parentElement.previousElementSibling.hidden=false">Keep</button><button class="primary" onclick="guild.erase()">Delete now</button></div></div></details><small id="gdUpdated">Synced '+new Date(c.stamp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</small></aside>'+
+    '<div class="gt-roster"><div id="guildMail">'+mailbox(c)+'</div><div id="guildRoster">'+roster(c)+'</div></div></div>';
  }
  function view(p){
    if(!p)return oldArena(p);
@@ -3471,6 +3984,7 @@ const guild=(()=>{
  }
  async function act(op,target){
    if(!s||!active())return;
+   if(s.trading||parcelView)return;
    if(op==='shadow')return shadow(target);
    if(op==='remove'&&s.friends.find(v=>v.code===target)?.kind==='friend'&&!confirm('Remove this friend and stop sharing your status with each other?'))return;
    if(op==='live'){
@@ -3490,7 +4004,7 @@ const guild=(()=>{
    if(s?.match?.phase==='live'&&active()&&s.exitId!==s.match.id){updateMatch(s,s.match,{op:'resume'});schedule(0)}
  }
  function change(n=0){
-   if(n&&(s?.match||s?.sending)){s.notice='Finish or cancel your challenge first.';paint();return}
+   if(n&&(s?.match||s?.sending||s?.trading)){s.notice='Finish or cancel your challenge first.';paint();return}
    tab=n?'solo':'friends';render();alertBar();resume();
    if(s&&active())schedule(10);
  }
@@ -3508,7 +4022,13 @@ const guild=(()=>{
   join:()=>connect(true),retry:()=>s?send(s.code?'refresh':'join',{manual:true}):connect(true),
   draft:t=>{if(s)s.draft=t},detail:(id,on,node)=>{if(s&&node.isConnected){if(on)s.open.add(id);else s.open.delete(id)}},
   cancel:()=>{if(!s||s.code)return;try{localStorage.removeItem(prefix+s.id)}catch{}clear();render()},
-  erase:()=>send('erase')
+  erase:()=>{
+    if(!s)return;
+    if(s.trading||s.mail?.waiting||db.people.some(p=>logbook(p,s).pending)){
+      s.notice='Finish all transfers and claim your inbox before deleting Arena data.';paint();return;
+    }
+    return send('erase');
+  },gift,history:node=>{if(s&&node.isConnected)s.showPast=node.open}
  };
 })();
 
@@ -3774,8 +4294,11 @@ function ascOpts(p,f,plan){
 }
 function ascUse(f,p,slot,notes){
  const i=slot-100,u=f.a,v=f.b;
- if(!ascScrolls[i]||!ascUseAllowed(f,i)||!p.beyond.stock[i])return false;
- p.beyond.stock[i]--;u.cast=i;notes.push(ascScrolls[i].name);sound.cue('spell');
+ if(!Number.isInteger(i)||!ascScrolls[i]||!ascUseAllowed(f,i)||!(p.beyond.stock[i]>0)||f.scrollTurn===f.round)return false;
+ f.scrollTurn=f.round;
+ f.plans[0].item=-1;
+ const left=--p.beyond.stock[i];u.cast=i;
+ notes.push(p.name+' used '+ascScrolls[i].name+(left?' · '+left+' left':' · Last copy consumed'));sound.cue('spell');
  switch(i){
    case 2:f.h[0]=Math.min(u.hp,f.h[0]+Math.ceil(u.hp*.1));break;
    case 3:{
@@ -3812,9 +4335,13 @@ function ascScrollDamage(f,w,notes){
  if(total)notes.push((cast===5?'Firestorm':'Void')+' · '+total+' damage');
  return total;
 }
+function ascItemNote(n){
+ const card=ascScrolls[n-100];
+ return card?card.effect+' · Consumes one scroll this round.':'';
+}
 function ascLookItem(n){
  const tip=$('ascItemDetail');
- if(tip)tip.textContent=ascScrolls[n-100]?.effect||'';
+ if(tip)tip.textContent=ascItemNote(n);
 }
 function ascChooseCard(i){
  if(!ascScrolls[i]||fight)return;
@@ -3838,17 +4365,18 @@ function ascSetFilter(name){
  if(section)section.innerHTML=ascDeck(P(),page===4);
 }
 function ascDeck(p,buy=false){
- const d=p.beyond,show=i=>(!buy||i<10)&&(ascFilter==='All'||(ascFilter==='Owned'?d.stock[i]>0:ascScrolls[i].rarity===ascFilter));
+ if(!buy&&!p.beyond.stock.some(n=>n>0))return '<p class="ac-text">No scrolls in your bag. Find them on hunts or buy them in your kingdom. Each scroll is consumed after one use.</p>';
+ const d=p.beyond,show=i=>(buy?i<10:d.stock[i]>0)&&(ascFilter==='All'||(ascFilter==='Owned'?d.stock[i]>0:ascScrolls[i].rarity===ascFilter));
  const indices=ascScrolls.map((m,i)=>i).filter(show);
  const i=indices.includes(ascBook)?ascBook:indices[0];
  const s=ascScrolls[i];
  const cost=s?[60,500,5000,25000][ascRarity(s.rarity)]:0;
  const available=s&&!buy&&!!d.stock[i]&&p.secret!=='ascended';
  const thumb=j=>`<button class="ac-thumb ac-${ascScrolls[j].rarity}" aria-pressed="${i===j}" onclick="ascChooseCard(${j})">
-  <img loading="lazy" alt="" src="${ascPic('scrolls',ascScrolls[j].id)}"><span>${esc(ascScrolls[j].name.replace('Scroll of ',''))}</span><small>${buy?ascMoney(j<5?60:500)+'g':d.stock[j]?'×'+d.stock[j]:d.found[j]?'Collected':'Undiscovered'}</small></button>`;
+  <img loading="lazy" alt="" src="${ascPic('scrolls',ascScrolls[j].id)}"><span>${esc(ascScrolls[j].name.replace('Scroll of ',''))}</span><small>${buy?ascMoney(j<5?60:500)+'g':'×'+ascMoney(d.stock[j])}</small></button>`;
  return `<div class="ac-wrap">
-   <p class="ac-text">${buy?'Common and Rare scrolls are sold here. Hunt powerful foes for Epic and Legendary cards.':'Use one scroll in the Item slot during a hunt, a story battle or solo practice. Scrolls are consumed on use.'}</p>
-   <div class="ac-filter">${['All','Owned','Common','Rare',...(buy?[]:['Epic','Legendary'])].map(k=>`<button aria-pressed="${ascFilter===k}" onclick="ascSetFilter('${k}')">${k}</button>`).join('')}</div>
+   <p class="ac-text">${buy?'Common and Rare scrolls are sold here. Hunt powerful foes for Epic and Legendary cards.':'Choose a scroll in the Item slot. Each round uses one copy, even on a loss or draw.'}</p>
+   <div class="ac-filter">${(buy?['All','Owned','Common','Rare']:['All',...new Set(ascScrolls.filter((s,i)=>d.stock[i]>0).map(x=>x.rarity))]).map(k=>`<button aria-pressed="${ascFilter===k}" onclick="ascSetFilter('${k}')">${k}</button>`).join('')}</div>
    ${s?`<div class="ac-book"><div class="ac-deck">${indices.map(thumb).join('')}</div>
     <div class="ac-face"><img loading="lazy" src="${ascPic('cards',s.id)}" alt="${esc(s.name)}"><div>
     <small>${s.rarity} · Owned ${d.stock[i]}</small><h3>${esc(s.name)}</h3><p>${esc(s.effect)}</p>
@@ -3857,8 +4385,8 @@ function ascDeck(p,buy=false){
    </div>`;
 }
 function ascBookPanel(p,buy=false){
- if(buy&&['Legendary','Epic'].includes(ascFilter))ascFilter='All';
- return `<details class="card pad ac-library"><summary>Magic Scrolls <span>${buy?'Browse shop':p.beyond.found.filter(Boolean).length+' / 16 collected'}</span></summary><div id="ascBook">${ascDeck(p,buy)}</div></details>`;
+ if(buy&&['Legendary','Epic'].includes(ascFilter)||!buy&&(ascFilter==='Owned'||!ascScrolls.some((s,i)=>s.rarity===ascFilter&&p.beyond.stock[i]>0)))ascFilter='All';
+ return `<details class="card pad ac-library"><summary>Magic Scrolls <span>${buy?'Browse shop':ascMoney(p.beyond.stock.reduce((sum,n)=>sum+n,0))+' in bag'}</span></summary><div id="ascBook">${ascDeck(p,buy)}</div></details>`;
 }
 
 function ascGo(k,travel=false){
@@ -3965,19 +4493,6 @@ function ascGearLine(g){
  const source=g.legendary?'Legendary · Mentor':g.exclusive?'Rare · Exclusive drop':g.series;
  return [source,who,g.paired?'Dual Swords':g.kind,elements[g.e],'Lv '+g.lv,'+'+g.value+' '+g.stat.toUpperCase()].filter(Boolean).map(esc).join(' · ')+'<br>'+esc(g.effect);
 }
-function ascLoadout(p){
- const d=p.beyond,all=Object.values(ascGear);
- const count=all.filter(g=>p.discovered.includes(g.id)).length;
- return `<details class="card pad ac-library"><summary>Beyond Ascension gear <span>${count} / ${all.length} collected</span></summary>
-    <p class="ac-text">Collect shop equipment, monster drops and legendary mentor rewards. Open a tier to inspect its items.</p>
-    ${[90,91,120,150,180,210,240,280].map(lv=>`<details class="ac-tier"><summary>Lv ${lv} · ${all.filter(g=>g.lv===lv).length} items</summary><div class="ac-gear">${all.filter(g=>g.lv===lv).map(g=>{
-      const info=ascPack['exclusive-equipment'].find(v=>v.id===g.code);
-      const npc=ascPack.npcs.find(v=>v.quest_reward===g.code);
-      const where=info?ascMonsters.find(v=>v.id===info.drop_from).name+' · '+info.drop_chance_percent+'%':npc?npc.name+' · '+(npc.map_name||ascMaps.find(v=>v.id===npc.map).name):'Kingdom shop · '+ascMoney(g.cost)+'g';
-      return `<section><img alt="" loading="lazy" src="${g.image}"><div><strong>${esc(g.name)}${p.discovered.includes(g.id)?' ✓':''}</strong><small>${esc(where)}</small><p>${gearLine(g)}</p></div></section>`;
-     }).join('')}</div></details>`).join('')}</details>`;
-}
-
 readProfiles();
 render();
 setInterval(()=>{if(!fight||fight.end||fight.scouting)return;const forms=[fight.a,fight.b,...(fight.party||[]).map(m=>m.fighter)];if(forms.some(v=>v.dragonUntil&&Date.now()>=v.dragonUntil))render()},500);
