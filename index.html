@@ -756,7 +756,7 @@ button.beast-target {
 .ac-library .ac-tier{padding:8px 0;margin:0;border:0;border-top:1px solid #574a40}
 .ac-tier>summary{font:600 .98rem/1.35 system-ui}
 .ac-gear section{display:flex;align-items:center;gap:11px;padding:11px;border-radius:8px;background:#161517}
-.ac-wrap{padding:18px 0 5px}
+.ac-wrap{padding:0 0 5px}
 .ac-text{font:400 .95rem/1.55 system-ui;color:var(--mist);margin:12px 0}
 .ac-filter{margin-bottom:14px}
 .ac-filter button{border-color:#625041;background:#211d1c;padding:7px 13px}
@@ -3750,7 +3750,12 @@ function ascScrollTrade(i,buy){
    if(page!==6||p.beyond.stock[i]<=0)return;
    p.beyond.stock[i]--;p.gold+=Math.floor(cost/2);
  }
+ const y=$('ascBook')?.querySelector?.('.ac-deck')?.scrollTop||0;
+ ascBook=i;
+ if(!buy&&ascFilter==='Owned'&&!p.beyond.stock[i])ascFilter='All';
  feedback=item.name+(buy?' purchased.':' sold.');save();render();
+ const panel=$('ascBook')?.closest?.('details');
+ if(panel){panel.open=true;ascRestoreDeck(y)}
 }
 const ascRarity=r=>['Common','Rare','Epic','Legendary'].indexOf(r);
 function ascStatus(p){
@@ -3815,7 +3820,16 @@ function ascChooseCard(i){
  if(!ascScrolls[i]||fight)return;
  ascBook=i;
  const section=$('ascBook');
- if(section)section.innerHTML=ascDeck(P(),page===4);
+ if(section){
+   const y=section.querySelector?.('.ac-deck')?.scrollTop||0;
+   section.innerHTML=ascDeck(P(),page===4);
+   ascRestoreDeck(y);
+   section.querySelector?.('.ac-thumb[aria-pressed=true]')?.focus({preventScroll:true});
+ }
+}
+function ascRestoreDeck(y){
+ const deck=$('ascBook')?.querySelector?.('.ac-deck');
+ if(deck)deck.scrollTop=y;
 }
 function ascSetFilter(name){
  if(!['All','Owned','Common','Rare','Epic','Legendary'].includes(name))return;
@@ -3833,7 +3847,6 @@ function ascDeck(p,buy=false){
  const thumb=j=>`<button class="ac-thumb ac-${ascScrolls[j].rarity}" aria-pressed="${i===j}" onclick="ascChooseCard(${j})">
   <img loading="lazy" alt="" src="${ascPic('scrolls',ascScrolls[j].id)}"><span>${esc(ascScrolls[j].name.replace('Scroll of ',''))}</span><small>${buy?ascMoney(j<5?60:500)+'g':d.stock[j]?'×'+d.stock[j]:d.found[j]?'Collected':'Undiscovered'}</small></button>`;
  return `<div class="ac-wrap">
-   <div class="ac-line"><h2>Magic Scrolls</h2><small>${d.found.filter(Boolean).length} / 16 collected</small></div>
    <p class="ac-text">${buy?'Common and Rare scrolls are sold here. Hunt powerful foes for Epic and Legendary cards.':'Use one scroll in the Item slot during a hunt, a story battle or solo practice. Scrolls are consumed on use.'}</p>
    <div class="ac-filter">${['All','Owned','Common','Rare',...(buy?[]:['Epic','Legendary'])].map(k=>`<button aria-pressed="${ascFilter===k}" onclick="ascSetFilter('${k}')">${k}</button>`).join('')}</div>
    ${s?`<div class="ac-book"><div class="ac-deck">${indices.map(thumb).join('')}</div>
