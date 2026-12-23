@@ -1419,7 +1419,7 @@ function startRival(arena){
 function startP(){let q=db.people.find(q=>q.id===$('rival').value);init(stats(P()),stats(q),'pvp');fight.rival=q.id}
 const counter=i=>(i+1)%3,rand=()=>Math.floor(Math.random()*3);
 function opposingMove(f){return Math.random()<.64?f.hint:rand()}
-function choose(i){let f=fight;if(f?.mode==='live')return guild.move(i);if(!f||f.end||f.scouting||allyTurn(f)||needsBeastTarget(f)||!Number.isInteger(i)||i<0||i>=moves.length)return;if(f.mode==='pvp'){if(f.phase===1)return;if(f.phase===0){pick=i;f.phase=1;render();return}resolve(pick,i);pick=null;f.phase=0;render()}else resolve(i,opposingMove(f))}
+function choose(i){let f=fight;if(f?.mode==='live')return guild.move(i);if(!f||f.end||f.scouting||allyTurn(f)||needsBeastTarget(f)||!Number.isInteger(i)||i<0||i>=moves.length)return;if(f.mode==='pvp'){if(f.phase===1)return;if(f.phase===0){pick=i;f.phase=1;render();return}const firstMove=pick;pick=null;f.phase=0;resolve(firstMove,i)}else resolve(i,opposingMove(f))}
 function damage(a,b,move,attack,skillPower=0){
  const favoredMove=(a.job==='Ranger'&&move===2)||(a.job==='Wizard'&&move===1);
  const stanceBonus=attack===undefined&&favoredMove?4:0;
