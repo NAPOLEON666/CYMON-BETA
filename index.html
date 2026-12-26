@@ -459,6 +459,11 @@ button.beast-target {
 .cy-guest:hover,.titlebox>.backlink:hover{color:white}
 @media(max-width:760px){.cy-start{max-width:none}.cy-start .start,.cy-start .ghost{font-size:14px}.cy-dev-note{font-size:11px}}
 
+
+.hunter-scene .chapterplate img{display:block;width:100%;height:auto;max-height:60svh;object-fit:contain}
+.hunter-scene .story{white-space:pre-line;overflow-wrap:anywhere}
+.hunter-scout{overflow-x:auto;max-width:100%}
+.hunter-scout .story{white-space:pre-line}
 </style><style>.white-panel{border:1px solid #87a4bb66;border-radius:9px;padding:14px;background:linear-gradient(135deg,#1b2935,#141b23);color:#eee}.white-intro{display:grid;grid-template-columns:minmax(80px,32%) 1fr;gap:12px;align-items:start}.white-intro img{width:100%;max-height:240px;object-fit:cover;border-radius:5px}.white-panel h2{margin:6px 0;color:#dcecff}.white-panel p{font-size:14px;line-height:1.55}.white-contract,.white-reward{display:flex;align-items:center;gap:10px;border-top:1px solid #93adbe35;padding:9px 0}.white-contract>div,.white-reward>div{flex:1;min-width:0}.white-contract small,.white-reward small{display:block;color:#bdcbd5;font-size:12px}.white-reward img{width:84px;height:84px;object-fit:contain}.white-kv{width:100%;max-height:300px;object-fit:contain;border-radius:6px}.white-rule{font:600 12px/1.4 system-ui;color:#c4e1f5;margin:0 0 6px}.white-panel button{width:100%;min-height:44px}.white-panel .row button{width:auto;flex:1}@media(max-width:480px){.white-intro{grid-template-columns:88px 1fr}.white-panel{padding:10px}}/* Cloud saves */
 .cloud-launch,.cloud-chip,.cy-mark,.cy-fine,.cy-tools,.cy-hero,.cy-confirm,.cy-record,.cy-lid{display:flex;align-items:center}
 .cloud-launch,.cloud-chip{border:1px solid #a88a586b;background:#18171ad9;gap:11px;color:#e8cc98;border-radius:4px;min-height:46px;font:600 14px/1.3 system-ui,sans-serif}
@@ -1042,7 +1047,7 @@ function readProfiles(){
   const data=JSON.parse(raw);
   guestDeliveryStamp=typeof data.deliveryStamp==="string"?data.deliveryStamp:"";db.deliveryStamp=guestDeliveryStamp;
   if(!Array.isArray(data.people))throw Error();
-  db.people=data.people.filter(valid).map(upgradeSave);
+  db.people=data.people.filter(valid).map(p=>hunter.attach(upgradeSave(p)));
   db.active=db.people.some(p=>p.id===data.active)?data.active:(db.people[0]?.id||'');
   if(db.people.length!==data.people.length)warning='Some damaged profiles could not be loaded.';
  }catch{warning='Local saves could not be read.'}
@@ -1064,7 +1069,7 @@ function stats(p){
 }
 function stop(){clearInterval(auto);auto=null;cancelAllyTurn()}
 let settingsOpen=false;
-function go(n,leaving=false){if(n===13&&!whiteAccess(P())||n===14&&!zenAccess(P()))n=3;if(!leaving&&guild.navigate(n))return;if(fight?.mode==='live'&&!fight.end){guild.leave();return}if(n!==12)mineState=null;if(n===4&&!atMarket(P())){feedback='Travel to your home kingdom to visit its shop.';n=3}if(n===7){stop();settingsOpen=true;render();return}settingsOpen=false;if(fight?.mode==='hunt'&&!fight.end){feedback='Use the encounter escape action to leave.';render();return}if(fight&&!fight.end&&!confirm('Leave this battle and forfeit the encounter?'))return;stop();fight=null;pick=null;last='';feedback='';page=n;render()}
+function go(n,leaving=false){if(hunter.showing())hunter.reset();if(n===13&&!whiteAccess(P())||n===14&&!zenAccess(P()))n=3;if(!leaving&&guild.navigate(n))return;if(fight?.mode==='live'&&!fight.end){guild.leave();return}if(n!==12)mineState=null;if(n===4&&!atMarket(P())){feedback='Travel to your home kingdom to visit its shop.';n=3}if(n===7){stop();settingsOpen=true;render();return}settingsOpen=false;if(fight?.mode==='hunt'&&!fight.end){feedback='Use the encounter escape action to leave.';render();return}if(fight&&!fight.end&&!confirm('Leave this battle and forfeit the encounter?'))return;stop();fight=null;pick=null;last='';feedback='';page=n;render()}
 function nav(){
  const active=settingsOpen?7:page===13||page===14?3:page;
  const tabs=[[3,'Map'],[0,'Story'],[1,'Profile'],[5,'Skill'],[4,'Shop'],[8,'Equipment'],[6,'Inventory'],[2,'PvP Arena'],[7,'Settings'],[9,'Quest Guild'],[10,'Apothecary'],[11,'Blacksmith']]
@@ -1122,7 +1127,7 @@ function equip(i){let p=P();if(p.secret==='ascended')return;if(p.bag.includes(i)
 function backup(){let u=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Cymon-profiles.json';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 const nat=n=>Number.isSafeInteger(n)&&n>=0&&n<1e8;
 function valid(p){return p&&/^[a-z0-9]{1,32}$/.test(p.id)&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=24&&((['Human','Draco'].includes(p.race)&&Object.hasOwn(jobs,p.job))||(p.secret==='ascended'&&p.race==='Hadesian'&&p.job==='Hadesian'))&&[p.xp,p.hunts,p.points,p.wins,p.ch].every(nat)&&p.ch<=4&&Array.isArray(p.t)&&p.t.length===3&&p.t.every(nat)&&Array.isArray(p.bag)&&p.bag.every(i=>[0,1,2].includes(i))&&(p.eq===-1||p.bag.includes(p.eq))&&Array.isArray(p.choices)&&p.choices.length===p.ch&&p.choices.every(s=>typeof s==='string'&&s.length<100)}
-async function restore(input){if(cloud.active()||!input.files?.length)return;try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.people)||!x.people.length||!x.people.every(p=>valid(p)&&typeof p.job==='string'&&typeof p.id==='string')||new Set(x.people.map(p=>p.id)).size!==x.people.length||!x.people.some(p=>p.id===x.active))throw 0;if(db.people.length&&!confirm('Replace all local profiles with this backup?'))return;x.people=x.people.map(upgradeSave);x.deliveryStamp=guestDeliveryStamp;db=x;save();if(entry)openEntry('saves');else render()}catch{alert('Invalid backup. Select a JSON file exported by Cymon.')}finally{input.value=''}}
+async function restore(input){if(cloud.active()||!input.files?.length)return;try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.people)||!x.people.length||!x.people.every(p=>valid(p)&&typeof p.job==='string'&&typeof p.id==='string')||new Set(x.people.map(p=>p.id)).size!==x.people.length||!x.people.some(p=>p.id===x.active))throw 0;if(db.people.length&&!confirm('Replace all local profiles with this backup?'))return;x.people=x.people.map(p=>hunter.attach(upgradeSave(p)));x.deliveryStamp=guestDeliveryStamp;db=x;save();if(entry)openEntry('saves');else render()}catch{alert('Invalid backup. Select a JSON file exported by Cymon.')}finally{input.value=''}}
 function arena(p){return guild.view(p)}
 function oldArena(p){let qs=db.people.filter(q=>q!==p);return '<div class="grid"><div class="card pad"><img class="arena-art" alt="" src="'+ascArena+'">'+(p&&p.secret!=='ascended'?'<div class="ey">Solo arena</div><h2>Random challenger</h2><p>Scout an AI rival with a random class, level and attributes. Advanced jobs appear from level 91.</p><button class="primary" onclick="startRival(true)">Find rival</button><div class="line"></div>':'')+'<div class="ey">Pass and play</div><h2>Challenge an adventurer</h2><p class="story">Use your saved class, attributes and relics. Lock in your move and pass the device. Both moves are revealed after the second player chooses.</p>'+(p&&qs.length?'<label>Opponent<select class="wide" id="rival">'+qs.map(q=>'<option value="'+q.id+'">'+esc(q.name)+' · Lv. '+level(q)+'</option>').join('')+'</select></label><button class="primary new" onclick="startP()">Begin duel →</button>':'<p class="notice">The arena needs two local profiles.</p><button class="primary" onclick="go(1)">Manage profiles →</button>')+'</div>'+sheet(p)+'</div>'}
 // The roster lives only on the encounter. The active fighter uses the same combat
@@ -1194,7 +1199,7 @@ function selectAllyTarget(f){
  if(target)aimAtBeast(f,f.beasts.indexOf(target));
 }
 function allySkill(f,profile){
- if(f.charges[0]===0)return -1;
+ if(f.charges[0]===0||f.b.apostle&&(f.a.abyss?.silent>=f.round||f.a.abyss?.silence>=f.round))return -1;
  const path=career(profile),arts=zenArts(profile),caster=f.a;
  const choices=skillChoices(f,0,profile).filter(c=>c.id>=0&&!c.blocked);
  const wounded=f.h[0]<=caster.hp*.55;
@@ -1234,6 +1239,7 @@ function playAllyTurn(f){
  const potion=!healing&&f.h[0]<f.a.hp*.55&&profile.pack[0]>0;
  f.plans[0]={skill,item:potion?0:-1};
  const move=Math.random()<.74?counter(f.hint):rand();
+ if(f.b.apostle)return hunter.round(move);
  resolve(move,opposingMove(f),true);
 }
 
@@ -1245,7 +1251,7 @@ function cancelAllyTurn(){
 }
 function syncAllyTurn(){
  const f=fight;
- if(!allyTurn(f)||f.end||f.scouting||settingsOpen||entry||document.hidden){cancelAllyTurn();return}
+ if(!allyTurn(f)||f.b.apostle&&hunter.waiting()||f.end||f.scouting||settingsOpen||entry||document.hidden){cancelAllyTurn();return}
  if(pendingAlly?.fight===f&&pendingAlly.round===f.round)return;
  cancelAllyTurn();
  const pending={fight:f,round:f.round};
@@ -1429,7 +1435,7 @@ function startRival(arena){
 function startP(){let q=db.people.find(q=>q.id===$('rival').value);init(stats(P()),stats(q),'pvp');fight.rival=q.id}
 const counter=i=>(i+1)%3,rand=()=>Math.floor(Math.random()*3);
 function opposingMove(f){return Math.random()<.64?f.hint:rand()}
-function choose(i){let f=fight;if(f?.mode==='live')return guild.move(i);if(!f||f.end||f.scouting||allyTurn(f)||needsBeastTarget(f)||!Number.isInteger(i)||i<0||i>=moves.length)return;if(f.mode==='pvp'){if(f.phase===1)return;if(f.phase===0){pick=i;f.phase=1;render();return}const firstMove=pick;pick=null;f.phase=0;resolve(firstMove,i)}else resolve(i,opposingMove(f))}
+function choose(i){let f=fight;if(f?.b.apostle&&!allyTurn(f))return hunter.round(i);if(f?.mode==='live')return guild.move(i);if(!f||f.end||f.scouting||allyTurn(f)||needsBeastTarget(f)||!Number.isInteger(i)||i<0||i>=moves.length)return;if(f.mode==='pvp'){if(f.phase===1)return;if(f.phase===0){pick=i;f.phase=1;render();return}const firstMove=pick;pick=null;f.phase=0;resolve(firstMove,i)}else resolve(i,opposingMove(f))}
 function damage(a,b,move,attack,skillPower=0){
  const favoredMove=(a.job==='Ranger'&&move===2)||(a.job==='Wizard'&&move===1);
  const stanceBonus=attack===undefined&&favoredMove?4:0;
@@ -1516,7 +1522,7 @@ function winningAction(f,side,move,notes,delay){
  return {damage,message:title+' · '+damage+' DMG'+targetCount,...(still?{still,stillHits}:{})};
 }
 function resolve(x,y,fromAlly=false){
- const f=fight;
+ const f=fight;if(f?.b.apostle)return;
  if(!f||f.end||(f.party&&f.scouting)||allyTurn(f)!==fromAlly||needsBeastTarget(f))return;
  let w=x===y?-1:x===counter(y)?0:1;
  expireDragon(f);const charges=f.charges[0]+f.charges[1];
@@ -1548,7 +1554,7 @@ function resolve(x,y,fromAlly=false){
 }
 
 function finishFight(f){
- if(f.end)return;
+ if(f.end||f.b.apostle)return;
  if(f.whiteTrial){finishWhiteTrial(f);return;}
  const enemySideDown=f.beasts?f.beasts.every(beast=>beast.currentHP===0):f.h[1]===0;
  const standing=sideStanding(f);
@@ -1598,7 +1604,7 @@ function reveal(f){
  return '<div class="reveal" role="status"><span>'+(actor?esc(actor)+' · ':'')+moves[x]+' <em>×</em> '+moves[y]+'</span><b>'+esc(message)+'</b></div>';
 }
 function combatStatus(fighter){
- const states=[];
+ const states=fight?.b.apostle?hunter.states(fighter):[];
  if(fighter.defBroken)states.push('DEF 0');if(fighter.frozenUntil>=fight?.round)states.push('ATK 0 · '+(fighter.frozenUntil-fight.round+1)+' turns');if(fighter.dragonUntil)states.push(fighter.formType+' '+Math.max(0,Math.ceil((fighter.dragonUntil-Date.now())/1000))+'s');
  if(fighter.dragonSealed)states.push('Dragon sealed');states.push(...ascEffectsInfo(fighter,fight?.round));
  return states.length?' · '+states.join(' · '):'';
@@ -1670,6 +1676,7 @@ function escapeOpponent(f){
 
 function duelControls(f){
  if(f.mode==='live')return guild.liveControls(f);
+ if(f.b.apostle&&hunter.waiting())return hunter.notice(P());
  if(f.end)return '<div class="duelresult" role="status"><h2>'+(f.win?'Victory':'Defeat')+'</h2><p>'+esc(last)+'</p><button class="primary" onclick="go(page)">Return →</button></div>';
  if(allyTurn(f))return allyControls(f);
  const local=f.mode==='pvp';
@@ -1688,10 +1695,10 @@ function battle(){
   const role=f.mode==='ein'?'Elder':allied?'Warrior':['king','village'].includes(f.mode)?'Paladin':'Hadesian';
   rivalPortrait=variant(role,Number(f.b.name.includes('Draco')||f.b.name.includes('Azzazel')),null);
  }
- const arena=['pvp','spar','live'].includes(f.mode),back=beast||(arena?ascArena:keyArt[c*2+race]);
+ const arena=['pvp','spar','live'].includes(f.mode),back=f.mode==='hunt'&&region===9&&f.b.npc?'hunter/cave.webp':beast||(arena?ascArena:keyArt[c*2+race]);
  const place=f.territorial?regions[f.region][0]:arena?(f.mode==='live'?'Live PvP':f.shadow?'Shadow PvP':f.mode==='spar'?'Solo arena':'Local arena'):regions[region][0];
  const player2=f.mode==='pvp'&&f.phase===2;
- const controls=f.end?'':(f.mode==='hunt'?'<button class="ghost" onclick="retreat()">Escape · '+odds(f)+'%</button>':'<button class="ghost" onclick="go(page)">Leave duel</button>')+(f.mode==='pvp'||f.mode==='live'||f.whiteTrial?'':'<button class="ghost" aria-pressed="'+!!auto+'" '+(!auto&&(allyTurn(f)||needsBeastTarget(f))?'disabled ':'')+'onclick="toggle()">'+(auto?'Stop auto':f.beasts?'Auto move':'Auto rounds')+'</button>');
+ const controls=f.end?'':(f.b.apostle?'<button class="ghost" onclick="hunter.retreat()">Retreat</button>':f.mode==='hunt'?'<button class="ghost" onclick="retreat()">Escape · '+odds(f)+'%</button>':'<button class="ghost" onclick="go(page)">Leave duel</button>')+(f.mode==='pvp'||f.mode==='live'||f.whiteTrial?'':'<button class="ghost" aria-pressed="'+!!auto+'" '+(!auto&&(allyTurn(f)||needsBeastTarget(f))?'disabled ':'')+'onclick="toggle()">'+(auto?'Stop auto':f.beasts?'Auto move':'Auto rounds')+'</button>');
  return '<article class="duelstage '+(f.beasts?.some(b=>b.whiteSnow||Number.isInteger(b.ascId)||Number.isInteger(b.speciesId))?'beta-hunt':'')+'"><div class="duelworld" style="background-image:url('+back+')"></div><div class="stageinner"><div class="duelplace"><span>'+esc(place)+(f.whiteTrial?' · Headshot trial '+(f.whiteTrial.index+1)+'/5':'')+'</span><div>'+controls+'</div></div><div class="versushud">'+battleHud(f,0)+'<div class="rounddial"><small>'+(f.party?'Turn':'Round')+'</small><b>'+Math.max(1,f.round-(f.end?1:0))+'</b></div>'+battleHud(f,1)+'</div>'+partyHud(f)+'<div class="duelscene'+(f.beasts?' hunting-scene':'')+'"><img class="combatant left" src="'+f.a.portrait+'" alt="'+esc(f.a.name)+'">'+(rivalPortrait?'<img class="combatant right" src="'+rivalPortrait+'" alt="'+esc(f.b.name)+'">':'')+(f.beasts?beastRoster(f):'')+zenImpact(f)+'<div class="roundfeedback">'+reveal(f)+'</div></div><div class="dueldock">'+duelControls(f)+'</div><details class="duelrecord"><summary>Battle log'+(player2?' · Second player':'')+'</summary><ol>'+f.log.slice(0,12).map(line=>'<li>'+esc(line)+'</li>').join('')+'</ol></details></div></article>';
 }
 
@@ -1748,7 +1755,7 @@ function render(){
  sound.sync();
  document.body.classList.toggle('opening',!!entry);document.body.classList.toggle('inbattle',!!fight&&!fight.scouting&&!settingsOpen&&!entry);
  if(entry){$('nav').innerHTML='';$('msg').textContent=warning;$('screen').innerHTML=front();return}
- $('nav').innerHTML=nav();$('msg').textContent=warning||feedback;$('screen').innerHTML=settingsOpen?settings():fight?battle():[story,prof,arena,atlas,shop,school,inventory,settings,kit,questGuild,apothecary,blacksmith,mining,whiteJournal,zenJournal][page](P())}
+ $('nav').innerHTML=nav();$('msg').textContent=warning||feedback;$('screen').innerHTML=settingsOpen?settings():hunter.showing()?hunter.chapter():fight?battle():[story,prof,arena,atlas,shop,school,inventory,settings,kit,questGuild,apothecary,blacksmith,mining,whiteJournal,zenJournal][page](P())}
 const regions=[
  ['Human Kingdom',18,67,'kota',0,'Michael keeps watch over the market gate.'],
  ['Green Land L',33,61,'hutan',0,'Two armies face each other across the green border.'],
@@ -1862,7 +1869,7 @@ function skillChoices(f,side,p){
  if(weapon&&f.b.element&&side===0)choices.push({id:2,name:elements[weapon.e]+' strike',detail:'One target · Damage +'+channelPower(p,f)});
  if(awakened(p))choices.push({id:3,name:p.race==='Human'?'Hollow Angel':'Dragon Rite',detail:p.race==='Human'?'60 seconds · DEF ×2 · HP +10%':dragonState(caster),blocked:caster.dragonUsed||caster.dragonSealed});
  if(caster.relicSkill)choices.push({id:4,name:caster.relicSkill.name,detail:techniqueText(caster.relicSkill)});
- return choices;
+ return hunter.block(f,choices,p);
 }
 function school(p){
  if(p.secret==='ascended')return heading('Hadesian','Spells mastered','Training complete.');
@@ -1986,6 +1993,7 @@ function baseAtlas(p){
  const q=objective(p);
  if(q&&waitingChapter(p)&&i===targetRegion(p))actions='<p class="notice">Chapter '+(q[0]+1)+' unlocks at level '+chapterLevels[q[0]]+'.</p>'+actions;
  if(q&&!waitingChapter(p)&&i===targetRegion(p))actions='<div class="notice"><div class="ey">'+titles[q[0]]+'</div>'+chapterPlate(p,q[0])+'<p>'+q[3]+'</p></div><button class="primary" '+(storyOpen(p)?'':'disabled')+' onclick="missionAction()">Lv '+storyLevel(p)+' · '+(q[4]?'Battle · ':'Mission · ')+q[2]+'</button>'+actions;
+ if(i===9)actions+=hunter.cave(p);
  actions+=secretOptions(p)+zenLink(p);if(whiteAccess(p))actions+=whiteMentorLink(p);
  if(p.secret==='ascended')actions=settled?`<button class="primary" onclick="beginBoss(P().region===0?'Human Knight':'Draco Knight','village')">Challenge village champion</button>`:'<p>Travel to a kingdom for a village duel.</p>';
  const hint=q?'<button class="ghost" onclick="trackMission()">Track: '+q[2]+' →</button>':'<button class="ghost" onclick="go(0)">Read the epilogue →</button>';
@@ -1999,7 +2007,7 @@ function baseAtlas(p){
   9:'A rival territory where Human and Draco challengers use class techniques. Scout their attributes before engaging.',
   12:'An unstable portal leads to Monster World and powerful beasts.'
  };
- const banner=(i===3||i===4)?cyAssets[14]:fieldArt[i];
+ const banner=i===9?'hunter/cave.webp':(i===3||i===4)?cyAssets[14]:fieldArt[i];
  const details='<section class="card pad atlas-area-card" id="atlas-destination"><div class="atlas-area-top"><span class="atlas-area-type">'+atlasType(p,i)+'</span><span class="atlas-area-level">'+atlasLevel(i)+'</span></div><h2>'+name+'</h2>'+(banner?'<img class="atlas-area-banner" src="'+banner+'" alt="'+name+' landscape">':'')+'<p class="story">'+(descriptions[i]||note)+'</p><div class="atlas-purpose">'+atlasPurposes(p,i).map(n=>'<span>'+n+'</span>').join('')+'</div>'+(!settled&&kind!=='latihan'?groundText(p,i):'')+atlasBestiary(p,i)+'<div class="stack">'+actions+'</div></section>';
  return heading('Kingdom atlas','Tartaros Map','Explore the world. Select a location to travel.')+'<div class="grid atlas-layout">'+atlasMapCard(p,i)+'<aside class="stack">'+details+questMapActions(p)+sheet(p)+'<div>'+hint+'</div></aside></div>';
 }
@@ -2012,7 +2020,7 @@ function loadout(f){
  let side=f.mode==='pvp'&&f.phase===2?1:0,p=side?db.people.find(q=>q.id===f.rival):P();
  if(!p)return '';
  let plan=f.plans[side],charges=f.charges[side];
- return '<div class="loadout"><div class="ey">Round preparation</div>'+skillCards(f,side,p)+'<div class="load-item"><label>Item<select '+(auto?'disabled':'')+' onchange="fight.plans['+side+'].item=Number(this.value);updatePotionPreview(Number(this.value))"><option value="-1">No item</option>'+goods.map(([n],i)=>p.pack[i]<=0?'':'<option value="'+i+'" '+(plan.item===i?'selected':'')+'>'+n+' ×'+p.pack[i]+'</option>').join('')+ascOpts(p,f,plan)+'</select></label><img id="beta-potion-preview" class="beta-item-icon" '+(potionArt(plan.item)?'src="'+potionArt(plan.item)+'"':'hidden')+' alt="Selected item"></div><small id="ascItemDetail">'+esc(ascItemNote(plan.item))+'</small></div>';
+ return '<div class="loadout"><div class="ey">Round preparation</div>'+skillCards(f,side,p)+'<div class="load-item"><label>Item<select '+(auto?'disabled':'')+' onchange="fight.plans['+side+'].item=Number(this.value);updatePotionPreview(Number(this.value))"><option value="-1">No item</option>'+goods.map(([n],i)=>p.pack[i]<=0||f.b.apostle&&!(f.stock?.[i]>0)?'':'<option value="'+i+'" '+(plan.item===i?'selected':'')+'>'+n+' ×'+p.pack[i]+'</option>').join('')+ascOpts(p,f,plan)+'</select></label><img id="beta-potion-preview" class="beta-item-icon" '+(potionArt(plan.item)?'src="'+potionArt(plan.item)+'"':'hidden')+' alt="Selected item"></div><small id="ascItemDetail">'+esc(ascItemNote(plan.item))+'</small></div>';
 }
 function prepareClassArt(f,side,art,rank,notes){
  const caster=side?f.b:f.a, target=side?f.a:f.b;
@@ -2188,7 +2196,7 @@ function preview(f){
  if(f.beasts)return beastScout(f);
  if(f.b.npc){
  const b=f.b,arena=f.mode==='spar';
- return heading(arena?'Solo arena':f.territorial?regions[f.region][0]:'Hadesian Cave','Rival encounter',b.identity)+'<div class="grid"><section class="card pad"><img class="fightface" src="'+b.portrait+'" alt="'+b.identity+'"><div class="ey">AI challenger · Lv '+b.lv+'</div><h2>'+esc(b.name)+'</h2><table class="report"><tr><th>Fighter</th><th>Lv</th><th>HP</th><th>ATK</th><th>DEF</th></tr>'+[f.a,b].map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+v.lv+'</td><td>'+v.hp+'</td><td>'+v.atk+'</td><td>'+v.def+'</td></tr>').join('')+'</table><p>'+b.tech.join(' · ')+'<br>Rank '+b.skillRank+' · 3 skill charges</p>'+partyPicker(f)+'<div class="row"><button class="primary" onclick="fight.scouting=false;render()">Accept duel</button><button class="ghost" onclick="declineRival()">Withdraw</button></div></section>'+sheet(P())+'</div>';
+ return heading(arena?'Solo arena':f.territorial?regions[f.region][0]:'Hadesian Cave',b.apostle?'Hadesian Hunter':'Rival encounter',b.identity)+'<div class="grid"><section class="card pad'+(b.apostle?' hunter-scout':'')+'"><img class="fightface" src="'+b.portrait+'" alt="'+b.identity+'"><div class="ey">AI challenger · Lv '+b.lv+'</div><h2>'+esc(b.name)+'</h2><table class="report"><tr><th>Fighter</th><th>Lv</th><th>HP</th><th>ATK</th><th>DEF</th></tr>'+[f.a,b].map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+v.lv+'</td><td>'+v.hp+'</td><td>'+v.atk+'</td><td>'+v.def+'</td></tr>').join('')+'</table>'+(b.apostle?hunter.scoutInfo(f):'<p>'+b.tech.join(' · ')+'<br>Rank '+b.skillRank+' · 3 skill charges</p>'+partyPicker(f)+'<div class="row"><button class="primary" onclick="fight.scouting=false;render()">Accept duel</button><button class="ghost" onclick="declineRival()">Withdraw</button></div>')+'</section>'+sheet(P())+'</div>';
  }
 
  return heading('Hunting grounds','Beast encounter',regions[f.region][0])+'<div class="grid"><div class="card pad"><div class="ey">'+(f.b.boss?'Field boss · 70% rare gear chance':f.b.lv>f.a.lv&&f.b.hp>f.a.hp&&f.b.atk>f.a.atk?'High threat':'Field assessment')+'</div><h2>'+f.b.name+'</h2>'+groundText(P(),f.region)+'<table class="report"><thead><tr><th>Combatant</th><th>Level</th><th>HP</th><th>ATK</th></tr></thead><tbody>'+[f.a,f.b].map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+v.lv+'</td><td>'+v.hp+'</td><td>'+v.atk+'</td></tr>').join('')+'</tbody></table>'+partyPicker(f)+'<p>Withdraw safely before engaging, or try to escape during combat.</p><div class="row"><button class="primary" onclick="fight.scouting=false;render()">Engage beast</button><button class="ghost" onclick="retreat()">Abandon encounter</button></div></div>'+sheet(P())+'</div>';
@@ -2196,7 +2204,7 @@ function preview(f){
 function declineRival(){if(!fight?.scouting||!fight.b.npc)return;stop();fight=null;feedback='You withdrew before the duel.';render()}
 function odds(f){return Math.max(35,Math.min(90,70+(f.a.lv-escapeOpponent(f).lv)*8))}
 function retreat(){
- const f=fight;
+ const f=fight;if(f?.b.apostle)return hunter.retreat();
  if(!f||f.end||f.mode!=='hunt')return;
  if(f.whiteTrial){const started=!f.scouting;if(started){whiteProgress(P()).fails++;save()}stop();fight=null;page=whiteAccess(P())?13:3;feedback=started?'Trial abandoned. Restart this contract with fresh targets.':'Returned to the mentor.';render();return;}
  stop();
@@ -2335,7 +2343,7 @@ function repairSlots(p){
  if((arsenal[p.slots.Weapon]?.kind==='Bow'||arsenal[p.slots.Weapon]?.paired)&&p.slots.Offhand>=0){stashSlot(p,'Offhand');p.slots.Offhand=-1}
 }
 function equipGear(id,hand){
- const p=P(),g=arsenal[id];if(!eligible(p,g)||!p.stock[id]||g.lv>level(p))return;
+ const p=P(),g=arsenal[id];if(!eligible(p,g)||g.hunter&&!hunter.owned(p)||!p.stock[id]||g.lv>level(p))return;
  const slot=hand||g.slot;
  if(slot!==g.slot&&!(slot==='Offhand'&&isHand(p,g)&&isHand(p,arsenal[p.slots.Weapon])))return;
  if(p.slots[slot]===id||slot==='Offhand'&&arsenal[p.slots.Weapon]?.paired)return;
@@ -2490,7 +2498,7 @@ function perkDamage(f,w,move,defender=w?f.a:f.b,targetHP=f.h[1-w],attack,skillPo
 function fieldDrop(p,f,beast=f.b){
  const rare=!!beast.boss;
  if(Math.random()>=(rare?.70:.30))return '';
- const pool=arsenal.filter(g=>!g.asc&&!g.whiteReward&&g.rare===rare&&eligible(p,g)&&g.lv<=Math.max(beast.lv,rare?3:1));
+ const pool=arsenal.filter(g=>!g.asc&&!g.hunter&&!g.whiteReward&&g.rare===rare&&eligible(p,g)&&g.lv<=Math.max(beast.lv,rare?3:1));
  const top=Math.max(...pool.map(g=>g.lv));const band=pool.filter(g=>g.lv===top);if(rare&&Math.random()<.25){
  const relics=band.filter(g=>g.slot==='Relic');if(relics.length){const g=drawOne(relics);receiveGear(p,g.id);return ' Rare boss relic: '+g.name+'.';}}
  const local=band.filter(g=>g.e===regionElements[f.region]),job=band.filter(g=>g.job===p.job);
@@ -2510,11 +2518,11 @@ function migrateGear(p){
  repairSlots(p);p.armors=[];p.armor=-1;
 }
 function commitGear(msg){feedback=msg;save();render()}
-function receiveGear(p,id){p.stock[id]++;if(!p.discovered.includes(id))p.discovered.push(id)}
+function receiveGear(p,id){if(arsenal[id]?.hunter)return;p.stock[id]++;if(!p.discovered.includes(id))p.discovered.push(id)}
 function buyGear(id){const p=P(),g=arsenal[id];if(!atMarket(p)||!g||(g.rare&&!g.neon)||!eligible(p,g)||p.secret==='ascended'||level(p)<g.lv||p.gold<g.cost)return;p.gold-=g.cost;receiveGear(p,id);commitGear(g.name+' added to inventory.')}
 function takeOff(slot){const p=P();if(p.secret==='ascended')return;
  if(slot==='Relic'&&p.eq>=0){p.eq=-1}else{if(!['Weapon','Armor','Offhand','Relic'].includes(slot)||p.slots[slot]<0)return;stashSlot(p,slot);p.slots[slot]=-1;releaseHand(p)}commitGear(slot+' returned to inventory.')}
-function sellGear(id){const p=P(),g=arsenal[id];if(!g||!p.stock[id]||p.secret==='ascended')return;const a=frontierData(p).stash[id]||[];if(p.stock[id]<=a.length){if(!confirm('Sell an enhanced or damaged copy of '+g.name+'?'))return;a.sort((x,y)=>x.plus-y.plus||y.fails-x.fails);a.shift()}p.stock[id]--;p.gold+=Math.floor(g.cost/2);commitGear('Sold '+g.name+' · +'+ascMoney(Math.floor(g.cost/2))+' gold.')}
+function sellGear(id){const p=P(),g=arsenal[id];if(!g||g.hunter||!p.stock[id]||p.secret==='ascended')return;const a=frontierData(p).stash[id]||[];if(p.stock[id]<=a.length){if(!confirm('Sell an enhanced or damaged copy of '+g.name+'?'))return;a.sort((x,y)=>x.plus-y.plus||y.fails-x.fails);a.shift()}p.stock[id]--;p.gold+=Math.floor(g.cost/2);commitGear('Sold '+g.name+' · +'+ascMoney(Math.floor(g.cost/2))+' gold.')}
 function groundInfo(p,region){
  const e=regionElements[region],w=arsenal[p.slots.Weapon],a=arsenal[p.slots.Armor];
  if(ascRealm(region)){
@@ -2533,7 +2541,7 @@ function kit(p){
  const special=p.secret==='crown'?slotCard('Heirloom','Crown of Hadesian','','Permanent · +25,000 HP / ATK / DEF',''):p.secret==='ascended'?slotCard('Mount','Hadesian Dragon','','Ascended form · equipment sealed',''):'';
  return heading('Character loadout','Equipment',identity(p))+'<p class="tool">'+(p.job==='Ranger'?'Bow occupies both hands. Equip a sword in each hand to combine their effects.':career(p)==='Ronin'?'Equip a sword and shield, or two swords.':'Equip a class weapon and a shield.')+'</p><div class="grid"><section class="card pad"><div class="ey">Active slots</div>'+active+special+'<button class="primary new" onclick="go(6)">Open inventory →</button></section><aside class="stack">'+sheet(p)+groundText(p,p.region)+'</aside></div>';
 }
-function gearLine(g){if(g.asc)return ascGearLine(g);return (g.whiteReward?'Legendary · Sniper only · White Death reward':g.neon?'Neon Rare · Armory & boss loot':g.rare?'Rare · Boss loot':'Basic')+' · '+g.job+' · '+g.kind+' · '+elements[g.e]+' · Lv '+g.lv+' · +'+g.value+(g.slot==='Relic'?' '+g.stat.toUpperCase():g.slot==='Weapon'?' ATK':' DEF')+'<br>'+g.effect}
+function gearLine(g){if(g.hunter)return 'SSS Legendary · All classes · Lv 280 · +1,000 DEF<br>'+g.description;if(g.asc)return ascGearLine(g);return (g.whiteReward?'Legendary · Sniper only · White Death reward':g.neon?'Neon Rare · Armory & boss loot':g.rare?'Rare · Boss loot':'Basic')+' · '+g.job+' · '+g.kind+' · '+elements[g.e]+' · Lv '+g.lv+' · +'+g.value+(g.slot==='Relic'?' '+g.stat.toUpperCase():g.slot==='Weapon'?' ATK':' DEF')+'<br>'+g.effect}
 function buyPanel(p){
  const tier=shopTier||tiers.filter(n=>n<=level(p)).pop();const options=arsenal.filter(g=>g.lv===tier&&(!g.rare||g.neon)&&eligible(p,g)&&(shopFilter==='All'||elements[g.e]===shopFilter||g.slot===shopFilter||(shopFilter==='Neon'&&g.neon)));
  if(!options.length){shopFilter='All';return buyPanel(p)}if(!options.some(g=>g.id===shopFocus))shopFocus=options[0].id;
@@ -2544,7 +2552,7 @@ function storedGear(p){
  const items=arsenal.filter(g=>p.stock[g.id]>0);
  const rank=g=>({Value:g.cost,Quantity:p.stock[g.id],Pinned:Number(p.pins.includes('Gear'+g.id))}[p.sort]||0);
  items.sort((a,b)=>rank(b)-rank(a)||a.name.localeCompare(b.name));
- return '<div class="ey new">Stored equipment</div>'+items.map(g=>slotCard(g.slot+' · ×'+p.stock[g.id],g.name,g.image,gearLine(g)+((frontierData(p).stash[g.id]||[]).length?'<br>Special copies: '+frontierData(p).stash[g.id].map(e=>'+'+e.plus+' ('+e.fails+'/3)').join(', '):''),'<div class="row">'+equipButtons(p,g)+'<button class="ghost" '+(p.secret==='ascended'?'disabled':'')+' onclick="sellGear('+g.id+')">Sell · '+Math.floor(g.cost/2)+'g</button><button class="ghost" onclick="pinItem(\'Gear'+g.id+'\')">'+(p.pins.includes('Gear'+g.id)?'Unpin':'Pin')+'</button></div>')).join('')+(items.length?'':'<p class="tool">Find gear on hunts or buy it from the armory.</p>');
+ return '<div class="ey new">Stored equipment</div>'+items.map(g=>slotCard(g.slot+' · ×'+p.stock[g.id],g.name,g.image,gearLine(g)+((frontierData(p).stash[g.id]||[]).length?'<br>Special copies: '+frontierData(p).stash[g.id].map(e=>'+'+e.plus+' ('+e.fails+'/3)').join(', '):''),'<div class="row">'+equipButtons(p,g)+(g.hunter?'':'<button class="ghost" '+(p.secret==='ascended'?'disabled':'')+' onclick="sellGear('+g.id+')">Sell · '+Math.floor(g.cost/2)+'g</button>')+'<button class="ghost" onclick="pinItem(\'Gear'+g.id+'\')">'+(p.pins.includes('Gear'+g.id)?'Unpin':'Pin')+'</button></div>')).join('')+(items.length?'':'<p class="tool">Find gear on hunts or buy it from the armory.</p>');
 }
 function skillCards(f,side,p){
  const selected=f.plans[side].skill, charges=f.charges[side], choices=skillChoices(f,side,p);
@@ -2785,12 +2793,14 @@ function acceptContract(id){const p=P(),q=contracts.find(x=>x.id===id);if(!canSe
 function trackContract(id){const p=P(),q=contracts.find(x=>x.id===id);if(!p||p.secret==='ascended'||fight||!q||frontierData(p).quests[id]?.state!=='active')return;frontierData(p).tracked=id;p.region=species[q.monster][2];page=3;feedback='Tracked: '+q.title;save();render()}
 function claimContract(id){const p=P(),q=contracts.find(x=>x.id===id);if(!canService(p)||!q)return;const d=frontierData(p),r=d.quests[id];if(r?.state!=='active'||questProgress(p,q)<q.count)return;
  if(q.kind==='gather')d.mats[q.monster]-=q.count;r.state='done';r.progress=q.count;if(d.tracked===id)d.tracked='';const old=level(p);p.xp+=q.xp;p.gold+=q.gold;p.points+=level(p)-old;let bonus='';
- if(q.kind==='boss'){const pool=arsenal.filter(g=>!g.whiteReward&&g.rare&&eligible(p,g)&&g.lv<=Math.min(level(p),Math.max(3,q.targetlv)));if(pool.length){const max=Math.max(...pool.map(g=>g.lv));const g=drawOne(pool.filter(g=>g.lv===max));receiveGear(p,g.id);bonus=g.name}else{p.pack[0]+=3;bonus='3 HP Potions'}}else{const n=1+ranks.indexOf(q.rank);p.pack[0]+=n;bonus=n+' HP Potion(s)'}
+ if(q.kind==='boss'){const pool=arsenal.filter(g=>!g.hunter&&!g.whiteReward&&g.rare&&eligible(p,g)&&g.lv<=Math.min(level(p),Math.max(3,q.targetlv)));if(pool.length){const max=Math.max(...pool.map(g=>g.lv));const g=drawOne(pool.filter(g=>g.lv===max));receiveGear(p,g.id);bonus=g.name}else{p.pack[0]+=3;bonus='3 HP Potions'}}else{const n=1+ranks.indexOf(q.rank);p.pack[0]+=n;bonus=n+' HP Potion(s)'}
  syncChapter(p,true);feedback='Contract complete: +'+q.xp+' XP · +'+q.gold+' gold · '+bonus;save();sound.cue('heal');render();}
 function questGuild(p){if(!atMarket(p))return heading('Quest guild','Return to your kingdom','Contracts are accepted and claimed at your own kingdom.')+'<button class="primary" onclick="selectRegion(homeKingdom(P()));go(9)">Travel home</button>';
  const d=frontierData(p),done=contracts.filter(q=>d.quests[q.id]?.state==='done').length;
  const list=contracts.filter(q=>q.rank===questRank).filter(q=>questMode==='All'||questMode==='Active'&&d.quests[q.id]?.state==='active'||questMode==='Available'&&d.quests[q.id]?.state!=='done');
- return heading('Kingdom commission hall','Quest Guild',done+' / 85 completed')+npcBanner(p,0)+'<div class="card pad"><div class="ey">Commission ranks</div><div class="frontier-ranks">'+ranks.map((r,i)=>'<button class="ghost" aria-pressed="'+(r===questRank)+'" onclick="questRank=\''+r+'\';render()"><b>'+r+'</b><small>Lv '+rankRanges[i]+'</small></button>').join('')+'</div><div class="row new">'+['Available','Active','All'].map(m=>'<button class="ghost" aria-pressed="'+(m===questMode)+'" onclick="questMode=\''+m+'\';render()">'+m+'</button>').join('')+'</div><p class="tool">Hunt contracts come from the watch captain; material requests from the apothecary; boss contracts from the master smith. Complete contracts in any order after unlocking them. Return here to claim rewards. Gather contracts consume the requested materials.</p></div><div class="frontier-grid">'+list.map(q=>{const m=species[q.monster],r=d.quests[q.id],progress=questProgress(p,q),ready=r?.state==='active'&&progress>=q.count;return '<article class="card pad quest-card"><div class="beta-quest-npc"><img src="'+npcArt(p,q.npc)+'" alt=""><div class="ey">'+q.id+' · '+npcName(p,q.npc)+' · Lv '+q.lv+'</div></div><div class="quest-title"><img src="'+(q.kind==='gather'?materialArt(q.monster):speciesArt(q.monster))+'" alt=""><h2>'+q.title+'</h2></div><p class="story">'+q.story+'</p><p><b>'+({kill:'Hunt',gather:'Gather',boss:'Boss hunt'}[q.kind])+'</b> · '+q.count+' '+(q.kind==='gather'?m[1]:m[0])+' · '+regions[m[2]][0]+' (Lv '+q.targetlv+')</p><p class="tool">Reward · '+q.xp+' XP · '+q.gold+' gold · '+(q.kind==='boss'?'Rare compatible gear':'HP Potion ×'+(ranks.indexOf(q.rank)+1))+'</p>'+(r?.state==='done'?'<div class="notice">Completed</div>':r?.state==='active'?'<div class="quest-progress"><div class="track"><div class="bar" style="width:'+100*progress/q.count+'%"></div></div><small>'+progress+' / '+q.count+'</small></div><div class="row"><button class="primary" '+(!ready?'disabled':'')+' onclick="claimContract(\''+q.id+'\')">Claim reward</button><button class="ghost" onclick="trackContract(\''+q.id+'\')">Track hunt</button></div>':'<button class="primary" '+(level(p)<q.lv?'disabled':'')+' onclick="acceptContract(\''+q.id+'\')">'+(level(p)<q.lv?'Unlocks at Lv '+q.lv:'Accept contract')+'</button>')+'</article>'}).join('')+(list.length?'':'<p class="notice">No contracts in this filter.</p>')+'</div>';
+ const header=heading('Kingdom commission hall','Quest Guild',(done+Number(!!hunter.owned(p)))+' / '+(contracts.length+1)+' completed')+npcBanner(p,0)+'<div class="card pad"><div class="ey">Commission ranks</div><div class="frontier-ranks">'+[...ranks,'SSS'].map((r,i)=>'<button class="ghost" aria-pressed="'+(r===questRank)+'" onclick="questRank=\''+r+'\';render()"><b>'+r+'</b><small>Lv '+(rankRanges[i]||'280')+'</small></button>').join('')+'</div>';
+ if(questRank==='SSS')return header+'</div>'+hunter.guildPage(p);
+ return header+'<div class="row new">'+['Available','Active','All'].map(m=>'<button class="ghost" aria-pressed="'+(m===questMode)+'" onclick="questMode=\''+m+'\';render()">'+m+'</button>').join('')+'</div><p class="tool">Hunt contracts come from the watch captain; material requests from the apothecary; boss contracts from the master smith. Complete contracts in any order after unlocking them. Return here to claim rewards. Gather contracts consume the requested materials.</p></div><div class="frontier-grid">'+list.map(q=>{const m=species[q.monster],r=d.quests[q.id],progress=questProgress(p,q),ready=r?.state==='active'&&progress>=q.count;return '<article class="card pad quest-card"><div class="beta-quest-npc"><img src="'+npcArt(p,q.npc)+'" alt=""><div class="ey">'+q.id+' · '+npcName(p,q.npc)+' · Lv '+q.lv+'</div></div><div class="quest-title"><img src="'+(q.kind==='gather'?materialArt(q.monster):speciesArt(q.monster))+'" alt=""><h2>'+q.title+'</h2></div><p class="story">'+q.story+'</p><p><b>'+({kill:'Hunt',gather:'Gather',boss:'Boss hunt'}[q.kind])+'</b> · '+q.count+' '+(q.kind==='gather'?m[1]:m[0])+' · '+regions[m[2]][0]+' (Lv '+q.targetlv+')</p><p class="tool">Reward · '+q.xp+' XP · '+q.gold+' gold · '+(q.kind==='boss'?'Rare compatible gear':'HP Potion ×'+(ranks.indexOf(q.rank)+1))+'</p>'+(r?.state==='done'?'<div class="notice">Completed</div>':r?.state==='active'?'<div class="quest-progress"><div class="track"><div class="bar" style="width:'+100*progress/q.count+'%"></div></div><small>'+progress+' / '+q.count+'</small></div><div class="row"><button class="primary" '+(!ready?'disabled':'')+' onclick="claimContract(\''+q.id+'\')">Claim reward</button><button class="ghost" onclick="trackContract(\''+q.id+'\')">Track hunt</button></div>':'<button class="primary" '+(level(p)<q.lv?'disabled':'')+' onclick="acceptContract(\''+q.id+'\')">'+(level(p)<q.lv?'Unlocks at Lv '+q.lv:'Accept contract')+'</button>')+'</article>'}).join('')+(list.length?'':'<p class="notice">No contracts in this filter.</p>')+'</div>';
 }
 function questMapActions(p){const d=frontierData(p),q=contracts.find(q=>q.id===d.tracked&&d.quests[q.id]?.state==='active');if(!q)return '';const m=species[q.monster],ready=questProgress(p,q)>=q.count;return '<div class="card pad"><div class="ey">Tracked contract · '+q.id+'</div><h3>'+q.title+'</h3><p>'+questProgress(p,q)+' / '+q.count+' · '+m[0]+'</p>'+(ready?'<button class="ghost" onclick="selectRegion(homeKingdom(P()));go(9)">Return to Guild</button>':p.region===m[2]?'<button class="primary" onclick="startContractHunt(\''+q.id+'\')">Scout '+(q.kind==='boss'?'boss':'target')+'</button>':'<button class="ghost" onclick="trackContract(\''+q.id+'\')">Travel to hunting ground</button>')+'</div>'}
 function frontierBeast(mid,lv,boss=false){const m=species[mid],high=m[2]===2||m[2]===4;return {speciesId:mid,name:(boss?'Ancient ':'')+m[0],lv,boss,huntForm:mid%3,hp:18+lv*5+(boss?16:0)+(high?18:0),atk:4+lv+(boss?3:0)+(high?3:0),def:Math.floor(lv/3)+(boss?1:0)+(high?2:0),element:elements[regionElements[m[2]]]}}
@@ -2814,8 +2824,8 @@ function beginMine(i){const p=P();if(!p||p.region!==6||p.secret==='ascended'||fi
 function mineStrike(move){const p=P(),s=mineState;if(!p||!s||s.done||s.owner!==p.id||p.region!==6||page!==12||fight||!Number.isInteger(move)||move<0||move>2||!frontierData(p).tools[s.tool])return;const d=frontierData(p);d.tools[s.tool]--;s.done=true;const win=move===counter(s.actual);s.title=win?'Vein opened':move===s.actual?'Vein resisted':'Strike failed';s.message=moves[move]+' vs '+moves[s.actual]+'. ';if(win){const gold=randomInt(100,500);p.gold+=gold;s.message+='Found '+gold+' gold.';const roll=Math.random()*100;const limits=[5,9,12,15,18];s.gem=limits.findIndex(n=>roll<n);if(s.gem>=0){d.gems[s.gem]++;s.message+=' '+gemNames[s.gem]+' acquired!'}else s.message+=' No gemstone this time.';sound.cue('rock')}else{s.message+='Your Pixel broke. No reward.';sound.cue('draw')}save();render()}
 function apothecary(p){if(!atMarket(p))return heading('Kingdom apothecary','Return home','Crafting is available in your own kingdom.');const d=frontierData(p);return heading(npcName(p,1),'Apothecary',p.gold+' gold')+npcBanner(p,1)+'<div class="frontier-grid">'+recipeList.map(([n,item,qty,a,an,b,bn,c],i)=>'<article class="card pad"><div class="ey">Potion recipe · Makes '+qty+'</div><div class="quest-title">'+betaItemImage(potionArt(item),n)+'<h2>'+n+'</h2></div><p class="story">'+goods[item][2]+'</p><div class="beta-ingredient">'+betaItemImage(materialArt(a))+'<span>'+species[a][1]+' · '+d.mats[a]+'/'+an+'</span></div><div class="beta-ingredient">'+betaItemImage(materialArt(b))+'<span>'+species[b][1]+' · '+d.mats[b]+'/'+bn+'</span></div><p>'+c+' gold</p><button class="primary new" '+(d.mats[a]<an||d.mats[b]<bn||p.gold<c?'disabled':'')+' onclick="craftPotion('+i+')">Craft ×'+qty+'</button></article>').join('')+'</div>'}
 function craftPotion(i){const p=P(),r=recipeList[i];if(!canService(p)||!r)return;const [n,item,qty,a,an,b,bn,c]=r,d=frontierData(p);if(d.mats[a]<an||d.mats[b]<bn||p.gold<c)return;d.mats[a]-=an;d.mats[b]-=bn;p.gold-=c;p.pack[item]+=qty;feedback='Crafted '+n+' ×'+qty;save();render()}
-function blacksmith(p){if(!atMarket(p))return heading('Kingdom forge','Return home','Enhancement is available at your own kingdom.');const d=frontierData(p);return heading(npcName(p,2),'Blacksmith',p.gold+' gold')+npcBanner(p,2)+'<div class="card pad"><h2>Enchant equipped gear</h2><p class="story">Each success adds +1, up to +8. Each level adds 15% of the base equipment stat, rounded up. Three total failures on the same item destroy that copy. Gems are consumed even on failure.</p><div class="frontier-grid">'+gemNames.map((n,i)=>'<div class="mineral-row"><img src="'+mineralIcon('gem',i)+'" alt=""><div><b>'+n+' ×'+d.gems[i]+'</b><small>'+['+1 to +3','+4 to +5','+6','+7','+8'][i]+'</small></div></div>').join('')+'</div></div><div class="frontier-grid">'+frontierSlots.map(slot=>{const g=arsenal[p.slots[slot]];if(!g)return '';const e=worn(p,slot),gem=gemFor[e.plus],chance=enchChance[e.plus];return '<article class="card pad"><div class="quest-title"><img src="'+g.image+'" alt=""><h2>'+g.name+(e.plus?' +'+e.plus:'')+'</h2></div><p>'+slot+' · Bonus +'+enchantBonus(g,e.plus)+' stat · '+e.fails+'/3 failures</p>'+(e.plus===8?'<p class="notice">Maximum enhancement</p>':'<div class="beta-ingredient">'+betaItemImage(betaArt.gemtiers[e.plus])+'<span>Next: +'+(e.plus+1)+' · '+gemNames[gem]+' ×1 · '+chance+'% success</span></div><button class="primary" '+(!d.gems[gem]?'disabled':'')+' onclick="enchantSlot(\''+slot+'\')">Enchant'+(e.fails===2?' · Destruction risk':'')+'</button>')+'</article>'}).join('')+'</div>'}
-function enchantSlot(slot){const p=P();if(!canService(p)||!frontierSlots.includes(slot)||p.slots[slot]<0)return;const d=frontierData(p),g=arsenal[p.slots[slot]],e=worn(p,slot),gem=gemFor[e.plus];if(e.plus>=8||!d.gems[gem])return;if(!confirm('Enchant '+g.name+'? One '+gemNames[gem]+' will be consumed.'+(e.fails===2?' Failure destroys this item.':'')))return;d.gems[gem]--;if(Math.random()*100<enchChance[e.plus]){e.plus++;feedback=g.name+' upgraded to +'+e.plus+'!';sound.cue('heal')}else{e.fails++;if(e.fails>=3){p.slots[slot]=-1;delete d.worn[slot];releaseHand(p);feedback=g.name+' shattered after three failures.';sound.cue('shieldBreak')}else{feedback='Enhancement failed. '+e.fails+'/3 failures; current level retained.';sound.cue('draw')}}save();render()}
+function blacksmith(p){if(!atMarket(p))return heading('Kingdom forge','Return home','Enhancement is available at your own kingdom.');const d=frontierData(p);return heading(npcName(p,2),'Blacksmith',p.gold+' gold')+npcBanner(p,2)+'<div class="card pad"><h2>Enchant equipped gear</h2><p class="story">Each success adds +1, up to +8. Each level adds 15% of the base equipment stat, rounded up. Three total failures on the same item destroy that copy. Gems are consumed even on failure.</p><div class="frontier-grid">'+gemNames.map((n,i)=>'<div class="mineral-row"><img src="'+mineralIcon('gem',i)+'" alt=""><div><b>'+n+' ×'+d.gems[i]+'</b><small>'+['+1 to +3','+4 to +5','+6','+7','+8'][i]+'</small></div></div>').join('')+'</div></div><div class="frontier-grid">'+frontierSlots.map(slot=>{const g=arsenal[p.slots[slot]];if(!g||g.hunter)return '';const e=worn(p,slot),gem=gemFor[e.plus],chance=enchChance[e.plus];return '<article class="card pad"><div class="quest-title"><img src="'+g.image+'" alt=""><h2>'+g.name+(e.plus?' +'+e.plus:'')+'</h2></div><p>'+slot+' · Bonus +'+enchantBonus(g,e.plus)+' stat · '+e.fails+'/3 failures</p>'+(e.plus===8?'<p class="notice">Maximum enhancement</p>':'<div class="beta-ingredient">'+betaItemImage(betaArt.gemtiers[e.plus])+'<span>Next: +'+(e.plus+1)+' · '+gemNames[gem]+' ×1 · '+chance+'% success</span></div><button class="primary" '+(!d.gems[gem]?'disabled':'')+' onclick="enchantSlot(\''+slot+'\')">Enchant'+(e.fails===2?' · Destruction risk':'')+'</button>')+'</article>'}).join('')+'</div>'}
+function enchantSlot(slot){const p=P();if(!canService(p)||!frontierSlots.includes(slot)||p.slots[slot]<0)return;const d=frontierData(p),g=arsenal[p.slots[slot]],e=worn(p,slot),gem=gemFor[e.plus];if(g.hunter||e.plus>=8||!d.gems[gem])return;if(!confirm('Enchant '+g.name+'? One '+gemNames[gem]+' will be consumed.'+(e.fails===2?' Failure destroys this item.':'')))return;d.gems[gem]--;if(Math.random()*100<enchChance[e.plus]){e.plus++;feedback=g.name+' upgraded to +'+e.plus+'!';sound.cue('heal')}else{e.fails++;if(e.fails>=3){p.slots[slot]=-1;delete d.worn[slot];releaseHand(p);feedback=g.name+' shattered after three failures.';sound.cue('shieldBreak')}else{feedback='Enhancement failed. '+e.fails+'/3 failures; current level retained.';sound.cue('draw')}}save();render()}
 function frontierInventory(p){const d=frontierData(p);return '<section class="card pad new"><div class="ey">Field materials & mining</div><h2>Crafting collection</h2><div class="frontier-grid">'+species.slice(0,minerStart).map((m,i)=>'<div class="mineral-row"><img src="'+materialArt(i)+'" alt=""><div><b>'+m[1]+'</b><small>×'+d.mats[i]+' · '+m[0]+'</small></div></div>').join('')+gemNames.map((n,i)=>'<div class="mineral-row"><img src="'+mineralIcon('gem',i)+'" alt=""><div><b>'+n+'</b><small>×'+d.gems[i]+'</small></div></div>').join('')+pixels.map(([n],i)=>'<div class="mineral-row"><img src="'+mineralIcon('tool',i)+'" alt=""><div><b>'+n+'</b><small>×'+d.tools[i]+'</small></div></div>').join('')+'</div></section>'}
 
 const frontierStatsBase=stats;stats=function(p){const b=frontierStatsBase(p);if(p.secret!=='ascended'&&p.slots)for(const slot of frontierSlots){const g=arsenal[p.slots[slot]];if(g){const stat=slot==='Relic'?g.stat:slot==='Weapon'||g.kind==='Sword'?'atk':'def';b[stat]+=enchantBonus(g,worn(p,slot).plus)}}return ascStats(p,b)};
@@ -2978,6 +2988,7 @@ const cloud = (()=>{
  async function read(s){
    const row=await api(s,'load');
    const data=await unseal(s,row.payload,row.rev);
+   if(!row.hunterUnavailable){for(const item of row.hunter||[])verifiedContracts.add(item);hunter.restore(data,row.hunter||[])}
    return {row,data,text:JSON.stringify(data)};
  }
  // Never persist the raw key, AES key, access credential or decrypted cloud roster.
@@ -3210,7 +3221,7 @@ const cloud = (()=>{
  }
  function drop(){
    const s=session;
-   clearTimeout(timer);session=null;
+   clearTimeout(timer);session=null;hunter.reset();
    s.lock?.();s.auth='';s.arenaToken='';s.key=null;s.text='';s.other=null;
    stop();fight=null;pick=null;mineState=null;last='';feedback='';warning='';settingsOpen=false;page=3;
    db={people:[],active:''};readProfiles();
@@ -3221,6 +3232,7 @@ const cloud = (()=>{
    const s=session;
    if(!s||s.closing)return;
    if(fight&&!fight.end&&!confirm('End this battle and sign out? Items used stay spent.'))return;
+   if(fight?.b.apostle&&!fight.end){await hunter.retreat();if(fight&&!fight.end)return}
    capture();s.closing=true;open();paint();await s.chain;
    if(s.flight)await s.flight;
    if(s.dirty&&!s.other&&navigator.onLine!==false)await sync(false);
@@ -3379,7 +3391,17 @@ const cloud = (()=>{
    if(!current.device){await sync(false);if(current.dirty||current.other||current.error)return false}
    return session===current&&current.storage&&current.seq===current.staged;
  }
- return {parcelSaved,arenaAccess:()=>session&&({id:session.id,token:session.arenaToken}),active,enabled,entryButtons,connect,launcher,panel,open,close,screen,submit,capture,sync,reconcile,logout:logoutCloud,paint,
+ const verifiedContracts=new WeakSet();
+ function onlineHunter(){return !!session&&!session.device&&config.url===cymonVault}
+ async function contract(body){
+   const s=session,p=P();
+   if(!onlineHunter()||!await parcelSaved()||s!==session||p!==P())fail('offline');
+   const response=await call(config.url,{world:config.world,op:'hunter',id:s.id,auth:s.auth,base:s.copy.rev,...body});
+   if(s!==session||p!==P())fail('stale');
+   if(response.contract)verifiedContracts.add(response.contract);
+   return response;
+ }
+ return {confirmedContract:item=>verifiedContracts.has(item),contract,onlineHunter,parcelSaved,arenaAccess:()=>session&&({id:session.id,token:session.arenaToken}),active,enabled,entryButtons,connect,launcher,panel,open,close,screen,submit,capture,sync,reconcile,logout:logoutCloud,paint,
          copyKey,saveKey,openKey,reveal,modal,ping,download};
 })();
 
@@ -3392,7 +3414,7 @@ function giftSpec(tag){
  const equip=/^g(0|[1-9]\d{0,2})\.([0-8])\.([0-2])$/.exec(tag);
  if(equip){
    const [,id,rank,damage]=equip,g=arsenal[+id];
-   if(!g)return;
+   if(!g||g.hunter)return;
    const plus=+rank,fails=+damage;
    const suffix=(plus?' +'+plus:'')+(fails?' · '+fails+'/3 fails':'');
    return {kind:g.slot+' · Lv '+g.lv,name:g.name+suffix,image:g.image,id:+id,plus,fails,cap:plus||fails?10000:99999999};
@@ -3421,7 +3443,7 @@ function giftInventory(p){
  }
  for(const [k,arr] of [['m',d.mats],['j',d.gems],['t',d.tools],['c',p.beyond.stock]])arr.forEach((n,i)=>add(k+i,n));
  p.stock.forEach((qty,id)=>{
-   if(!qty||!arsenal[id])return;
+   if(!qty||!arsenal[id]||arsenal[id].hunter)return;
    const enhanced=(d.stash[id]||[]).slice(0,qty);
    add('g'+id+'.0.0',qty-enhanced.length);
    for(const copy of enhanced)add('g'+id+'.'+copy.plus+'.'+copy.fails,1);
@@ -4194,7 +4216,7 @@ const guild=(()=>{
    else if(!s.match){clearTimeout(s.timer);disconnect(s)}
  });
  setInterval(clock,500);
- return {observe,view,open,move,navigate,liveControls,leave,add,act,bot,copy,resume,tab:change,
+ return {observe,view,open,move,navigate,heroCard:card,liveControls,leave,add,act,bot,copy,resume,tab:change,
   join:()=>connect(true),retry:()=>s?send(s.code?'refresh':'join',{manual:true}):connect(true),
   draft:t=>{if(s)s.draft=t},detail:(id,on,node)=>{if(s&&node.isConnected){if(on)s.open.add(id);else s.open.delete(id)}},
   cancel:()=>{if(!s||s.code)return;try{localStorage.removeItem(prefix+s.id)}catch{}clear();render()},
@@ -4462,7 +4484,7 @@ function ascStatus(p){
 ascInit();
 
 function ascUseAllowed(f,i){
- return f&&!f.whiteTrial&&['hunt','story','spar','village','king','ein'].includes(f.mode)&&!f.shadow&&!allyTurn(f)&&(i!==12||!f.a.reviveUsed)&&(i!==13||f.b.npc);
+ return f&&(!f.b.apostle||(!(f.a.abyss?.silence>=f.round)&&f.stock?.[i+100]>0))&&!f.whiteTrial&&['hunt','story','spar','village','king','ein'].includes(f.mode)&&!f.shadow&&!allyTurn(f)&&(i!==12||!f.a.reviveUsed)&&(i!==13||f.b.npc);
 }
 function ascOpts(p,f,plan){
  const a=ascScrolls.map((s,i)=>p.beyond.stock[i]&&ascUseAllowed(f,i)?`<option value="${i+100}" ${plan.item===i+100?'selected':''}>${esc(s.name)} ×${p.beyond.stock[i]}</option>`:'').join('');
@@ -4777,6 +4799,250 @@ function zenLoss(f,i){
  const damage=f.reveal?.stillHits?.[i];
  return (f.stillShown!==f.round&&damage>0)?'<span class="zen-loss" aria-hidden="true">−'+damage+'</span>':'';
 }
+
+// The Nine Apostles of the Abyss · status and results come from the authenticated vault.
+const hunter=(()=>{
+ const {QUEST,ARMOR,scenes,gates,titles,apostles}={"QUEST":"sss_hadesian_hunter","ARMOR":"hadesian_hunter_armor","scenes":["threshold","thread","rain","lotus","eclipse","dawn"],"titles":["The Ninth Flame","A Shared Grave","The Broken Lesson","An Empty Pond","The Last Oath","The Names We Carry"],"gates":[0,0,2,5,8,9],"apostles":[{"id":"veyra","rank":"IX","name":"Veyra","title":"The Hollow Eye","job":"Sniper","lv":280,"hp":85000,"atk":12000,"def":4500,"resist":30,"dialogue":"I lost my sight, and finally saw the truth.","skills":[{"name":"Abyssal Arrow"},{"name":"Silent Horizon"},{"name":"Broken Sight"}],"connection":""},{"id":"gorrath","rank":"VIII","name":"Gorrath","title":"The Devourer","job":"Barbarian","lv":300,"hp":180000,"atk":15000,"def":6000,"resist":30,"dialogue":"Everything that lives is merely waiting to be consumed.","skills":[{"name":"Devour"},{"name":"Blood Feast"},{"name":"Mountain Breaker"}],"connection":""},{"id":"shigure","rank":"VII","name":"Shigure","title":"The Blind Executioner","job":"Ronin","lv":320,"hp":120000,"atk":18000,"def":5500,"resist":30,"dialogue":"My master taught me peace.\nThe world taught me otherwise.","skills":[{"name":"Death Slice"},{"name":"Severance"},{"name":"Thousand Graves"}],"connection":"Former student of Panda Ronin."},{"id":"noctis","rank":"VI","name":"Noctis","title":"The Forgotten Shadow","job":"Assassin","lv":340,"hp":110000,"atk":21000,"def":4000,"resist":50,"dialogue":"You cannot remember what never existed.","skills":[{"name":"Soul Pierce"},{"name":"Silent Burial"},{"name":"Black Venom"}],"connection":""},{"id":"seraphiel","rank":"V","name":"Seraphiel","title":"The Fallen Saint","job":"Paladin","lv":360,"hp":250000,"atk":13000,"def":18000,"resist":50,"dialogue":"I prayed for salvation.\nHeaven answered with silence.","skills":[{"name":"Broken Covenant"},{"name":"Divine Prison"},{"name":"False Salvation"}],"connection":""},{"id":"mokuren","rank":"IV","name":"Mokuren","title":"The Empty God","job":"Monk","lv":380,"hp":280000,"atk":19000,"def":12000,"resist":50,"dialogue":"If suffering comes from existence,\nthen emptiness is mercy.","skills":[{"name":"Black Lotus"},{"name":"Empty Soul"},{"name":"Nirvana Collapse"}],"connection":"Former fellow disciple of Master Kamei."},{"id":"eirwen","rank":"III","name":"Eirwen","title":"The Witch of Eternity","job":"Elder","lv":400,"hp":200000,"atk":28000,"def":8000,"resist":65,"dialogue":"I have watched centuries pass.\nYour hope is no different.","skills":[{"name":"Eternal Winter"},{"name":"Forbidden Scripture"},{"name":"Absolute Zero"}],"connection":""},{"id":"azrael","rank":"II","name":"Azrael","title":"The First Traitor","job":"Dragon Lord","lv":450,"hp":450000,"atk":35000,"def":20000,"resist":65,"dialogue":"Before there were kingdoms,\nthere was only power.","skills":[{"name":"Primordial Fang"},{"name":"Dragon Extinction"},{"name":"Abyssal Breath"}],"connection":""},{"id":"malakh","rank":"I","name":"Malakh","title":"The King Without Heaven","job":"Hadesian King","lv":500,"hp":1000000,"atk":50000,"def":25000,"resist":80,"dialogue":"You have defeated kings, dragons and gods.\nNow defeat the darkness within yourself.","skills":[{"name":"Judgment"},{"name":"Absolute Silence"},{"name":"End of Creation"},{"name":"Crown of Nothingness"}],"connection":""}]};
+ const pic=key=>'hunter/'+key+'.webp',records=new WeakMap();
+ const armor={id:arsenal.length,code:ARMOR,hunter:true,name:'Hadesian Armor',slot:'Armor',kind:'Armor',lv:280,
+   stat:'def',value:1000,trigger:0,amount:0,second:-1,e:-1,rare:true,job:'All classes',cost:0,image:pic('armor'),
+   description:'Forged from the remains of nine fallen apostles. Within its lining are the names of warriors from both kingdoms.'};
+ arsenal.push(armor);
+ const qualified=p=>p&&level(p)===280&&['Human','Draco'].includes(p.race)&&
+   contracts.filter(c=>c.rank==='SS').every(c=>frontierData(p).quests[c.id]?.state==='done');
+ const lock='Reach Level 280 and complete all SS contracts to unlock Hadesian Hunter.';
+ const reason={locked:lock,approval:'This character needs owner verification for online hunts.',
+   build:'The saved build has changed. Restore the verified loadout or renew its approval.',
+   hero:'Check the selected character and its verified build.',stage:'This encounter has changed. Refresh the contract.',
+   scene:'Refresh the contract to resume the story.',sealed:'This ability is sealed. Choose another action.',
+   stock:'No verified copies of that item remain.',stale:'Progress changed. Refresh the contract or reconnect to your latest save.',
+   offline:'Sign in online and sync your save to enter this contract.',art:'The chapter artwork or text did not load. Please retry.'};
+ let pending=null,book=null,scene=null,issue=null;
+ function attach(p,data){
+   if(data&&!cloud.confirmedContract(data))return p;
+   const id=armor.id,owns=data?.questId===QUEST&&data.hero===p.id&&data.rewardClaimed&&data.item===ARMOR;
+   if(data&&data.hero===p.id&&data.questId===QUEST){
+     records.set(p,data);
+     // Receipt totals let a lost response or login replay consumption only once.
+     const d=frontierData(p);
+     for(const [key,value] of Object.entries(data.spent||{})){
+       const n=+key,used=d.hunterUse??={},diff=value-(used[key]||0);
+       if(diff<=0)continue;
+       const bag=n>=100?p.beyond.stock:p.pack,i=n>=100?n-100:n;
+       bag[i]=Math.max(0,bag[i]-diff);used[key]=value;
+     }
+   }
+   if(!owns){
+     if(p.slots.Armor===id)p.slots.Armor=-1;
+     p.stock[id]=0;p.discovered=p.discovered.filter(i=>i!==id);
+   }else{
+     p.stock[id]=p.slots.Armor===id?0:1;
+     if(!p.discovered.includes(id))p.discovered.push(id);
+   }
+   if(p.frontier?.worn?.Armor?.id===id)delete p.frontier.worn.Armor;
+   if(p.frontier?.stash)delete p.frontier.stash[id];
+   return p;
+ }
+ function restore(data,list){
+   for(const p of data.people)attach(p,list.find(s=>s.hero===p.id));
+   return data;
+ }
+ function owned(p){return records.get(p)?.item===ARMOR&&records.get(p).rewardClaimed}
+ const fail=code=>{throw Error(code)};
+ async function loadBook(){
+   if(book)return;
+   try{
+     const res=await fetch('hunter/quest.json',{credentials:'omit'});
+     if(!res.ok)fail('art');
+     const data=(await res.json()).scenes;
+     if(!Array.isArray(data)||data.length!==6||!data.every((x,i)=>x.id===scenes[i]&&
+       Array.isArray(x.lines)&&x.lines.length&&x.lines.every(t=>typeof t==='string'&&t.trim())))fail('art');
+     book=data;
+   }catch{fail('art')}
+ }
+ function notice(p){
+   if(pending===p)return '<p class="tool" role="status">Syncing contract…</p>';
+   if(issue?.p!==p)return '';
+   return '<div class="notice" role="alert">'+esc(issue.message)+' <button class="ghost" onclick="hunter.refresh()">Refresh</button></div>';
+ }
+ async function request(action,extra={},next){
+   const p=P(),current=fight;
+   if(!p||pending||entry)return;
+   pending=p;issue=null;
+   try{
+     if(!cloud.onlineHunter())fail('offline');
+     if(action==='accept'||action==='start'||action==='scene'||action==='status'&&p.region===9)await loadBook();
+     if(P()!==p||fight!==current)return;
+     const data=await cloud.contract({questId:QUEST,hero:p.id,slot:db.people.indexOf(p),
+       rev:records.get(p)?.rev||0,action,...extra});
+     if(P()!==p||fight!==current||data.contract?.hero!==p.id)return;
+     const before=JSON.stringify(p);
+     attach(p,data.contract);
+     if(JSON.stringify(p)!==before)save();
+     if(next)next(data.contract,data.battle);
+   }catch(e){
+     if(P()!==p||fight!==current)return;
+     stop();
+     if(current)current.plans=[{skill:-1,item:-1},{skill:-1,item:-1}];
+     issue={p,message:reason[e.message]||'The server did not confirm this action. Refresh before retrying.'};
+   }finally{pending=null;if(P()===p)render()}
+ }
+ function guildPage(p){
+   const s=records.get(p),ok=qualified(p),n=s?.currentStage||0,done=s?.rewardClaimed;
+   let body='';
+   if(!ok)body='<p class="story">'+lock+'</p>';
+   else if(!cloud.onlineHunter())body='<p class="story">'+reason.offline+'</p>';
+   else if(!s||s.status==='locked')body='<p class="story">'+reason.approval+' Checking sends your build and supply counts to the game server.</p><button class="ghost" onclick="hunter.refresh()">Check eligibility</button>';
+   else if(s.status==='available')body='<p class="story">Nine names erased from history.<br>Nine souls waiting beneath the world.</p><button class="primary" onclick="hunter.accept()">Accept Contract</button>';
+   else{
+     body=`<div class="quest-progress"><div class="track"><div class="bar" style="width:${100*n/9}%"></div></div><small>Apostles defeated: ${n} / 9</small></div>`+
+     (done?'<p class="notice">Completed · Reward claimed</p>':n===9?
+       (s.viewedScenes.includes('dawn')?'<button class="primary" onclick="hunter.claim()">Claim reward</button>':'<button class="primary" onclick="hunter.finale()">Continue</button>'):
+       (!s.viewedScenes.includes('threshold')?'<button class="primary" onclick="hunter.finale()">Continue</button>':'<button class="primary" onclick="selectRegion(9);go(3)">Travel to Hadesian Cave</button>'));
+   }
+   const list=s&&s.status!=='available'&&s.status!=='locked'?apostles.map((a,i)=>
+    `<article class="card pad quest-card"><div class="ey">Rank ${a.rank} · ${i<n?'Defeated':i===n?'Next opponent':'Locked'}</div><div class="quest-title"><img loading="lazy" src="${pic(a.id)}" alt=""><h2>${a.name}</h2></div><p>${a.title} · Lv ${a.lv}</p></article>`).join(''):'';
+   return `<section class="card pad quest-card"><div class="beta-quest-npc"><img src="${npcArt(p,0)}" alt=""><div class="ey">SSS · ${npcName(p,0)} · Lv 280</div></div>
+     <h2>Hadesian Hunter</h2><p class="tool">The Nine Apostles of the Abyss</p>${body}${notice(p)}</section>
+     <div class="frontier-grid new">${list}</div><section class="card pad new"><div class="ey">Contract reward</div>${slotCard('SSS Legendary · Armor',armor.name,armor.image,gearLine(armor),'')}</section>`;
+ }
+ function cave(p){
+   const s=records.get(p);
+   if(!s||s.rewardClaimed)return '';
+   if(s.status==='complete')return (s.viewedScenes.includes('dawn')?
+      '<button class="primary" onclick="hunter.home()">Return to Quest Guild</button>':
+      '<button class="primary" onclick="hunter.finale()">The Names We Carry</button>')+notice(p);
+   return s.status==='active'?'<button class="primary" onclick="hunter.hunt()">Hunt the Nine</button>'+notice(p):'';
+ }
+ function pendingScene(s){return scenes.findIndex((key,i)=>gates[i]<=s.currentStage&&!s.viewedScenes.includes(key))}
+ function show(s){
+   const i=pendingScene(s);
+   if(i>=0&&book)scene={i,p:P(),line:0,page};
+ }
+ function showing(){return scene&&scene.p===P()&&scene.page===page&&!fight&&!entry}
+ function chapter(){
+   const {i,line}=scene,lines=book[i].lines;
+   return heading('SSS · Hadesian Hunter',titles[i],'The Nine Apostles of the Abyss')+
+     `<article class="card pad hunter-scene"><figure class="chapterplate"><img src="${pic(scenes[i])}" alt="${titles[i]}"></figure>
+     <p class="story" aria-live="polite">${esc(lines[line])}</p><div class="row">
+     <button class="primary" onclick="hunter.next(false)">Continue</button><button class="ghost" onclick="hunter.next(true)">Skip</button>
+     </div>${notice(P())}</article>`;
+ }
+ function next(skip){
+   if(!showing()||pending)return;
+   const i=scene.i;
+   if(!skip&&scene.line<book[i].lines.length-1){scene.line++;render();return}
+   return request('scene',{scene:scenes[i]},s=>{
+     scene=null;
+     if(i===5){home();return}
+     if(i!==0||P().region===9)openScout(s);
+   });
+ }
+ function accept(){if(canService(P())&&qualified(P()))return request('accept',{},show)}
+ function claim(){
+   if(canService(P())&&qualified(P()))return request('claim',{},s=>{
+     if(s.rewardClaimed){feedback='Hadesian Armor · Added to Inventory.';sound.cue('heal')}
+   });
+ }
+ function home(){scene=null;questRank='SSS';selectRegion(homeKingdom(P()));go(9)}
+ async function finale(){
+   const p=P();if(!p||fight||!records.has(p))return;
+   try{await loadBook();if(P()===p)show(records.get(p))}catch{issue={p,message:reason.art}}
+   render();
+ }
+ function openScout(s){
+   if(pendingScene(s)>=0){show(s);return}
+   const a=apostles[s.currentStage];
+   if(!a||P().region!==9||fight||page!==3)return;
+   init(stats(P()),{...a,npc:true,apostle:a.id,portrait:pic(a.id),identity:'Rank '+a.rank+' · '+a.title,
+     skillRank:a.rank,tech:a.skills.map(k=>k.name)},'hunt');
+ }
+ function hunt(){
+   if(!fight&&page===3&&P().region===9&&qualified(P()))return request('status',{},(s,f)=>{
+     if(f)update(f);else if(s.status==='active')openScout(s);
+   });
+ }
+ function snapshot(p){
+   const supplies={};
+   p.pack.forEach((n,k)=>{if(n)supplies[k]=n});
+   p.beyond.stock.forEach((n,k)=>{if(n)supplies[100+k]=n});
+   return {card:guild.heroCard(p),ss:contracts.filter(q=>q.rank==='SS'&&frontierData(p).quests[q.id]?.state==='done').map(q=>q.id),supplies};
+ }
+ function refresh(){
+   return request('status',fight||owned(P())?{}:{candidate:snapshot(P())},(s,f)=>{
+     issue=null;scene=null;
+     if(f&&P().region===9&&page===3){update(f);return}
+     if(fight?.b.apostle){stop();fight=null}
+     if(P().region===9&&s.status==='complete'&&!s.viewedScenes.includes('dawn'))show(s);
+   });
+ }
+ function scoutInfo(f){
+   const a=apostles.find(a=>a.id===f.b.apostle);
+   return `<p class="story">“${esc(a.dialogue)}”</p><p class="tool">${a.job} · ${a.connection}</p>
+    <p>${a.skills.map(k=>esc(k.name)).join(' · ')}</p><p class="notice">Abyssal Resistance ${a.resist}% · 3 skill charges</p>
+    ${partyPicker(f)}${notice(P())}<div class="row"><button class="primary" onclick="hunter.enter()">Fight</button>
+    <button class="ghost" onclick="hunter.retreat()">Retreat</button></div>`;
+ }
+ function enter(){
+   const f=fight;
+   if(!f?.scouting||!f.b.apostle||P().region!==9)return;
+   const allies=(f.party||[]).slice(1).map(m=>({hero:m.profile.id,slot:db.people.findIndex(q=>q.id===m.profile.id),candidate:snapshot(m.profile)}));
+   return request('start',{opponent:f.b.apostle,allies},(s,b)=>update(b));
+ }
+ function update(b){
+   if(!b)return;
+   const p=P(),a=apostles[b.stage];
+   const members=b.party.map((m,i)=>{
+     const source=db.people.find(q=>q.id===m.hero);
+     if(!source)fail('hero');
+     const profile=i?JSON.parse(JSON.stringify(source)):p,u=m.fighter;
+     u.portrait=characterImage(profile);
+     if(u.dragonUntil){
+       u.originalPortrait=u.portrait;u.dragonUntil+=Date.now()-b.now;
+       u.portrait=variant('Dragon',u.race==='Human'?0:1,u.gender);
+     }
+     if(i)profile.pack[0]=m.supplies[0]||0;
+     return {...m,profile};
+   });
+   const active=members[b.partyIndex],npc={...b.b,portrait:pic(a.id)};
+   fight={...b,b:npc,a:active.fighter,party:members.length>1?members:null,mode:'hunt',region:9,phase:0,
+     plans:[{skill:-1,item:-1},{skill:-1,item:-1}],scouting:false,stock:active.supplies};
+   if(b.reveal)sound.cue(b.reveal.cue);
+   if(b.end){
+     stop();
+     last=b.win?a.name+' defeated · '+(b.stage+1)+' / 9 apostles.':'Defeated. Return to camp to recover.';
+     if(b.win&&b.stage===8){fight=null;show(records.get(p))}
+   }
+ }
+ function round(move){
+   const f=fight;
+   if(!f?.b.apostle||f.end||f.scouting||pending||issue?.p===P()||!Number.isInteger(move)||move<0||move>2)return;
+   const {skill,item}=f.plans[0],actor=f.party?.[f.partyIndex]?.profile.id||P().id;
+   return request('round',{cmd:{key:f.key,round:f.round,actor,move,skill,item}},(s,b)=>update(b));
+ }
+ function retreat(){
+   const f=fight;if(!f?.b.apostle||pending)return;
+   stop();
+   const leave=()=>{fight=null;issue=null;page=3;feedback='Returned to Hadesian Cave. Your contract progress is safe.'};
+   if(f.scouting){leave();render();return}
+   return request('retreat',{key:f.key},leave);
+ }
+ const labels={blind:'Weapon effects sealed',broken:'DEF 0',severed:'HP techniques sealed',silent:'Skills sealed',
+   poison:'Black Venom',prison:'ATK −80%',winter:'ATK 0',silence:'Skills and scrolls sealed'};
+ function states(v){return Object.entries(v.abyss||{}).filter(([,end])=>end>=fight.round).map(([k,end])=>labels[k]+' · '+(end-fight.round+1))}
+ function block(f,choices,actor){
+   if(!f.b.apostle)return choices;
+   const s=f.a.abyss||{};
+   return choices.map(c=>{
+     const isHP=['lotus','peace'].includes(zenSkill(actor,c.id)?.mode);
+     const sealed=c.id>=0&&(s.silence>=f.round||s.silent>=f.round||isHP&&s.severed>=f.round||c.id===3&&f.a.forbidden);
+     return sealed?{...c,blocked:true,name:c.name+' · Sealed'}:c;
+   });
+ }
+ function reset(){scene=null;issue=null}
+ return {armor,attach,restore,owned,guildPage,cave,scoutInfo,enter,showing,chapter,hunt,round,retreat,claim,home,
+   states,accept,finale,refresh,next,snapshot,block,notice,reset,waiting:()=>issue?.p===P()};
+})();
 
 readProfiles();
 render();
