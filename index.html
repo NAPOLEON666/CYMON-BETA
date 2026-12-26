@@ -1399,8 +1399,18 @@ function startH(main){
 }
 function randomInt(low,high){return low+Math.floor(Math.random()*(high-low+1))}
 function drawOne(list){return list[randomInt(0,list.length-1)]}
-function makeRival(fixedRace){
- const job=drawOne(classNames),lv=randomInt(1,150),path=lv>=91?drawOne(paths[job]):job;
+function defenderLevel(p){
+ const lv=level(p),spread=Math.max(2,Math.round(lv*.1));
+ return randomInt(Math.max(1,lv-spread),Math.min(280,lv+spread));
+}
+function defenderHP(p,lv,job,bonus){
+ // Only the kingdom patrol uses player vitality and Beyond Ascension growth.
+ const peer={...p,xp:(lv-1)*30,job,eq:-1,secret:'',t:[0,0,Math.min(lv,Math.round(p.t[2]*lv/level(p)))]};
+ const hp=baseStats(peer).hp+ascPower(peer).hp+bonus[2];
+ return randomInt(Math.ceil(hp*.95),Math.floor(hp*1.05));
+}
+function makeRival(fixedRace,visitor){
+ const job=drawOne(classNames),lv=visitor?defenderLevel(visitor):randomInt(1,150),path=lv>=91?drawOne(paths[job]):job;
  const race=fixedRace||drawOne(['Human','Draco']),gender=drawOne(['Male','Female']),bonus=boosts[path]||[0,0,0];
  const rank=1+Math.min(4,Math.floor((lv-1)/25));
  const dragonReady=race==='Draco'&&lv>=30&&path!=='Monk',hollowReady=race==='Human'&&lv>=70;
@@ -1408,7 +1418,7 @@ function makeRival(fixedRace){
  if(dragonReady)tech.push('Dragon Rite');if(hollowReady)tech.push('Hollow Angel');
  return {name:drawOne(['Iria','Vale','Nox','Rowan','Cerys','Orin','Rhea','Voss'])+' the '+path,lv,job,path,race,gender,dragonReady,hollowReady,identity:race+' · '+path,
  portrait:variant(path,Number(race==='Draco'),gender),npc:true,tech,skillRank:rank,
- hp:randomInt(27+lv*3,37+lv*4)+bonus[2]+(job==='Defender'?12:0),
+ hp:visitor?defenderHP(visitor,lv,job,bonus):randomInt(27+lv*3,37+lv*4)+bonus[2]+(job==='Defender'?12:0),
  atk:randomInt(7+Math.floor(lv*.45),11+Math.ceil(lv*.75))+bonus[0]+(job==='Warrior'?2:0),
  def:randomInt(1+Math.floor(lv*.12),3+Math.ceil(lv*.23))+bonus[1]+(job==='Defender'?2:0)};
 }
@@ -2375,7 +2385,7 @@ function atEnemyTower(p){
 function challengeTower(){
  const p=P();if(!atEnemyTower(p)||fight&&!fight.end)return;
  const race=p.region===0?'Human':'Draco';
- init(stats(p),makeRival(race),'hunt');fight.region=p.region;fight.territorial=true;fight.scouting=true;render();
+ init(stats(p),makeRival(race,p),'hunt');fight.region=p.region;fight.territorial=true;fight.scouting=true;render();
 }
 function localDefenders(p){
  return db.people.filter(other=>other.id!==p.id&&other.race===(p.region===0?'Human':'Draco'));
