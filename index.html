@@ -990,6 +990,182 @@ body:has(#giftDialog[open]){overflow:hidden}
 @keyframes bell-wave{from{transform:translate(-50%,-50%) scale(.1)}to{transform:translate(-50%,-50%) scale(2.15,.78);opacity:0}}
 @keyframes petal{0%{transform:translateY(-100%) rotate(-22deg) scale(.1)}45%,100%{transform:translateY(-100%) rotate(var(--a)) scale(1)}}
 @media(prefers-reduced-motion:reduce){.still-fx,.zen-loss{display:none}}
+
+/* Team Arena — uses the guild palette, character models and duel runes. */
+.gd-area .tr-tabs button{gap:7px;white-space:nowrap;min-width:0}
+.tr-tabs i{background:#91e7c7;border-radius:50%;width:7px;height:7px;box-shadow:0 0 8px #56d3ab}
+.tr-home,.tr-lobby,.tr-results,.tr-history{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.gd-area :is(.tr-home,.tr-lobby,.tr-results,.tr-history,.tr-access) p{color:#cec4b7;font-size:1rem;line-height:1.55}
+.tr-cover,.tr-top,.tr-foot,.tr-call,.tr-note,.tr-battle .tr-orders{position:relative;overflow:hidden;border:1px solid var(--gd-edge);border-radius:15px}
+.tr-top,.tr-cover{isolation:isolate;background:#151619;background-image:linear-gradient(90deg,#101419fa 3%,#16181ac9 43%,#17111148 85%),var(--bg);background-size:cover;background-position:50% 47%}
+.tr-cover{display:flex;align-items:center;min-height:202px;padding:clamp(20px,3.6vw,42px);box-shadow:inset 0 -32px 58px #0d0d11a6}
+.tr-cover img{position:absolute;z-index:-1;width:48%;height:100%;top:0;right:0;object-fit:cover;object-position:50% 28%;mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.97}
+.tr-copy{width:min(58%,490px);text-shadow:0 2px 10px #111}
+.gd-area .tr-copy h2{font-family:Georgia,serif;line-height:1.07;font-size:clamp(1.8rem,4.2vw,3.1rem);margin:6px 0 10px;color:#ffedca}
+.gd-area .tr-copy p{color:#f5ebdc;text-wrap:pretty}
+.tr-options,.tr-config,.tr-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.tr-config{align-items:stretch}
+.tr-config section,.tr-config form{display:flex;gap:14px;flex-direction:column;min-width:0}
+.tr-config section{padding:clamp(16px,2.3vw,26px)}
+.tr-config input,.tr-orders select{background:#17191b;border:1px solid #6e5b44;border-radius:9px;color:#f6e9d7;padding:11px 13px;width:100%;min-width:0;min-height:45px;font-size:1rem}
+.tr-config input{text-transform:uppercase;letter-spacing:.16em;font:600 1.15rem ui-monospace,monospace}
+.tr-config input::placeholder{color:#978e83}
+.tr-options{gap:8px}
+.gd-area .tr-options button{background:#17191c;border:1px solid #554e48;color:#dacfc0;font-weight:700;min-height:48px;font-size:1rem}
+.gd-area .tr-options button[aria-pressed=true]{color:#f5d294;background:#403426;border-color:#d6ad68;box-shadow:inset 0 0 18px #dba74312}
+.tr-wide{width:100%;margin-top:auto}
+.tr-top,.tr-call,.tr-access,.tr-tools,.tr-line,.tr-foot,.tr-ready,.tr-friend,.tr-seat,.tr-note,.tr-score,.tr-summary,.tr-watch,.tr-warhead{display:flex;align-items:center;gap:12px}
+.tr-top,.tr-line,.tr-foot,.tr-watch{justify-content:space-between}
+.tr-top,.tr-call,.tr-access,.tr-tools,.tr-line,.tr-foot,.tr-watch,.tr-note{flex-wrap:wrap}
+.tr-call,.tr-note{background:#233634;border-color:#476a60;padding:12px 16px}
+#trCall .tr-call{margin-bottom:16px}
+.tr-note{background:#322b22;border-color:#796342;color:#ffe0a1}
+.tr-call div,.tr-call>b,.tr-friend div,.tr-foot>div:first-child{flex:1}
+.tr-call div,.tr-call>b{min-width:132px}
+.tr-access p{flex-basis:100%}
+.tr-access button{align-self:center}
+.tr-top{padding:20px 24px;background-image:linear-gradient(90deg,#101619fa,#211b18bf),var(--bg)}
+.gd-area .tr-top .gd-code strong{letter-spacing:.11em;line-height:1.4;font-size:clamp(1.2rem,3.3vw,1.85rem);font-family:ui-monospace,monospace}
+.gd-area :is(.tr-call,.tr-foot,.tr-line,.tr-friend,.tr-who,.tr-stat,.tr-score) small{display:block;line-height:1.45}
+.tr-tools{gap:8px}
+.tr-t0{--accent:#94e5ed;--tint:#14323d;--edge:#3a6572}
+.tr-t1{--accent:#ffad98;--tint:#442425;--edge:#814a44}
+.tr-side{min-width:0;overflow:hidden;border:1px solid var(--edge);border-radius:14px;background:#191b1ecc}
+.gd-area .tr-side h3,.gd-area .tr-field h3{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1.18rem;color:var(--accent);letter-spacing:.02em;padding:12px 14px;margin:0;background:linear-gradient(90deg,var(--tint),transparent)}
+.gd-area :is(.tr-side,.tr-field) h3 span{font:500 .86rem system-ui;color:#f1e5d9}
+.tr-seat,.tr-friend{min-height:84px;border-top:1px solid #ffffff16;padding:10px 14px}
+.tr-invites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:8px}
+.tr-invites h3{grid-column:1/-1}
+.tr-friend{padding:8px 0}
+.tr-seat img,.tr-friend img,.tr-plus{display:block;width:54px;height:58px;border:1px solid var(--edge,#584d3f);border-radius:8px;object-fit:cover;object-position:50% 25%;flex:none}
+.tr-seat .tr-plus{display:grid;place-content:center;border:1px dashed #817664;font-size:1.6rem;color:#c5b295}
+.tr-you{background:#cc9f4314}
+.tr-who,.tr-friend div{min-width:0;flex:1}
+.tr-who b,.tr-friend b{display:block;line-height:1.3;font-size:1rem;color:#fff2dd}
+.tr-you .tr-who b{color:#ffda9b}
+.tr-ready{font-size:.82rem;color:#cbc2b8;gap:6px;align-self:center}
+.tr-ready:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.tr-ready.is-on,.tr-win{color:#95e5c9}
+.gd-area .tr-seat button,.gd-area .tr-tools button{padding:8px 12px}
+.gd-area .tr-seat .tr-remove{font-size:1.25rem;color:#e1bbb4;background:none;border:0;min-width:34px;padding:5px}
+.tr-foot{padding:15px 18px;background:#262323;border-color:#66513a}
+.tr-foot>div:first-child{min-width:165px}
+.gd-area .tr-help,.gd-area .tr-log p{font-size:.875rem;line-height:1.45;color:#c6bdaf}
+.gd-area.tr-battle{min-height:100dvh;background:linear-gradient(#101419d9,#191719de 42%,#131316f2),var(--bg) center/cover;padding:clamp(12px,2vw,28px) max(16px,calc(50% - 570px)) max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:10px}
+.tr-warhead>div{flex:1;min-width:0}
+.gd-area .tr-warhead h2{font-size:clamp(1.18rem,2.1vw,1.8rem);text-wrap:balance}
+#trClock{color:#f7dda6;font-size:1.2rem;font-variant-numeric:tabular-nums}
+#trClock.low{color:#ff997c}
+.gd-area .tr-field h3{padding:5px 10px;background:none}
+.tr-row{display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr));gap:9px}
+.gd-area .tr-token{width:auto;min-width:0;display:flex;gap:8px;align-items:center;border:1px solid var(--edge);background:linear-gradient(140deg,var(--tint),#151619 85%);border-radius:12px;padding:8px;text-align:left;color:#ede7dc;position:relative}
+.gd-area button.tr-token:hover{border-color:var(--accent);background:var(--tint)}
+.tr-portrait{display:block;flex:none;width:min(37%,96px);height:clamp(84px,10vw,119px);position:relative;overflow:hidden;border-radius:6px}
+.tr-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+.tr-portrait>span{position:absolute;inset:auto 0 0;text-align:center;padding:4px 1px;background:#0c0c10db;font:600 .77rem/1.25 system-ui;color:#f3e7d2}
+.tr-token .tr-who b,.tr-token .tr-who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-token .tr-who small{font-weight:500;color:#e5d9ce}
+.tr-meter{display:block;height:7px;background:#090c12;border-radius:10px;overflow:hidden;margin:8px 0 5px}
+.tr-meter i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.gd-area .tr-token.tr-actor{border-color:var(--accent);box-shadow:inset 0 0 12px var(--tint),0 0 12px var(--edge)}
+.gd-area .tr-token.tr-selected{border-color:#ffdc8f;box-shadow:0 0 0 2px #eac371;background:linear-gradient(140deg,#624628,#191817)}
+.tr-selected .tr-portrait>span{color:#171513;background:#ffdc8f}
+.tr-down{filter:grayscale(1);opacity:.47}
+.tr-clash{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;color:#decbb6;background:#0d0e13c2;padding:9px 12px;font-size:.92rem;line-height:1.36;text-align:center;border-block:1px solid #c49b5e42}
+.tr-clash b{color:#f3d89c}
+.gd-area.tr-battle .tr-orders{background:#201e1eea;padding:15px}
+.tr-choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:end}
+.tr-choices label{color:#eed7b2;font-size:.875rem;min-width:0;display:grid;gap:5px}
+.tr-rps{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd-area .tr-rps .move{font-size:1rem;color:#ebdac2;background:linear-gradient(#403832,#2a2624);border:1px solid #866c4c;min-height:70px;gap:6px;flex-direction:column}
+.gd-area .tr-rps .move:not(:disabled):hover{border-color:#efd097;filter:brightness(1.25)}
+.gd-area .tr-orders p{margin-top:7px}
+.tr-log p{padding:5px 0}
+.tr-watch span{color:#d8cdbf}
+.gd-area .tr-summary{width:100%;justify-content:space-between;text-align:left;background:none;border:0;padding:16px}
+.tr-score{flex:1;min-width:0}
+.tr-score>div{flex:1}
+.tr-badge{background:#cda6651f;border:1px solid #af8956;border-radius:11px;display:grid;place-items:center;color:#ffdc95;font:700 1.25rem Georgia;min-width:50px;min-height:50px}
+.tr-board{padding:12px 20px}
+.tr-stat{display:grid;grid-template-columns:55px minmax(0,1fr) 48px 48px 90px;gap:5px;text-align:right;align-items:center;padding:10px 6px;border-top:1px solid #ffffff20;font-variant-numeric:tabular-nums}
+.tr-stat>:is(:first-child,:nth-child(2)){text-align:left}
+.tr-stat:first-of-type{color:#dbcec0}
+.tr-stat div b{color:var(--accent)}
+.tr-board .tr-line{margin-bottom:10px}
+.gd-area :is(.tr-home,.tr-battle,.tr-lobby,.tr-history,.tr-results) :focus-visible{outline:2px solid #f4cf8d;outline-offset:3px}
+@media(max-width:1000px){
+ .gd-area .tr-token{flex-direction:column;padding:5px;gap:5px;text-align:center}
+ .tr-token .tr-who{width:100%}
+ .tr-portrait{width:100%;height:clamp(78px,13vw,112px)}
+ .tr-meter{margin:4px 0;height:6px}
+ .tr-seat{gap:8px;padding:9px}
+ .tr-seat img,.tr-seat .tr-plus{width:44px;height:52px}
+}
+@media(max-width:800px){
+ .tr-sides,.tr-config{grid-template-columns:minmax(0,1fr)}
+ .gd-area .tr-tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .gd-area .tr-tabs button{padding:8px 4px;font-size:.89rem;gap:6px;min-height:43px}
+ .tr-cover img{width:58%;object-position:54% 28%}
+ .tr-cover{padding:18px}
+ .tr-copy{width:65%}
+ .gd-area .tr-copy p{font-size:.9rem;line-height:1.42}
+ .tr-line,.tr-tools{gap:8px}
+ .tr-foot,.tr-top{padding:14px}
+ .tr-foot .tr-tools{flex:auto}
+ .tr-foot .tr-tools button{flex:1}
+ .tr-top .gd-code{gap:8px;flex-wrap:wrap}
+ .gd-area.tr-battle{padding:12px 10px max(12px,env(safe-area-inset-bottom));gap:6px;align-content:start}
+ .tr-row{gap:6px}
+ .tr-warhead{gap:10px}
+ .gd-area .tr-warhead button{padding:6px 9px}
+ .tr-token .tr-who b{font-size:.89rem}
+ .tr-choices{grid-template-columns:minmax(0,1fr);gap:9px}
+ .gd-area.tr-battle .tr-orders{padding:10px}
+ .tr-watch{gap:4px}
+ .gd-area .tr-rps button.move{padding:6px 1px;min-height:58px;font-size:.9rem}
+ .tr-rps .rune{width:20px;height:20px}
+ .tr-stat{grid-template-columns:38px minmax(0,1fr) 24px 24px 62px;font-size:.86rem;gap:3px;padding-inline:0}
+ .tr-board{padding:10px 12px}
+ .tr-badge{min-width:38px;min-height:42px;font-size:1rem}
+ .tr-score{gap:9px;flex-wrap:wrap}
+ .tr-score>div{min-width:108px}
+ .gd-area .tr-summary{padding:12px}
+ .tr-history .tr-summary .tr-score{display:grid;grid-template-columns:auto 1fr}
+ .tr-summary .tr-badge{grid-row:1/3}
+ .tr-summary .tr-score strong{grid-column:2}
+}
+@media(max-width:540px){
+ .tr-row{gap:5px}
+ .gd-area .tr-token{padding:3px;gap:3px;border-radius:8px}
+ .tr-portrait{height:clamp(66px,17vw,89px)}
+ .tr-token .tr-portrait>span{font-size:.74rem}
+ .tr-token .tr-who small,.tr-token .tr-who b{font-size:.78rem}
+ .tr-token .tr-who small:first-of-type{display:none}
+ .tr-meter{margin:4px 0}
+ .gd-area .tr-field h3{padding:3px 4px;font-size:1.03rem}
+ .gd-area .tr-field h3 span,.tr-clash{font-size:.8rem}
+ .tr-clash{padding:6px}
+ .tr-seat .tr-who small{font-size:.79rem}
+ .tr-seat .tr-who b{font-size:.91rem}
+ .gd-area .tr-seat button{padding-inline:6px}
+ .tr-ready{font-size:.75rem;gap:4px}
+ .tr-vacant .tr-plus{display:none}
+ .gd-area .tr-top button{min-width:0}
+ .tr-rps{gap:5px}
+ .tr-warhead .ey{font-size:.72rem}
+ #trClock{font-size:1rem}
+}
+@media(max-width:370px){
+ .gd-area .tr-tabs button svg,.tr-seat .tr-ready:before{display:none}
+ .tr-row{gap:4px}
+ .tr-token .tr-who small{font-size:.75rem;letter-spacing:-.02em}
+ .tr-ready{font-size:.73rem}
+ .tr-seat{padding:8px 5px;gap:6px}
+ .tr-seat img{width:34px;height:43px}
+ .tr-stat{grid-template-columns:32px minmax(0,1fr) 19px 19px 58px;font-size:.8rem}
+ .tr-copy{width:75%}
+}
+
 </style>
 <script>const cyAssets=[]</script>
 <script src="art/bundle-01.js" onerror="document.getElementById(&quot;cyLoading&quot;).dataset.failed=1"></script>
@@ -1106,7 +1282,7 @@ document.addEventListener?.('click',closeMobileMenu);
 document.addEventListener?.('keydown',closeMobileMenu);
 let lastMobileView='';
 function resetViewScroll(){
- const view=entry|| (settingsOpen?'settings':hunter.showing()?'hunter-scene':fight?(fight.scouting?'scout':'duel'):'page-'+page);
+ const view=entry|| (guild.team.playing()?'team-battle':settingsOpen?'settings':hunter.showing()?'hunter-scene':fight?(fight.scouting?'scout':'duel'):'page-'+page);
  if(view!==lastMobileView){
   lastMobileView=view;
   globalThis.scrollTo?.(0,0);
@@ -1759,7 +1935,7 @@ function render(){
  resetViewScroll();
  syncAllyTurn();
  sound.sync();
- document.body.classList.toggle('opening',!!entry);document.body.classList.toggle('inbattle',!!fight&&!fight.scouting&&!settingsOpen&&!entry);
+ document.body.classList.toggle('opening',!!entry);document.body.classList.toggle('inbattle',guild.team.playing()||!!fight&&!fight.scouting&&!settingsOpen&&!entry);
  if(entry){$('nav').innerHTML='';$('msg').textContent=warning;$('screen').innerHTML=front();return}
  $('nav').innerHTML=nav();$('msg').textContent=warning||feedback;$('screen').innerHTML=settingsOpen?settings():hunter.showing()?hunter.chapter():fight?battle():[story,prof,arena,atlas,shop,school,inventory,settings,kit,questGuild,apothecary,blacksmith,mining,whiteJournal,zenJournal][page](P())}
 const regions=[
@@ -2591,6 +2767,7 @@ const sound = (() => {
  const buffers=new Map();
  function scene(){
   if(entry||!P())return 'lobby';
+  if(guild.team.playing())return 'battle';
   const inArena=fight&&['spar','pvp','live'].includes(fight.mode);
   if(!inArena&&(fight?.region??P().region)===9)return fight&&!fight.scouting&&!fight.end?'hadesian-battle':'hadesian-cave';
   if(fight&&!fight.scouting&&!fight.end)return 'battle';
@@ -3514,10 +3691,18 @@ const guild=(()=>{
  const nice=x=>x?x.match(/.{1,4}/g).join('-'):'';
  const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
  const errors={
+  roomcode:'Room not found. Check the eight characters or ask the host for a new code.',
+  roomclosed:'This room has closed or changed. Refresh the Arena.',
+  roomfull:'No open seats. Ask the host to remove a bot or free a seat.',
+  roominvite:'Invite not sent. Check your friendship and whether they have already joined or been invited.',
+  inroom:'Leave your team room before deleting Arena data.',roster:'The lineup changed. Check your seat and ready up again.',
+  notready:'Every slot must be filled and everyone must be ready.',host:'Only the room host can do that.',
+  character:'Rejoin with the character you used to enter the room.',
+  turn:'That turn has passed. The latest turn will appear shortly.',target:'Pick a living opponent first.',
   invalid:'Update the game and try again.',code:'Enter the 12 characters of a friend code.',self:'This is your own friend code.',
   card:'This character cannot be synced. Choose a different profile.',
   missing:'Code not found. Check that your friend has enabled Friends.',
-  friends:'Add each other as friends first.',busy:'One player is already in a duel or has a pending challenge.',
+  friends:'Add each other as friends first.',busy:'One player is in another room, duel or pending challenge.',
   offline:'Your friend is away. Try Shadow PvP instead.',invite:'This invitation has closed.',full:'One player has reached the 50 contact limit.',
   skill:'That skill is unavailable. Choose another technique.',slow:'Wait a few seconds before sending another request.',
   network:'Arena disconnected. Retrying…',retry:'Arena is busy. Retrying…',join:'Rejoin the Arena to share this character.',
@@ -3568,7 +3753,7 @@ const guild=(()=>{
    fetch(endpoint,{method:'POST',credentials:'omit',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
  }
  function clear(){
-   closeGift(true);
+   closeGift(true);team.reset();
    const old=s;
    if(old){
      clearTimeout(old.timer);old.abort?.abort();
@@ -3597,6 +3782,7 @@ const guild=(()=>{
    const c=s;if(!c||c.count)return;
    clearTimeout(c.timer);
    if(document.hidden&&!c.match)return;
+   if(delay==null)delay=c.room?.phase==='live'?1350:c.room?.phase==='lobby'?2150:team.watching()?4600:undefined;
    c.timer=setTimeout(()=>{if(s===c)send(c.code?'refresh':'join')},delay??(c.match?(c.match.phase==='live'?1350:2500):active()?5400:16000));
  }
  function observe(){
@@ -3621,6 +3807,13 @@ const guild=(()=>{
    const execute=async()=>{
      if(c!==s||owner()!==c.id)return false;
      const packet={token:c.token,op,...data};
+     if(op==='join'||op==='refresh'){
+       packet.teams=true;
+       if(team.present(c))packet.roomId=c.room.id;
+       if(op==='refresh'&&!data.manual&&c.room?.phase==='live'){
+         packet.op='team';packet.action='sync';
+       }
+     }
      if(!c.match||active())packet.mail=active()||op==='join'?2:1;
      if(!packet.id&&c.match&&op==='refresh')packet.id=c.match.id;
      const latest=JSON.stringify(card(P()));
@@ -3642,6 +3835,11 @@ const guild=(()=>{
        c.fingerprint=latest;c.prevBusy=packet.busy;
        c.delta=d.now-Date.now();c.stamp=d.now;c.error='';c.code=d.code;
        if(d.friends)c.friends=d.friends.filter(v=>validCode(v.code));
+       team.receive(c,d,packet);
+       if(packet.op==='team'){
+         if(packet.action==='turn'&&c.room?.phase==='live'&&c.room.waiting!==c.room.me)c.teamNote='';
+         paint();alertBar();return true;
+       }
        if(d.mail){
          c.mail={...c.mail,...d.mail};
          if(!d.mail.waiting)c.mail.pending=[];
@@ -3653,7 +3851,8 @@ const guild=(()=>{
        if(op==='refresh'&&data.manual&&!d.match)c.notice='Friend status updated.';
        if(d.match)c.notice='';
        if(c.notice.startsWith('Request sent')&&!c.friends.some(v=>v.kind==='sent'))c.notice='';
-       if(op==='join'&&active())render();
+       if(op==='join'&&(active()||team.watching()||page===2&&tab==='history'))render();
+       if(op==='join'&&page===2&&tab==='history')team.do('history',0);
        updateMatch(c,d.match,packet);
        if(c===s){
           if(active()&&!$('guildRoster'))render();
@@ -3664,6 +3863,10 @@ const guild=(()=>{
        if(c!==s)return false;
        const code=Object.hasOwn(errors,e.message)?e.message:'network';
        if(['network','retry','join','card'].includes(code))c.error=errors[code];else c.notice=errors[code];
+       if(packet.op==='team'){
+         c.teamNote=errors[code];
+         if(code==='roomclosed'||code==='turn'||code==='roster')c.recheck=true;
+       }
        if(code==='join')c.code='';
        if(op==='move'&&fight?.mode==='live'){
          c.pending=null;
@@ -3676,7 +3879,8 @@ const guild=(()=>{
    c.queue=c.queue.then(execute,execute).finally(()=>{
      c.count--;if(c===s&&c.count===0){
        const dirty=!c.error&&(c.prevBusy!==busy()||P()&&JSON.stringify(card(P()))!==c.fingerprint);
-       schedule(c.error?c.match?2200:9000:c.fetchInbox&&active()&&!c.match?10:dirty?350:undefined);
+       const urgent=c.recheck||c.room?.phase==='live'&&c.error;c.recheck=false;
+       schedule(urgent?1250:c.error?c.match?2200:9000:c.fetchInbox&&active()&&!c.match?10:dirty?350:undefined);
      }
    });
    return c.queue;
@@ -3684,8 +3888,8 @@ const guild=(()=>{
  function alertBar(){
    const msg=$('guildAlert');if(!msg)return;
    const n=s?.friends.filter(v=>v.kind==='incoming').length||0,m=s?.match,waiting=s?.mail?.waiting,resume=s?.code&&flight(s);
-   if(!s||entry||fight||active()||settingsOpen||!m&&!n&&!waiting&&!resume){msg.innerHTML='';return}
-   const caption=m?m.phase==='live'?'Resume Live PvP':m.side?'Live duel invitation':'Challenge pending':resume?'Resume transfer':waiting?'New transfer':n+' friend request'+(n===1?'':'s');
+   if(!s||entry||fight||active()||team.watching()||settingsOpen||!m&&!n&&!waiting&&!resume&&!team.major(s)){msg.innerHTML='';return}
+   const caption=team.major(s)?team.present(s)?'Return to team room':'Team room invitation':m?m.phase==='live'?'Resume Live PvP':m.side?'Live duel invitation':'Challenge pending':resume?'Resume transfer':waiting?'New transfer':n+' friend request'+(n===1?'':'s');
    const html='<button type="button" onclick="guild.open()">'+marks.friends+caption+' · Open Arena</button>';
    if(msg.innerHTML!==html)msg.innerHTML=html;
  }
@@ -3734,7 +3938,7 @@ const guild=(()=>{
    c.pending=null;fight=form;render();
  }
  function clock(){
-   if(!s)return;
+   if(!s)return;team.clock();
    const m=s.match;
    const el=$('arenaClock');if(el&&m){const t=Math.max(0,Math.ceil((m.until-now())/1000));el.textContent=time(t);el.dataset.low=t<=10?'yes':''}
    const tip=$('arenaNet');if(tip)tip.textContent=s.error||s.notice||'';
@@ -3764,6 +3968,14 @@ const guild=(()=>{
    }
  }
  function navigate(n){
+   if(s&&(s.working||team.present(s))&&page===2&&n!==2){
+     if(s.working)return true;
+     if(s.room.phase==='live'){tab='rooms';render();return true}
+     if(confirm('Leave this team room and return to the game?')){
+       const c=s;team.do('leave').then(ok=>{if(ok&&s===c&&!team.present(c))go(n,true)});
+     }
+     return true;
+   }
    if(n===2||!s||!active())return false;
    if(s.trading)return true;
    if(s.sending){s.notice='Sending challenge…';paint();return true}
@@ -4118,7 +4330,7 @@ const guild=(()=>{
    const state=c.error?'unknown':v.state;
    const online=state==='online';
    const status={offline:'Offline',online:'Online',busy:'In battle',unknown:'Last known'}[state];
-   const disabled=c.match?'disabled':'';
+   const disabled=c.match||team.present(c)?'disabled':'';
    const button=(type,caption,show)=>'<button type="button" class="'+(type==='live'?'primary':'ghost')+'" '+(show?disabled:'disabled')+' onclick="guild.act(\''+type+'\',\''+code+'\')">'+marks[type]+caption+'</button>';
    return '<section class="gd-member"><div class="gd-id"><img src="'+face(p)+'" alt=""><div><h3>'+esc(p.name)+'</h3><span>Lv '+p.lv+' · '+esc(p.race)+' · '+esc(p.path)+'</span></div><span class="gd-dot '+state+'">'+status+'</span></div>'+
    statsRow(p)+'<div class="gd-actions">'+button('live','Live PvP',online)+button('shadow','Shadow PvP',true)+'</div>'+tradeBtn(code,c.match||c.error||c.trading||flight(c))+
@@ -4144,6 +4356,7 @@ const guild=(()=>{
  }
  function paint(){
    const c=s;if(!c)return;
+   team.paint(c);
    if(!active()){clock();return}
    const status=$('gdMessage');if(status)status.textContent=c.error||c.notice||(!c.code?'Connecting to Arena…':'');
    const retry=$('gdRetry');if(retry)retry.hidden=!c.error;
@@ -4156,7 +4369,7 @@ const guild=(()=>{
    paintMail(c);
    const list=$('guildRoster');
    if(list&&c.code){
-     const k=JSON.stringify([c.friends.map(({seen,...v})=>v.state==='offline'?{...v,seen}:v),c.match?.id,c.match?.phase,c.error,c.trading,flight(c)?.tid]);
+     const k=JSON.stringify([c.friends.map(({seen,...v})=>v.state==='offline'?{...v,seen}:v),c.match?.id,c.match?.phase,c.room?.phase,c.error,c.trading,flight(c)?.tid]);
      if(k!==list.dataset.key){list.dataset.key=k;list.innerHTML=roster(c)}
    }
    clock();
@@ -4167,18 +4380,299 @@ const guild=(()=>{
    const line='<p id="gdMessage" role="status">'+esc(c?.error||c?.notice||joinFail||(c&&!c.code?'Connecting to Arena…':''))+'</p><button class="ghost" id="gdRetry" '+(c?.error?'':'hidden')+' onclick="guild.retry()">Retry</button>';
    const banner='<div class="gd-cover" style="background-image:linear-gradient(92deg,#151616fa 4%,#13151ad4 38%,#17181b30),url('+ascArena+')"><div class="ey">Tartaros · Friends</div><h2>'+(c?.code?'Your friend code':'Challenge a friend')+'</h2>'+
     (c?.code?'<div class="gd-code"><strong>'+nice(c.code)+'</strong><button class="ghost" onclick="guild.copy(this)" aria-label="Copy friend code">'+marks.copy+'Copy</button></div><p>'+esc(p.name)+' · Lv '+level(p)+' · '+esc(career(p))+'</p>':'<p>Send gold and items, duel live or spar with a friend’s shadow.</p>')+'</div>';
-   if(!c?.code)return banner+'<section class="gd-intro card pad"><h2>Enable Friends</h2><p>'+link+' Share only the friend code. Never share your Save Key.</p><p>Requests show your character name. Accepted friends see your presence, last seen time, class, level, stats, skills and equipment. The Arena saves that snapshot until you delete it. Transfers use the selected quantities to check your stock. Only the contents of a sent transfer are shown to the recipient.</p>'+
+   if(!c?.code)return banner+'<section class="gd-intro card pad"><h2>Enable Friends</h2><p>'+link+' Share only the friend code. Never share your Save Key.</p><p>Requests show your character name. Team rooms share your name, job, level, HP and results with participants. Accepted friends see your presence, last seen time, class, level, stats, skills and equipment. The Arena saves that snapshot until you delete it. Transfers use the selected quantities to check your stock. Only the contents of a sent transfer are shown to the recipient.</p>'+
      line+(!c?'<button class="primary" onclick="guild.join()">'+marks.friends+'Enable Friends</button>':'<button class="gd-link" onclick="guild.cancel()">Cancel</button>')+'</section>';
-   return banner+'<div id="guildChallenge">'+invitation(c.match)+'</div><div class="gd-board"><aside class="gd-tools card pad"><div class="gd-between"><h2>Add friend</h2><button type="button" class="gd-link" onclick="guild.retry()">'+marks.sync+'Refresh</button></div>'+
+   return banner+'<div id="trCall">'+team.banner(c)+'</div><div id="guildChallenge">'+invitation(c.match)+'</div><div class="gd-board"><aside class="gd-tools card pad"><div class="gd-between"><h2>Add friend</h2><button type="button" class="gd-link" onclick="guild.retry()">'+marks.sync+'Refresh</button></div>'+
     '<form class="gd-add" onsubmit="event.preventDefault();guild.add()"><label for="friendCode">Friend code</label><input id="friendCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" value="'+esc(c.draft)+'" oninput="guild.draft(this.value)"><button class="primary">Send request</button></form>'+line+
     '<details class="gd-how" '+(globalThis.matchMedia?.('(max-width:820px)').matches?'':'open')+'><summary>Duel rules</summary><div class="gd-rules"><h3>'+marks.live+'Live PvP</h3><p>Both players lock a move within 45 seconds. Three technique charges, no items. At round 40, the higher HP percentage wins.</p><h3>'+marks.shadow+'Shadow PvP</h3><p>Fight a copy of your friend’s last synced build, even while they are offline. Their save stays untouched.</p></div></details>'+
-    '<details class="gd-privacy"><summary>Sharing settings</summary><p>'+link+' Only accepted friends can see your build. You can delete your Arena data without deleting your game.</p><button class="gd-link" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Delete Arena data</button><div class="gd-delete" hidden><p>Remove your shared character, friends and duels? Claim incoming transfers first. Sent transfers stay with their recipients. This cannot be undone.</p><div class="gd-actions"><button class="ghost" onclick="this.parentElement.parentElement.hidden=true;this.parentElement.parentElement.previousElementSibling.hidden=false">Keep</button><button class="primary" onclick="guild.erase()">Delete now</button></div></div></details><small id="gdUpdated">Synced '+new Date(c.stamp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</small></aside>'+
+    '<details class="gd-privacy"><summary>Sharing settings</summary><p>'+link+' Only accepted friends can see your build. Team rooms display name, job, level, HP and match results to participants. You can delete your Arena data without deleting your game.</p><button class="gd-link" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Delete Arena data</button><div class="gd-delete" hidden><p>Remove your shared character, friends and duels? Claim incoming transfers first. Sent transfers stay with their recipients. This cannot be undone.</p><div class="gd-actions"><button class="ghost" onclick="this.parentElement.parentElement.hidden=true;this.parentElement.parentElement.previousElementSibling.hidden=false">Keep</button><button class="primary" onclick="guild.erase()">Delete now</button></div></div></details><small id="gdUpdated">Synced '+new Date(c.stamp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</small></aside>'+
     '<div class="gt-roster"><div id="guildMail">'+mailbox(c)+'</div><div id="guildRoster">'+roster(c)+'</div></div></div>';
  }
+ // Team rooms reuse this character's existing Arena identity and request queue.
+ const team=(()=>{
+   let mode='pvp',size=3,codeInput='',selected=-1,art=-1,expanded='',inviteOpen=false;
+   const watching=()=>!entry&&!settingsOpen&&!fight&&page===2&&tab==='rooms';
+   const playing=()=>watching()&&s?.room?.phase==='live';
+   const present=c=>!!(c?.room&&c.room.phase!=='done');
+   const major=c=>present(c)||c?.invites?.length;
+   const teamName=t=>t?'Crimson':'Azure';
+   const side=(r,i)=>Number(i>=r.size);
+   const tag=r=>(r.mode==='pve'?'PvE':'PvP')+' · '+r.size+'v'+r.size;
+   const number=n=>n.toLocaleString('en-US');
+   const [group,chronicle]=[svg('<path d="M3 4l7 2v13l-7-2zM14 6l7-2v13l-7 2zM7 7v12M17 5v12"/>'),svg('<path d="M4 11a8 8 0 1 1 2 7M4 5v6h6m2-4v5l4 2"/>')];
+   const op=(act,val)=>`guild.team.do('${act}'${val===undefined?'':','+val})`;
+   const btn=(name,action,cls='ghost',disabled=false)=>`<button type="button" class="${cls}" onclick="${action}" ${disabled?'disabled':''}>${name}</button>`;
+   function reset(){selected=-1;art=-1;expanded='';inviteOpen=false;codeInput=''}
+   function nav(){
+     const items=[[0,'friends','Friends',marks.friends],[2,'rooms','Team rooms',group],[3,'history','History',chronicle],[1,'solo','Solo & local',marks.live]];
+     return '<div class="gd-nav tr-tabs">'+items.map(([i,k,title,icon])=>
+       `<button type="button" aria-pressed="${tab===k}" onclick="guild.tab(${i})">${icon}${title}${k==='rooms'&&major(s)?'<i></i>':''}</button>`).join('')+'</div>';
+   }
+   function clock(){
+     const el=$('trClock'),r=s?.room;
+     if(el&&r?.phase==='live'){
+       const left=Math.max(0,Math.ceil((r.until-now())/1000));
+       el.textContent=left?time(left):'00:00';el.classList?.toggle('low',left<=6);
+     }
+   }
+   function receive(c,d,packet){
+     if(Object.hasOwn(d,'invites'))c.invites=d.invites;
+     if(d.history){c.hist=d.history;c.fetchingHistory=false}
+     if(d.sent){(c.invited??=new Set()).add(d.sent);c.teamNote='Invitation sent.'}
+     if(!Object.hasOwn(d,'room'))return;
+     const prev=c.room;
+     const r=d.room;
+     if(!r&&prev?.phase==='done'&&packet.action!=='leave')return;
+     const same=r&&r.id===prev?.id;
+     if(!same||r.turn!==prev.turn||r.waiting!==prev.waiting){
+       selected=-1;art=-1;
+       if(same&&r.phase==='live'&&r.turn!==prev.turn&&watching()){
+         const cue=r.log?.[0]?.cue;if(cue)sound.cue(cue);
+       }
+     }
+     if(!same){c.invited=new Set();inviteOpen=false}
+     if(!r&&present(c)&&packet.action!=='leave')c.teamNote='Room closed or expired. Your finished matches are in History.';
+     if(r?.phase==='done'&&prev?.phase!=='done'){
+       c.hist=null;c.teamNote='';
+       if(watching())sound.cue(r.winner===side(r,r.me)?'heal':'draw');
+     }
+     if(r?.phase==='live'&&prev?.phase==='lobby'&&page===2&&!entry&&!fight&&!settingsOpen){tab='rooms';inviteOpen=false}
+     if(r?.phase==='live'&&prev?.phase!=='live')c.teamNote='';
+     if(r&&(!same||r.phase!==prev.phase))globalThis.scrollTo?.(0,0);
+     c.room=r;
+   }
+   function banner(c){
+     if(!c?.code)return '';
+     const r=c.room;
+     if(present(c))return `<div class="tr-call">${group}<b>${tag(r)} · ${r.phase==='live'?'Battle in progress':'Room '+nice(r.code)}</b>${btn('Return to room','guild.tab(2)','primary')}</div>`;
+     if(c.invites?.length)return `<div class="tr-call">${group}<b>Team invitation from ${esc(c.invites[0].name)}</b>${btn('View rooms','guild.tab(2)','primary')}</div>`;
+     return '';
+   }
+   function paint(c){
+     const slot=$('trCall');
+     if(active()&&slot){const b=banner(c);if(slot.innerHTML!==b)slot.innerHTML=b}
+     if(!watching()&&!(tab==='history'&&page===2&&!entry&&!settingsOpen&&!fight))return;
+     const r=c.room;
+     const key=JSON.stringify([tab,c.code,c.teamNote,c.error,r?.id,r?.rev,r?.phase,c.invites,c.working,c.hist?.offset,c.hist?.games?.[0]?.id,c.fetchingHistory,
+       r?.phase==='lobby'&&c.friends.map(v=>[v.code,v.state,v.kind])]);
+     if(c.teamView!==key){c.teamView=key;render()}
+   }
+   function note(c){
+     const msg=c?.error||c?.teamNote||joinFail;
+     return msg?`<div class="tr-note" role="status">${esc(msg)} ${c?.error?btn('Retry','guild.retry()'):''}</div>`:'';
+   }
+   async function run(action,data={}){
+     const c=s;if(!c?.code||c.working)return;
+     const r=c.room;
+     c.teamNote='';c.working=action;
+     const meta=present(c)?{id:r.id,rev:r.rev,roster:r.roster}:{};
+     paint(c);
+     try{
+       const ok=await send('team',{...meta,action,...data});
+       if(!ok&&s===c&&present(c))schedule(80);
+       return ok;
+     }finally{
+       if(c===s){c.working='';c.fetchingHistory=false;paint(c);alertBar();clock()}
+     }
+   }
+   async function action(a,i){
+     const c=s,r=c?.room;
+     if(c?.working)return;
+     if(a==='mode'){mode=i?'pve':'pvp';render();return}
+     if(a==='size'){size=i;render();return}
+     if(a==='close'){if(c){c.room=null;c.teamNote=''}reset();render();return}
+     if(a==='expand'){expanded=expanded===i?'':i;render();return}
+     if(a==='invitations'){inviteOpen=!inviteOpen;render();return}
+     if(!c?.code)return;
+     if(a==='history'){expanded='';return run('history',{offset:i||0})}
+     if(a==='create')return run('create',{size,mode});
+     if(a==='join'){
+       const roomCode=(i||codeInput).replace(/[-\s]/g,'').toUpperCase();
+       if(!/^[A-Z2-9]{8}$/.test(roomCode)){c.teamNote='Enter the eight characters on the room banner.';render();return}
+       const ok=await run(a,{roomCode});if(ok)codeInput='';return;
+     }
+     if(a==='dismiss')return run(a,{id:i});
+     if(!r)return;
+     if(a==='invite')return run(a,{target:i});
+     if(a==='ready')return run(a,{ready:!r.members[r.me].ready});
+     if(a==='target'){
+       if(!playing()||r.waiting!==r.me||r.target!==null||!r.members[i]?.hp||side(r,i)===side(r,r.me))return;
+       selected=i;art=-1;render();return;
+     }
+     if(a==='turn'){
+       const targetSlot=r.target===null?selected:r.actor;
+       if(r.waiting!==r.me||targetSlot<0)return;
+       return run(a,{move:i,turn:r.turn,targetSlot,skill:art});
+     }
+     if(a==='kick'&&!r.members[i]?.bot&&!confirm('Remove this player from the lobby?'))return;
+     if(a==='leave'&&r.phase==='live'&&r.members[r.me].hp&&!confirm('Forfeit your place in this match? Your team will continue without you.'))return;
+     return run(a,{slot:i});
+   }
+   function connectPanel(c){
+     return `<section class="tr-access card pad"><h2>Play online</h2><p>Enable Friends for this character to join rooms and save match history. Room players see your character name, class, level, HP and results. Only friends can view your equipment.</p>
+     ${c?btn(c.error?'Retry':'Connecting…','guild.retry()','ghost',!c.error):btn(marks.friends+' Enable Friends','guild.join()','primary')}
+     ${btn('Sharing details','guild.tab(0)','gd-link')}${note(c)}</section>`;
+   }
+   function openRooms(c){
+     const duel=!!c?.match,blocked=!c?.code||duel||c.working;
+     const choice=(a,i,title,on)=>`<button type="button" aria-pressed="${on}" onclick="${op(a,i)}">${title}</button>`;
+     const pve=mode==='pve';
+     const artURL=variant(pve?'Elder':'Ronin',pve?1:0,pve?'Female':'Male');
+     return `<div class="tr-home">
+       <section class="tr-cover" style="--bg:url(${ascArena})"><img alt="" src="${artURL}"><div class="tr-copy">
+       <div class="ey">${pve?'Cooperative · PvE':'Team battle · PvP'}</div>
+       <h2>${pve?'Raid the arena':'Rally your team'}</h2><p>${pve?'Take on a squad of Lv 280 bots with your friends.':'Invite friends or share a private code. Take turns until one team falls.'}</p></div></section>
+       ${!c?.code?connectPanel(c):note(c)}
+       ${duel?'<p class="tr-note">Finish your live duel first.</p>':''}
+       ${(c?.invites||[]).map(v=>`<div class="tr-call"><div><b>${esc(v.name)} invited you</b><small>${tag(v)} · ${nice(v.code)}</small></div>
+          ${btn('Join room',op('join',"'"+v.code+"'"),'primary',blocked)}${btn('Decline',op('dismiss',"'"+v.id+"'"),'ghost',blocked)}</div>`).join('')}
+       <div class="tr-config">
+       <section class="card pad"><h2>Create room</h2><div class="tr-options">${choice('mode',0,'PvP',!pve)}${choice('mode',1,'PvE',pve)}</div>
+       <div class="tr-options">${choice('size',3,'3v3',size===3)}${choice('size',5,'5v5',size===5)}</div>
+       <p>${pve?size+' allies against '+size+' bots.':'Two teams of '+size+'. Fill open spots with bots if needed.'}</p>
+       ${btn(marks.live+' Create '+size+'v'+size+' room',op('create'),'primary tr-wide',blocked)}</section>
+       <section class="card pad"><h2>Join with a code</h2><form onsubmit="event.preventDefault();guild.team.do('join')">
+       <label for="trCode">Room code</label>
+       <input id="trCode" autocomplete="off" autocapitalize="characters" maxlength="12" spellcheck="false" placeholder="XXXX-XXXX" value="${esc(codeInput)}" oninput="guild.team.draft(this.value)">
+       <button class="ghost tr-wide" ${blocked?'disabled':''}>Join room</button></form>
+       <p>Room codes work without a friend request. Use your active character.</p></section></div>
+       <p class="tr-help">Room members see names, classes, levels, HP and the final scoreboard. Only accepted friends can view your build. Results are saved under History.</p></div>`;
+   }
+   function invitePanel(c,r){
+     const list=c.friends.filter(x=>x.kind==='friend');
+     return `<section class="card pad tr-invites"><h3>Invite friends</h3>${list.length?list.map(v=>{
+        const sent=c.invited?.has(v.code);
+        return `<div class="tr-friend"><img src="${face(v.card)}" alt=""><div><b>${esc(v.card.name)}</b><small>${v.card.path} · ${v.state}</small></div>
+        ${btn(sent?'Sent':'Invite',op('invite',"'"+v.code+"'"),'ghost',sent||c.working||!r.members.includes(null))}</div>`;
+     }).join(''):'<p>Add friends in the Friends tab, or share the room code above.</p>'}</section>`;
+   }
+   function portrait(m){
+     return m.form?variant('Dragon',Number(m.form==='Dragon'),m.gender):face(m);
+   }
+   function seat(c,r,m,i){
+     const host=r.host===r.me,own=r.me===i;
+     if(!m)return `<div class="tr-seat tr-vacant"><span class="tr-plus">+</span><div class="tr-who"><b>Open seat</b><small>${teamName(side(r,i))} · ${i%r.size+1}</small></div>
+       ${side(r,i)!==side(r,r.me)?btn('Switch',op('switch',i),'ghost',c.working):''}
+       ${host?btn('+ Bot',op('addbot',i),'ghost',c.working):''}</div>`;
+     return `<div class="tr-seat ${own?'tr-you':''}"><img src="${portrait(m)}" alt=""><div class="tr-who">
+       <b>${esc(m.name)}${own?' · You':''}</b><small>${m.bot?'Bot · ':r.host===i?'Host · ':''}${m.path} · Lv ${m.level}</small><small>${number(m.max)} HP</small></div>
+       <span class="tr-ready ${m.ready?'is-on':''}">${m.ready?'Ready':'Waiting'}</span>
+       ${host&&!own&&(r.mode==='pvp'||!side(r,i))?`<button type="button" aria-label="Remove ${esc(m.name)}" class="tr-remove" onclick="${op('kick',i)}" ${c.working?'disabled':''}>×</button>`:''}</div>`;
+   }
+   function roomLobby(c,r){
+     const me=r.members[r.me],host=r.me===r.host,ready=r.members.filter(m=>m?.ready).length,n=r.size*2;
+     const seats=r.members.filter(Boolean).length,bots=r.members.some(m=>m?.bot),spare=r.members.some(m=>!m);
+     const tools=host?`<div class="tr-tools">${spare?btn('Fill with bots',op('fill'),'ghost',c.working):''}
+        ${bots?btn('Reroll bots',op('reroll'),'ghost',c.working):''}
+        ${r.members.some((m,i)=>m?.bot&&(r.mode==='pvp'||!side(r,i)))?btn('Clear bots',op('clear'),'ghost',c.working):''}</div>`:'';
+     return `<div class="tr-lobby">
+       <div class="tr-top" style="--bg:url(${ascArena})"><div><div class="ey">${tag(r)} · Room code</div>
+       <div class="gd-code"><strong>${nice(r.code)}</strong>${btn(marks.copy+'Copy','guild.team.copy(this)','ghost')}</div></div>
+       <div class="tr-tools">${btn(marks.friends+(inviteOpen?'Close invites':'Invite friends'),op('invitations'))}${btn('Leave room',op('leave'),'gd-link',c.working)}</div></div>
+       ${note(c)}${inviteOpen?invitePanel(c,r):''}
+       <div class="tr-line"><div><h2>${ready} / ${n} ready</h2><small>${seats} seats filled · Random bots are Lv 280 with 17,000–23,000 HP.</small></div>${tools}</div>
+       <div class="tr-sides">${[0,1].map(t=>`<section class="tr-side tr-t${t}"><h3>${teamName(t)} ${side(r,r.me)===t?'<span>Your team</span>':r.mode==='pve'?'<span>Bot squad</span>':''}</h3>
+       ${r.members.slice(t*r.size,t*r.size+r.size).map((m,j)=>seat(c,r,m,j+t*r.size)).join('')}</section>`).join('')}</div>
+       <div class="tr-foot"><div><b>${me.ready?'You are ready':'Ready for battle?'}</b><small>${ready===n?(host?'All players ready. Start when you want.':'Waiting for the host to start.'):spare?'Invite others or have the host fill the open seats.':'Everyone must be ready, including the host.'}</small></div>
+       <div class="tr-tools">${btn(me.ready?'Not ready':'Ready',op('ready'),me.ready?'ghost':'primary',c.working)}
+       ${host?btn('Start battle',op('start'),'primary',ready!==n||c.working):''}</div></div>
+       <p class="tr-help">Changing the lineup resets Ready. Each player has 25 seconds per decision and three technique charges. A missed decision uses a random move. Two consecutive misses forfeit that fighter. After turn 20, winning basic attacks deal at least 10% of the target’s max HP.</p>
+       </div>`;
+   }
+   function token(r,m){
+     const i=m.slot,mine=r.me===i,chosen=r.target===i||r.target===null&&r.me===r.actor&&i===selected;
+     const active=r.actor===i,off=!m.hp,enemy=side(r,i)!==side(r,r.me);
+     const ok=enemy&&r.actor===r.me&&r.target===null&&!off;
+     const className='tr-token'+(active?' tr-actor':'')+(chosen?' tr-selected':'')+(off?' tr-down':'');
+     const label=off?(m.left?'Left':'KO'):active?'Attacking':chosen?'Target':mine?'You':m.bot?'Bot':'Player';
+     const content=`<span class="tr-portrait"><img alt="" src="${portrait(m)}"><span>${label}</span></span>
+       <span class="tr-who"><b>${esc(m.name)}${mine&&label!=='You'?' · You':''}</b>
+       <small>${m.form||m.path} · ${m.kills} K</small>
+       <span class="tr-meter" role="meter" aria-valuemin="0" aria-valuenow="${m.hp}" aria-valuemax="${m.max}" aria-label="HP"><i style="width:${m.hp/m.max*100}%"></i></span>
+       <small>${number(m.hp)} HP</small></span>`;
+     return ok?`<button type="button" class="${className}" aria-label="Target ${esc(m.name)}, ${m.hp} HP" aria-pressed="${chosen}" onclick="${op('target',i)}">${content}</button>`:`<div class="${className}">${content}</div>`;
+   }
+   function battleRoom(c,r){
+     const me=r.members[r.me],acting=r.members[r.actor],defending=r.target!==null,isMine=r.waiting===r.me;
+     const focus=defending?r.actor:selected,opponent=r.members[focus];
+     const caption=!me.hp?'Spectating':isMine?defending?'Defend against '+acting.name:opponent?'Attack '+opponent.name:'Select an opponent':defending?r.members[r.target].name+' is defending':acting.name+' is choosing a target';
+     const last=r.log[0],team=side(r,r.me);
+     const drawTeam=t=>{
+       const pack=r.members.slice(t*r.size,(t+1)*r.size);
+       return `<div class="tr-field tr-t${t}"><h3>${teamName(t)}<span>${team===t?'Your team':'Opponents'} · ${pack.filter(m=>m.hp).length} / ${r.size} alive</span></h3>
+         <div class="tr-row" style="--size:${r.size}">${pack.map(m=>token(r,m)).join('')}</div></div>`;
+     };
+     const options=r.options?.[focus]||[];
+     if(!options.some(a=>a.id===art))art=-1;
+     const canPlay=isMine&&opponent&&me.hp&&!c.working;
+     const recent=last?`<div class="tr-clash" role="status"><span>${esc(last.head)}</span><b>${esc(last.result)}${last.ko.length?' · KO '+esc(last.ko.join(', ')):''}</b></div>`:
+       '<div class="tr-clash">Both moves stay hidden until the clash.</div>';
+     return `<div class="gd-area tr-battle" style="--bg:url(${ascArena})">
+       <div class="tr-warhead"><div><div class="ey">${tag(r)} · Turn ${r.turn}</div><h2>${esc(caption)}</h2></div>
+         <b id="trClock">${time(Math.ceil((r.until-now())/1000))}</b>${btn(me.hp?'Forfeit':'Exit',op('leave'),'ghost',c.working)}</div>
+       ${note(c)}
+       ${drawTeam(1-team)}${recent}${drawTeam(team)}
+       <section class="tr-orders">
+         ${isMine?`<div class="tr-choices"><label>Technique · ${me.charges} charges<select aria-label="Technique" onchange="guild.team.choose(this.value)" ${canPlay?'':'disabled'}>
+         <option value="-1">Basic attack</option>${options.map(o=>`<option value="${o.id}" ${o.id===art?'selected':''}>${esc(o.name)}${o.all?' · All foes':''}</option>`).join('')}</select></label>
+         <div class="tr-rps">${moves.map((move,i)=>btn(icons[i]+move,op('turn',i),'move',!canPlay)).join('')}</div></div>`:
+         `<div class="tr-watch"><b>${esc(acting.name)} ${defending?'vs '+esc(r.members[r.target].name):'to attack'}</b><span>${me.hp?'Your team rotates after each clash.':'You can watch until the match ends.'}</span></div>`}
+       <p class="tr-help">${c.working?'Sending…':r.turn>20?'Overtime · Winning basic attacks deal at least 10% max HP.':!isMine?'Your score · '+me.kills+' K / '+me.deaths+' D · '+number(me.damage)+' damage':defending?'Counter with a hidden move.':opponent?'Choose Rock, Paper or Scissors.':'Tap a living opponent above to unlock your moves.'}</p></section>
+       ${r.log.length>1?`<div class="tr-log">${r.log.slice(1).map(x=>`<p>Turn ${x.turn} · ${esc(x.head)} · ${esc(x.result)}</p>`).join('')}</div>`:''}</div>`;
+   }
+   const outcome=r=>r.winner===-1?'Draw':side(r,r.me)===r.winner?'Victory':'Defeat';
+   function recap(r){
+     const me=r.members[r.me];
+     return `<div class="tr-score"><span class="tr-badge">#${me.rank}</span><div><b class="${outcome(r)==='Victory'?'tr-win':''}">${outcome(r)} · ${tag(r)}</b>
+       <small>${stamp(r.finished)} · ${r.turn} turns</small></div><strong>${me.kills} K / ${me.deaths} D</strong></div>`;
+   }
+   function board(r){
+     const ranked=[...r.members].sort((a,b)=>a.rank-b.rank);
+     return `<section class="tr-board"><div class="tr-line"><h3>${r.winner<0?'Both teams fell':teamName(r.winner)+' wins'}</h3>
+       ${btn(marks.copy+' Copy score',`guild.team.result('${r.id}',this)`,'ghost')}</div>
+       <div class="tr-stat"><span>Rank</span><span>Fighter</span><span>K</span><span>D</span><span>DMG</span></div>
+       ${ranked.map(m=>`<div class="tr-stat tr-t${side(r,m.slot)} ${m.slot===r.me?'tr-you':''}"><b>#${m.rank}</b><div><b>${esc(m.name)}${m.slot===r.me?' · You':''}</b><small>${teamName(side(r,m.slot))} · ${m.path}${m.bot?' · Bot':m.left?' · Left':''}</small></div><b>${m.kills}</b><b>${m.deaths}</b><span>${number(m.damage)}</span></div>`).join('')}
+       <p class="tr-help">Match rank follows kills, then fewer deaths, then damage. Identical scores share a rank.</p></section>`;
+   }
+   function historyView(c){
+     if(!c?.code)return connectPanel(c);
+     const h=c.hist;
+     return `<section class="tr-history"><div class="tr-line"><div><div class="ey">Team rooms</div><h2>Match history</h2></div>
+       ${btn(marks.sync+' Refresh',op('history',0),'ghost',c.working)}</div>${note(c)}
+       ${h?.games.length?h.games.map(r=>`<article class="card"><button class="tr-summary" type="button" aria-expanded="${expanded===r.id}" onclick="${op('expand',"'"+r.id+"'")}">${recap(r)}<span>${expanded===r.id?'−':'+'}</span></button>
+          ${expanded===r.id?board(r):''}</article>`).join(''):
+         `<div class="card pad"><h3>${c.working?'Loading results…':'No finished team matches'}</h3><p>Completed PvP and PvE rooms appear here. Select a match to see the full scoreboard.</p>${btn('Team rooms','guild.tab(2)','primary')}</div>`}
+       ${h&&(h.more||h.offset)?`<div class="tr-tools">${btn('Newer',op('history',h.offset-10),'ghost',!h.offset||c.working)}${btn('Older',op('history',h.offset+10),'ghost',!h.more||c.working)}</div>`:''}
+       </section>`;
+   }
+   function view(c){
+     const r=c?.room;
+     if(!r)return openRooms(c);
+     if(r.phase==='live')return battleRoom(c,r);
+     if(r.phase==='lobby')return roomLobby(c,r);
+     return `<section class="tr-results"><div class="tr-top" style="--bg:url(${ascArena})">${recap(r)}</div>
+       <div class="card">${board(r)}</div><div class="tr-tools">${btn('Back to rooms',op('close'),'primary')}${btn('History','guild.tab(3)')}</div></section>`;
+   }
+   async function clip(text,el){
+     try{await navigator.clipboard.writeText(text);el.textContent='Copied'}
+     catch{prompt('Copy this text',text)}
+   }
+   function result(id,el){
+     const r=s.room?.id===id?s.room:s.hist?.games.find(g=>g.id===id);
+     if(!r||r.phase!=='done')return;
+     const lines=['CYMON · '+tag(r)+' · '+new Date(r.finished).toISOString(),(r.winner===-1?'Draw':teamName(r.winner)+' wins')+' · '+r.turn+' turns',
+       ...[...r.members].sort((a,b)=>a.rank-b.rank).map(m=>'#'+m.rank+' '+teamName(side(r,m.slot))+' · '+m.name+(m.bot?' (Bot)':'')+' · '+m.kills+' K / '+m.deaths+' D · '+m.damage+' DMG')];
+     return clip(lines.join('\n'),el);
+   }
+   return {do:action,choose:i=>art=Number(i),draft:v=>codeInput=v,copy:el=>clip(nice(s.room.code),el),result,
+     banner,view,nav,clock,historyView,receive,playing,present,major,paint,reset,watching};
+ })();
+
  function view(p){
    if(!p)return oldArena(p);
-   return '<div class="gd-area"><div class="gd-head"><h1>PvP Arena</h1><div class="gd-nav">'+['Friends','Solo & local'].map((x,i)=>'<button aria-pressed="'+(i===0?tab==='friends':tab==='solo')+'" onclick="guild.tab('+i+')">'+(i?marks.live:marks.friends)+x+'</button>').join('')+'</div></div>'+
-    (tab==='friends'?lobby(p):oldArena(p))+'</div>';
+   if(team.playing())return team.view(s);
+   return '<div class="gd-area"><div class="gd-head"><h1>PvP Arena</h1>'+team.nav()+'</div>'+
+      (tab==='rooms'?team.view(s):tab==='history'?team.historyView(s):tab==='friends'?lobby(p):oldArena(p))+'</div>';
  }
  function add(){
    const raw=$('friendCode')?.value||'';
@@ -4190,6 +4684,7 @@ const guild=(()=>{
  async function act(op,target){
    if(!s||!active())return;
    if(s.trading||parcelView)return;
+   if(team.present(s)&&['shadow','live'].includes(op)){change(2);return}
    if(op==='shadow')return shadow(target);
    if(op==='remove'&&s.friends.find(v=>v.code===target)?.kind==='friend'&&!confirm('Remove this friend and stop sharing your status with each other?'))return;
    if(op==='live'){
@@ -4210,10 +4705,13 @@ const guild=(()=>{
  }
  function change(n=0){
    if(n&&(s?.match||s?.sending||s?.trading)){s.notice='Finish or cancel your challenge first.';paint();return}
-   tab=n?'solo':'friends';render();alertBar();resume();
-   if(s&&active())schedule(10);
+   if(s?.working)return;
+   if(team.present(s)&&n===1){tab='rooms';render();return}
+   tab=['friends','solo','rooms','history'][n]||'friends';render();alertBar();resume();
+   if(s?.code&&tab==='history')return team.do('history',0);
+   if(s&&(active()||team.watching()))schedule(10);
  }
- function open(){tab='friends';go(2);resume();if(s)schedule(5)}
+ function open(){tab=team.major(s)?'rooms':'friends';go(2);resume();if(s)schedule(5)}
  window.addEventListener('pagehide',()=>{if(!s?.match)disconnect(s)});
  window.addEventListener('online',()=>schedule(50));
  window.addEventListener('pageshow',()=>schedule(50));
@@ -4223,12 +4721,13 @@ const guild=(()=>{
    else if(!s.match){clearTimeout(s.timer);disconnect(s)}
  });
  setInterval(clock,500);
- return {observe,view,open,move,navigate,heroCard:card,liveControls,leave,add,act,bot,copy,resume,tab:change,
+ return {observe,view,open,move,navigate,team,heroCard:card,liveControls,leave,add,act,bot,copy,resume,tab:change,
   join:()=>connect(true),retry:()=>s?send(s.code?'refresh':'join',{manual:true}):connect(true),
   draft:t=>{if(s)s.draft=t},detail:(id,on,node)=>{if(s&&node.isConnected){if(on)s.open.add(id);else s.open.delete(id)}},
   cancel:()=>{if(!s||s.code)return;try{localStorage.removeItem(prefix+s.id)}catch{}clear();render()},
   erase:()=>{
     if(!s)return;
+    if(team.present(s)){s.notice=errors.inroom;paint();return}
     if(s.trading||s.mail?.waiting||db.people.some(p=>logbook(p,s).pending)){
       s.notice='Finish all transfers and claim your inbox before deleting Arena data.';paint();return;
     }
