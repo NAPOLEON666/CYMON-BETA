@@ -1,0 +1,139 @@
+{
+  "rank": "SSS",
+  "quest": "Hadesian Hunter",
+  "location": "Hadesian Cave",
+  "background": "cave.jpg",
+  "requires": "Complete rank SS and reach Lv 280",
+  "objective": "Defeat each of the Nine once, from IX to I. A retreat keeps earlier victories. Repeat wins do not count.",
+  "reward": {
+    "name": "Hadesian Armor",
+    "slot": "Armor",
+    "minLevel": 280,
+    "defenseBonus": 1000,
+    "jobs": "All",
+    "races": "All",
+    "oncePerProfile": true,
+    "image": "armor.jpg"
+  },
+  "hunters": [
+    {
+      "name": "Veyra",
+      "title": "The Hollow Eye",
+      "job": "Sniper",
+      "level": 280,
+      "rank": "IX",
+      "bio": "She counts the footfalls between thunderclaps. Her first arrow cuts the buckle of your bowstring guard.",
+      "image": "veyra.jpg"
+    },
+    {
+      "name": "Gorrath",
+      "title": "The Devourer",
+      "job": "Barbarian",
+      "level": 300,
+      "rank": "VIII",
+      "bio": "The heart he tore from a dying dragon still beats in his chest. It quickens whenever he tastes blood.",
+      "image": "gorrath.jpg"
+    },
+    {
+      "name": "Shigure",
+      "title": "The Blind Executioner",
+      "job": "Ronin",
+      "level": 320,
+      "rank": "VII",
+      "bio": "Panda Ronin taught him to hear the space between waves. Shigure uses that silence to draw his blade.",
+      "image": "shigure.jpg"
+    },
+    {
+      "name": "Noctis",
+      "title": "The Forgotten Shadow",
+      "job": "Assassin",
+      "level": 340,
+      "rank": "VI",
+      "bio": "The kings erased his name from their ledgers. He kept the page bearing both their signatures.",
+      "image": "noctis.jpg"
+    },
+    {
+      "name": "Seraphiel",
+      "title": "The Fallen Saint",
+      "job": "Paladin",
+      "level": 360,
+      "rank": "V",
+      "bio": "She held a sanctuary door for three nights. On the fourth, both armies set fire to it.",
+      "image": "seraphiel.jpg"
+    },
+    {
+      "name": "Mokuren",
+      "title": "The Empty God",
+      "job": "Monk",
+      "level": 380,
+      "rank": "IV",
+      "bio": "He and Kamei once tended the same lotus pond. When the war came, Mokuren drained it to spare the flowers the winter.",
+      "image": "mokuren.jpg"
+    },
+    {
+      "name": "Eirwen",
+      "title": "The Witch of Eternity",
+      "job": "Elder",
+      "level": 400,
+      "rank": "III",
+      "bio": "She keeps the last breath of every broken truce frozen in a crystal. Tonight she opens them all.",
+      "image": "eirwen.jpg"
+    },
+    {
+      "name": "Azrael",
+      "title": "The First Traitor",
+      "job": "Dragon Lord",
+      "level": 450,
+      "rank": "II",
+      "bio": "He stitched the two banners together over a shared grave. He swore the next grave would hold both kings.",
+      "image": "azrael.jpg"
+    },
+    {
+      "name": "Malakh",
+      "title": "The King Without Heaven",
+      "job": "Hadesian King",
+      "level": 500,
+      "rank": "I",
+      "bio": "Beneath the crown there is only a voice. It knows the words of your oath, even the ones you whispered.",
+      "image": "malakh.jpg"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "The Ninth Flame",
+      "trigger": "After SS",
+      "story": "Nine lamps burn at the pass. A wounded scout presses a brass needle into your palm. “Find out who buried our dead beside theirs.”",
+      "image": "threshold.jpg"
+    },
+    {
+      "title": "A Shared Grave",
+      "trigger": "Enter the cave",
+      "story": "A single red thread binds the Human lion to the Draco dragon. Under the seam you find the names of soldiers from both armies, written in the same hand.",
+      "image": "thread.jpg"
+    },
+    {
+      "title": "The Broken Lesson",
+      "trigger": "Before Shigure",
+      "story": "“My teacher told me to wait until the sea fell quiet.” Shigure draws his sword. “How long would you have made my family wait?”",
+      "image": "rain.jpg"
+    },
+    {
+      "title": "An Empty Pond",
+      "trigger": "Before Mokuren",
+      "story": "“Kamei would have you empty your heart,” says the monk. “I would empty the world of grief.” A black petal falls. The water beneath it turns to ash.",
+      "image": "lotus.jpg"
+    },
+    {
+      "title": "The Last Oath",
+      "trigger": "Before Malakh",
+      "story": "“Give me both kingdoms,” the hollow crown whispers, “and no child will ever march again.” You lay the stitched banners at his feet. “They already knew how to share the earth.”",
+      "image": "eclipse.jpg"
+    },
+    {
+      "title": "The Names We Carry",
+      "trigger": "After nine victories",
+      "story": "At dawn you unpick the seam and sew both lists of names into the armor’s lining. When the guild asks which kingdom won, you hand them the needle.",
+      "image": "dawn.jpg"
+    }
+  ]
+}
